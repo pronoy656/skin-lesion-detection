@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DermaScan AI — Feature List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: #0f1b2d; background: #fff; font-size: 10.5pt; line-height: 1.5; }
+  .bn { font-family: "Hind Siliguri", "Nirmala UI", sans-serif; }
+
+  .page { width: 210mm; height: 297mm; padding: 16mm 15mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: #f6f9ff; }
+  .page:last-child { page-break-after: auto; }
+  .page::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 30% at 50% 0%, rgba(124,196,255,.35), transparent 70%); pointer-events: none; }
+  .page > * { position: relative; }
+
+  .foot { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7a879a; }
+
+  /* ---------- cover ---------- */
+  .cover { background: linear-gradient(160deg, #0b3a8f 0%, #0b72e0 55%, #2f9bff 100%); color: #fff; padding: 22mm 18mm; }
+  .cover::before { background: radial-gradient(50% 40% at 80% 10%, rgba(255,255,255,.22), transparent 70%), radial-gradient(40% 30% at 10% 90%, rgba(124,196,255,.4), transparent 70%); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14pt; }
+  .mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(140deg, #7cc4ff, #ffffff); display: grid; place-items: center; }
+  .mark i { width: 16px; height: 16px; border-radius: 50%; border: 3px solid #0b72e0; position: relative; }
+  .mark i::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #0b72e0; left: 2.5px; top: 2.5px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 34mm; padding: 5px 14px 5px 5px; border-radius: 99px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); font-size: 9.5pt; }
+  .pill b { background: #fff; color: #0b72e0; border-radius: 99px; padding: 2px 10px; font-size: 8.5pt; }
+  .cover h1 { font-size: 46pt; line-height: 1.02; letter-spacing: -.035em; font-weight: 700; margin-top: 8mm; }
+  .cover h1 span { color: #bfe2ff; font-weight: 500; }
+  .cover .lede { font-size: 12.5pt; max-width: 145mm; margin-top: 6mm; color: #dcecff; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14mm; }
+  .stat { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); border-radius: 16px; padding: 12px 14px; }
+  .stat strong { display: block; font-size: 22pt; letter-spacing: -.03em; line-height: 1.1; }
+  .stat span { font-size: 8.5pt; color: #dcecff; }
+  .toc { margin-top: 14mm; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .toc div { display: flex; align-items: center; gap: 10px; background: #fff; color: #0f1b2d; border-radius: 12px; padding: 9px 12px; font-weight: 600; font-size: 10pt; }
+  .toc em { font-style: normal; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-size: 9pt; font-weight: 700; }
+  .toc small { margin-left: auto; color: #7a879a; font-weight: 500; }
+  .cover .foot { color: #bcd6f7; left: 18mm; right: 18mm; }
+
+  /* ---------- section header ---------- */
+  .hd { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 7mm; }
+  .num { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 17pt; box-shadow: 0 10px 22px -10px var(--c); background: linear-gradient(150deg, var(--c2), var(--c)); }
+  .kicker { font-size: 8pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+  .hd h2 { font-size: 22pt; letter-spacing: -.03em; line-height: 1.12; font-weight: 700; }
+  .hd h2 span { background: linear-gradient(90deg, var(--c2), var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hd p { color: #5e6b7e; margin-top: 3px; font-size: 10pt; }
+  .route { text-transform: none; letter-spacing: 0; display: inline-block; font-family: Consolas, monospace; font-size: 8pt; background: #fff; border: 1px solid #dbe6f5; color: #0b5fc0; border-radius: 6px; padding: 1px 6px; margin-left: 4px; vertical-align: 1px; }
+
+  .blue   { --c: #0b72e0; --c2: #2f9bff; --t: #e3f0ff; }
+  .coral  { --c: #e4573f; --c2: #ff8a6b; --t: #ffe9e3; }
+  .green  { --c: #0f9d6b; --c2: #34c28c; --t: #dcf6ea; }
+  .amber  { --c: #d98a00; --c2: #ffb52e; --t: #fff2d6; }
+  .indigo { --c: #3a4fd8; --c2: #6f83ff; --t: #e6eaff; }
+  .pink   { --c: #d0357a; --c2: #ff6aa8; --t: #ffe4f0; }
+  .cyan   { --c: #0891b2; --c2: #38c7e6; --t: #dcf5fb; }
+
+  /* ---------- cards ---------- */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .card { background: #fff; border: 1px solid #e3ebf6; border-radius: 16px; padding: 13px 15px; box-shadow: 0 8px 24px -18px rgba(11,58,143,.35); break-inside: avoid; }
+  .card h3 { font-size: 11.5pt; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .card h3 i { width: 9px; height: 9px; border-radius: 3px; background: linear-gradient(140deg, var(--c2), var(--c)); flex: none; }
+  .card ul { list-style: none; }
+  .card li { position: relative; padding-left: 15px; margin-top: 3px; color: #334155; font-size: 9.5pt; }
+  .card li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--c); opacity: .75; }
+  .card.tint { background: var(--t); border-color: transparent; }
+  .card.solid { background: linear-gradient(150deg, var(--c2), var(--c)); color: #fff; border: 0; }
+  .card.solid li { color: #fff; } .card.solid li::before { background: #fff; }
+  .mt { margin-top: 10px; }
+  .sub { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #7a879a; margin: 7mm 0 3mm; }
+
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .step { border-radius: 16px; padding: 12px 11px; color: #fff; min-height: 150px; }
+  .step b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: rgba(255,255,255,.25); font-size: 11pt; margin-bottom: 8px; }
+  .step h4 { font-size: 10.5pt; line-height: 1.25; margin-bottom: 4px; }
+  .step p { font-size: 8.5pt; color: rgba(255,255,255,.9); line-height: 1.4; }
+
+  .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .lvl { border-radius: 14px; padding: 11px 12px; border: 1px solid; }
+  .lvl strong { display: block; font-size: 10.5pt; }
+  .lvl span { font-size: 8.5pt; color: #334155; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: 8.5pt; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--t); color: var(--c); }
+
+  .note { margin-top: 8mm; border-radius: 14px; padding: 11px 14px; background: #fff4f1; border: 1px solid #ffd3c8; color: #7a2c1d; font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section id="p0" class="page cover">
+  <div class="brand"><span class="mark"><i></i></span>DermaScan AI</div>
+  <div class="pill"><b>v2 design</b> Blue theme · Responsive · বাংলা first, EN too</div>
+  <h1>Feature List<br><span>for every page</span></h1>
+  <p class="lede">What each page of the DermaScan AI website does: the home page as a step-by-step user guide, the skin check, tracking, learning, doctors, privacy and the three dashboards.</p>
+  <div class="stats">
+    <div class="stat"><strong>17</strong><span>pages &amp; routes</span></div>
+    <div class="stat"><strong>5</strong><span>guide steps on Home</span></div>
+    <div class="stat"><strong>3</strong><span>role dashboards</span></div>
+    <div class="stat"><strong>2</strong><span>languages · light/dark</span></div>
+  </div>
+  <div class="toc">
+    <div><em style="background:#0b72e0">1</em>Home — the user guide<small>p.2</small></div>
+    <div><em style="background:#e4573f">2</em>Skin check &amp; results<small>p.3</small></div>
+    <div><em style="background:#0f9d6b">3</em>Tracking over time<small>p.4</small></div>
+    <div><em style="background:#d0357a">4</em>Dermatologists<small>p.4</small></div>
+    <div><em style="background:#d98a00">5</em>Learn &amp; education<small>p.5</small></div>
+    <div><em style="background:#0891b2">6</em>Trust, privacy &amp; support<small>p.5</small></div>
+    <div><em style="background:#3a4fd8">7</em>Patient · Doctor · Admin dashboards<small>p.6</small></div>
+    <div><em style="background:#0b3a8f">8</em>Platform, design &amp; next steps<small>p.7</small></div>
+  </div>
+  <div class="foot"><span>DermaScan AI · Feature list</span><span>Not a diagnostic device — guidance only</span></div>
+</section>
+
+<!-- ============ 1. HOME ============ -->
+<section id="p1" class="page blue">
+  <div class="hd"><div class="num">1</div><div>
+    <div class="kicker">Home page <span class="route">/</span></div>
+    <h2><span>Home as a user guide</span> — learn the app in five steps</h2>
+    <p>The landing page teaches a first-time visitor how to use DermaScan, one numbered step per section.</p>
+  </div></div>
+
+  <div class="steps">
+    <div class="step" style="background:linear-gradient(160deg,#2f9bff,#0b72e0)"><b>1</b><h4>Take a good photo</h4><p>Daylight, 10–15 cm away, tap to focus. Real-photo Do / Don't.</p></div>
+    <div class="step" style="background:linear-gradient(160deg,#ff8a6b,#e4573f)"><b>2</b><h4>Answer quick questions</h4><p>ABCDE + red-flag toggles that suggest a next step live.</p></div>
+    <div class="step" style="background:linear-gradient(160deg,#ffb52e,#d98a00)"><b>3</b><h4>Read your result</h4><p>4 calm levels, confidence, attention map and "Why?".</p></div>
+    <div class="step" style="background:linear-gradient(160deg,#34c28c,#0f9d6b)"><b>4</b><h4>Track it over time</h4><p>Compare slider and body map with pinned spots.</p></div>
+    <div class="step" style="background:linear-gradient(160deg,#ff6aa8,#d0357a)"><b>5</b><h4>Share with a doctor</h4><p>Verified dermatologists, consent before sharing.</p></div>
+  </div>
+
+  <div class="sub">Hero — styled like a modern health-app landing page</div>
+  <div class="grid2">
+    <div class="card"><h3><i></i>Centered hero</h3><ul>
+      <li>"New · AI-powered skin health companion" pill badge</li>
+      <li>Two-line headline: blue gradient words + soft grey words</li>
+      <li>Glowing blue <b>Start Skin Check</b> + white <b>Read the Guide</b> buttons</li>
+      <li>Soft sky-blue glow and dotted background</li>
+    </ul></div>
+    <div class="card"><h3><i></i>Hand-held phone — skin lesion check</h3><ul>
+      <li>Photo of a hand holding a phone, background removed</li>
+      <li>Live DermaScan screen on it: real mole photo + scan line</li>
+      <li>87% match ring, "Common mole · Monitor at home"</li>
+      <li>Details, next step and "Scan again" — in বাংলা or English</li>
+    </ul></div>
+    <div class="card"><h3><i></i>Floating glass cards</h3><ul>
+      <li>Left: <b>Spots tracked</b> (12) and <b>90-day change</b> (+3%)</li>
+      <li>Right: <b>Consult a Dermatologist</b> with video button</li>
+      <li>On phones the cards stack neatly under the mock-up</li>
+    </ul></div>
+    <div class="card"><h3><i></i>Below the guide</h3><ul>
+      <li>Trust strip: 7 classes · &lt;60% guard · consent-first · EN/বাংলা</li>
+      <li>Deep-blue "why we explain every result" band + limitations</li>
+      <li>FAQ accordion and a closing call-to-action in the footer</li>
+    </ul></div>
+  </div>
+  <div class="tags"><span class="tag">Guide overview with jump links</span><span class="tag">Interactive switches</span><span class="tag">Heatmap toggle</span><span class="tag">Compare slider</span><span class="tag">Body map pins</span><span class="tag">Bilingual copy</span></div>
+  <div class="foot"><span>DermaScan AI · Feature list</span><span>2</span></div>
+</section>
+
+<!-- ============ 2. SCAN & RESULTS ============ -->
+<section id="p2" class="page coral">
+  <div class="hd"><div class="num">2</div><div>
+    <div class="kicker">Skin check <span class="route">/scan</span> <span class="route">/how-it-works</span></div>
+    <h2><span>Skin check &amp; results</span> that explain themselves</h2>
+    <p>A guided three-step check that ends in a calm, explained next step, never a silent guess.</p>
+  </div></div>
+
+  <div class="grid3">
+    <div class="card tint"><h3><i></i>Step 1 · Photo &amp; sample</h3><ul><li>Upload or pick a sample image</li><li>Photo tips before capture</li><li>Body region selection</li></ul></div>
+    <div class="card tint"><h3><i></i>Step 2 · ABCDE &amp; red flags</h3><ul><li>Asymmetry, Border, Colour, Diameter, Evolving</li><li>Bleeding / itching / fast growth flags</li></ul></div>
+    <div class="card tint"><h3><i></i>Step 3 · Next step</h3><ul><li>Triage level + plain-language advice</li><li>Book a doctor or set a reminder</li></ul></div>
+  </div>
+
+  <div class="sub">Four result levels</div>
+  <div class="levels">
+    <div class="lvl" style="background:#e6f7ef;border-color:#bfe8d3"><strong style="color:#0f8a5f">Monitor at home</strong><span>Looks typical. Re-check in 3 months.</span></div>
+    <div class="lvl" style="background:#fff5dc;border-color:#f6dc9c"><strong style="color:#b37200">Check soon</strong><span>Some signs worth a routine visit.</span></div>
+    <div class="lvl" style="background:#ffe9e3;border-color:#ffc6b8"><strong style="color:#d2452d">See a doctor</strong><span>Red flags or several ABCDE signs.</span></div>
+    <div class="lvl" style="background:#eef2f8;border-color:#d5deeb"><strong style="color:#475569">Retake or consult</strong><span>Confidence under 60% — not guessed.</span></div>
+  </div>
+
+  <div class="sub">Result card features</div>
+  <div class="grid2">
+    <div class="card"><h3><i></i>Explainability</h3><ul>
+      <li>Attention heatmap toggle on the photo</li>
+      <li>Confidence bar with the possible match</li>
+      <li>"Why?" panel listing the rules that triggered</li>
+      <li>Lesion metrics: size, border score, colour count</li>
+    </ul></div>
+    <div class="card"><h3><i></i>Safety guards</h3><ul>
+      <li>Low-confidence results flagged automatically (&lt; 60%)</li>
+      <li>"Not a diagnosis" note on every result</li>
+      <li>Urgent-care box when red flags appear</li>
+      <li>Guest quick scan — one free check, no account</li>
+    </ul></div>
+    <div class="card solid" style="grid-column:1/-1"><h3 style="color:#fff">How It Works page</h3><ul>
+      <li>The full care loop: Scan → Track → Learn → Consult, with each stage explained</li>
+      <li>Photo-taking guide and the triage logic, shown in the same blue visual language as Home</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span>DermaScan AI · Feature list</span><span>3</span></div>
+</section>
+
+<!-- ============ 3 + 4. TRACKING + DERMATOLOGISTS ============ -->
+<section id="p3" class="page green">
+  <div class="hd"><div class="num">3</div><div>
+    <div class="kicker">Tracking <span class="route">/dashboard/user</span></div>
+    <h2><span>Track every spot</span> over time</h2>
+    <p>See subtle changes side by side instead of trusting memory.</p>
+  </div></div>
+  <div class="grid3">
+    <div class="card"><h3><i></i>Body map</h3><ul><li>Zoned figure: head, arms, torso, legs</li><li>Female / male, front / back</li><li>Pin colour = level; tapped area lights up</li></ul></div>
+    <div class="card"><h3><i></i>Compare slider</h3><ul><li>Drag between old and new photo</li><li>Area change, e.g. "+3% in 90 days"</li><li>Compared-against date shown</li></ul></div>
+    <div class="card"><h3><i></i>Reminders</h3><ul><li>3-month re-check reminder</li><li>Scan history with status filter</li></ul></div>
+  </div>
+
+  <div class="hd pink" style="margin-top:12mm"><div class="num">4</div><div>
+    <div class="kicker">Doctors <span class="route">/dermatologists</span> <span class="route">/dermatologists/[id]</span></div>
+    <h2><span>Verified dermatologists</span>, one tap away</h2>
+    <p>Find a specialist, check their profile, and share a scan only when you say so.</p>
+  </div></div>
+  <div class="grid2 pink">
+    <div class="card"><h3><i></i>Directory</h3><ul>
+      <li>Filter by district / region, language and consultation mode</li>
+      <li>Verified badge on every listed doctor</li>
+      <li>Online status and quick "View Profile" link</li>
+    </ul></div>
+    <div class="card"><h3><i></i>Profile page</h3><ul>
+      <li>Clinic, city and spoken languages</li>
+      <li>Consultation modes and the next free slot</li>
+      <li><b>Request Consult</b> button</li>
+    </ul></div>
+    <div class="card tint"><h3><i></i>Consent-based sharing</h3><ul>
+      <li>Choose exactly which scans a doctor can see</li>
+      <li>Revoke access at any time</li>
+      <li>Every view is written to the audit log</li>
+    </ul></div>
+    <div class="card tint"><h3><i></i>For Dermatologists <span class="route">/for-dermatologists</span></h3><ul>
+      <li>Why join: pre-triaged queue, AI notes, less admin</li>
+      <li>Verification steps and "Join as a Dermatologist" form</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span>DermaScan AI · Feature list</span><span>4</span></div>
+</section>
+
+<!-- ============ 5 + 6. LEARN + TRUST ============ -->
+<section id="p4" class="page amber">
+  <div class="hd"><div class="num">5</div><div>
+    <div class="kicker">Education <span class="route">/learn</span> <span class="route">/learn/abcde</span> <span class="route">/learn/conditions</span></div>
+    <h2><span>Learn the signs</span> in plain language</h2>
+    <p>Calm, clinician-reviewed reading that matches what the scanner looks for.</p>
+  </div></div>
+  <div class="grid3">
+    <div class="card"><h3><i></i>Learn hub</h3><ul><li>Article cards with search</li><li>Categories and reading time</li><li>Full article pages <span class="route">/learn/[slug]</span></li></ul></div>
+    <div class="card"><h3><i></i>ABCDE guide</h3><ul><li>Each letter with "typical" vs "worth a check" visuals</li><li>Links back to the skin check</li></ul></div>
+    <div class="card"><h3><i></i>Lesion types</h3><ul><li>7 classes: mole, melanoma, BCC, AK, BKL, DF, vascular</li><li>What it is, warning signs, next step</li></ul></div>
+  </div>
+
+  <div class="hd cyan" style="margin-top:12mm"><div class="num">6</div><div>
+    <div class="kicker">Trust &amp; support</div>
+    <h2><span>Honest AI, private by default</span></h2>
+    <p>Pages that tell users exactly what the AI can and cannot do, and who sees their photos.</p>
+  </div></div>
+  <div class="grid2 cyan">
+    <div class="card"><h3><i></i>About AI <span class="route">/about-ai</span></h3><ul>
+      <li>Model card: version, training data, classes</li>
+      <li>Accuracy and sensitivity figures</li>
+      <li>Known limits: skin tones, image quality, rare lesions</li>
+    </ul></div>
+    <div class="card"><h3><i></i>Privacy &amp; Safety <span class="route">/privacy</span></h3><ul>
+      <li>Location (EXIF) data stripped from photos</li>
+      <li>Access audit log: who viewed what, and when</li>
+      <li>Delete-my-data and revoke-doctor controls</li>
+    </ul></div>
+    <div class="card"><h3><i></i>FAQ <span class="route">/faq</span></h3><ul>
+      <li>Grouped questions: safety, results, privacy, doctors</li>
+      <li>Accordion answers, linked from Home</li>
+    </ul></div>
+    <div class="card"><h3><i></i>Contact <span class="route">/contact</span></h3><ul>
+      <li>Name, email and message form with a sent confirmation</li>
+      <li>For questions, clinician partnerships and feedback</li>
+      <li>Urgent-care reminder: the app is not emergency care</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span>DermaScan AI · Feature list</span><span>5</span></div>
+</section>
+
+<!-- ============ 7. DASHBOARDS ============ -->
+<section id="p5" class="page indigo">
+  <div class="hd"><div class="num">7</div><div>
+    <div class="kicker">Dashboards <span class="route">/dashboard/user</span> <span class="route">/dashboard/doctor</span> <span class="route">/dashboard/admin</span></div>
+    <h2><span>Three dashboards</span>, one design system</h2>
+    <p>Each role gets its own workspace with the same blue look, cards and charts.</p>
+  </div></div>
+
+  <div class="card solid" style="--c:#0b72e0;--c2:#2f9bff"><h3 style="color:#fff;font-size:13pt">Patient — Screening Portal</h3><ul>
+    <li>AI lesion scanner shortcut and ABCDE self-check</li>
+    <li>My scan history with status filter (monitor / check soon / see doctor)</li>
+    <li>Risk badges, confidence rings and trend charts</li>
+    <li>Body map, upcoming reminders and shared-with-doctor list</li>
+  </ul></div>
+  <div class="card solid mt" style="--c:#d0357a;--c2:#ff6aa8"><h3 style="color:#fff;font-size:13pt">Dermatologist — Triage Portal</h3><ul>
+    <li>Triage workspace: AI-sorted queue, most urgent first</li>
+    <li>AI confidence shown next to each case</li>
+    <li>Decision buttons: Benign — 12-month check · In-clinic follow-up · Urgent biopsy</li>
+    <li>Completed reviews and patient notes</li>
+  </ul></div>
+  <div class="card solid mt" style="--c:#3a4fd8;--c2:#6f83ff"><h3 style="color:#fff;font-size:13pt">Admin — Clinical Operations &amp; AI</h3><ul>
+    <li>Platform overview and usage stats</li>
+    <li>AI model registry with sensitivity / specificity</li>
+    <li>Clinician verification queue and user list</li>
+    <li>System activity log</li>
+  </ul></div>
+  <div class="tags"><span class="tag">Sidebar + mobile menu</span><span class="tag">Switch dashboard</span><span class="tag">Bento charts</span><span class="tag">Dark mode</span><span class="tag">Responsive tables</span></div>
+  <div class="foot"><span>DermaScan AI · Feature list</span><span>6</span></div>
+</section>
+
+<!-- ============ 8. PLATFORM + NEXT ============ -->
+<section id="p6" class="page blue">
+  <div class="hd"><div class="num" style="--c:#0b3a8f;--c2:#0b72e0">8</div><div>
+    <div class="kicker">Across the whole site</div>
+    <h2><span>Platform &amp; design</span> features</h2>
+    <p>Things every page shares.</p>
+  </div></div>
+  <div class="grid2">
+    <div class="card"><h3><i></i>Blue health-app theme</h3><ul>
+      <li>Light sky-blue background, glass cards, glowing blue buttons</li>
+      <li>Gradient headline words and centered page heroes</li>
+      <li>Real skin photos (ISIC Archive, CC0) instead of drawings</li>
+      <li>Deep-blue footer with a closing call-to-action</li>
+    </ul></div>
+    <div class="card"><h3><i></i>Every device</h3><ul>
+      <li>Checked at phone (390px), tablet and desktop widths</li>
+      <li>No sideways scrolling on any of the 17 routes</li>
+      <li>Full-screen mobile menu with large tap targets</li>
+    </ul></div>
+    <div class="card"><h3><i></i>English + <span class="bn">বাংলা</span></h3><ul>
+      <li><b>বাংলা is the default</b>; one tap switches to English</li>
+      <li>Bangla font (Hind Siliguri) with taller line height</li>
+    </ul></div>
+    <div class="card"><h3><i></i>Light &amp; dark mode</h3><ul>
+      <li>Navy dark theme, remembered on the device</li>
+      <li>All colours come from one set of design tokens</li>
+    </ul></div>
+    <div class="card"><h3><i></i>Accessibility</h3><ul>
+      <li>Skip-to-content link and visible focus rings</li>
+      <li>Switches and accordions with proper roles</li>
+      <li>Escape closes the menu; reduced-motion respected</li>
+    </ul></div>
+    <div class="card"><h3><i></i>Motion</h3><ul>
+      <li>Soft entrance on every hero</li>
+      <li>Cards lift on hover, buttons press on click</li>
+      <li>Scan-line and pulse effects on the phone demo</li>
+    </ul></div>
+  </div>
+
+  <div class="sub">Proposed next — not built yet</div>
+  <div class="grid3">
+    <div class="card tint"><h3><i></i>Real AI model API</h3><ul><li>Connect the trained classifier instead of sample results</li></ul></div>
+    <div class="card tint"><h3><i></i>Accounts &amp; storage</h3><ul><li>Sign-up, secure photo storage, cloud sync</li></ul></div>
+    <div class="card tint"><h3><i></i>Live consults</h3><ul><li>Booking, video calls and reminder notifications</li></ul></div>
+  </div>
+  <div class="note"><b>Medical note:</b> DermaScan AI gives guidance, not a diagnosis. Any spot that bleeds, grows fast or changes should be seen by a dermatologist.</div>
+  <div class="foot"><span>DermaScan AI · Feature list</span><span>7</span></div>
+</section>
+
+</body>
+</html>

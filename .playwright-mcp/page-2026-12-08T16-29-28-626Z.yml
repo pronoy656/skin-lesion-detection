@@ -1,0 +1,20 @@
+- generic [active] [ref=f3e1]:
+  - main [ref=f3e2]:
+    - link [ref=f3e3] [cursor=pointer]:
+      - /url: https://www.wikimedia.org
+      - img "Wikimedia" [ref=f3e4]
+    - generic [ref=f3e5]:
+      - heading "Error" [level=1] [ref=f3e6]
+      - paragraph [ref=f3e7]: Too many requests. Please email noc@wikimedia.org for more information. (8f5b856)
+    - link "Wikimedia Status" [ref=f3e8] [cursor=pointer]:
+      - /url: https://www.wikimediastatus.net/
+    - link [ref=f3e12] [cursor=pointer]:
+      - /url: https://wikimediafoundation.org/
+      - img "Wikimedia Foundation" [ref=f3e13]
+  - generic [ref=f3e14]:
+    - paragraph [ref=f3e15]: If you report this error to the Wikimedia System Administrators, please include the details below.
+    - paragraph [ref=f3e16]:
+      - code [ref=f3e17]: "Request served via cp5027 cp5027, Varnish XID 3317363Upstream caches: cp5027 intError: 429, Too many requests. Please email noc@wikimedia.org for more information. (8f5b856) at Tue, 08 Dec 2026 16:29:28 GMT"
+    - group [ref=f3e18]:
+      - code [ref=f3e20] [cursor=pointer]: Sensitive client information
+    - paragraph

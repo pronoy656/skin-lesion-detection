@@ -1,0 +1,465 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e2]:
+    - link "Skip to content" [ref=f1e3] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f1e4]:
+      - generic [ref=f1e5]:
+        - link "DermaScan AI home" [ref=f1e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f1e12]: DermaScan AI
+        - navigation "Primary navigation" [ref=f1e13]:
+          - link "How It Works" [ref=f1e14] [cursor=pointer]:
+            - /url: /how-it-works
+          - link "Learn" [ref=f1e15] [cursor=pointer]:
+            - /url: /learn
+          - link "Dermatologists" [ref=f1e16] [cursor=pointer]:
+            - /url: /dermatologists
+          - link "About AI" [ref=f1e17] [cursor=pointer]:
+            - /url: /about-ai
+        - generic [ref=f1e18]:
+          - group "Language switcher" [ref=f1e19]:
+            - button "EN" [pressed] [ref=f1e20] [cursor=pointer]
+            - button "বাং" [ref=f1e21] [cursor=pointer]
+          - button "Toggle dark mode" [ref=f1e22] [cursor=pointer]
+          - link "Log in" [ref=f1e25] [cursor=pointer]:
+            - /url: /dashboard/user
+          - link "Start Skin Check" [ref=f1e26] [cursor=pointer]:
+            - /url: /scan
+    - main [ref=f1e29]:
+      - generic [ref=f1e30]:
+        - generic [ref=f1e31]:
+          - generic [ref=f1e32]:
+            - generic [ref=f1e34]:
+              - generic [ref=f1e35]: New
+              - generic [ref=f1e39]: AI-powered skin health companion
+            - heading "AI Skin Check by DermaScan Understand Every Spot" [level=1] [ref=f1e40]
+            - paragraph [ref=f1e41]: Photograph a mole or spot, get an AI-assisted next step in 30 seconds, track it on your body map, and share it with a verified dermatologist when you need one.
+            - generic [ref=f1e42]:
+              - link "Start Skin Check" [ref=f1e43] [cursor=pointer]:
+                - /url: /scan
+              - link "Read the Guide" [ref=f1e46] [cursor=pointer]:
+                - /url: "#guide"
+          - generic [ref=f1e50]:
+            - generic [ref=f1e57]:
+              - generic [ref=f1e58]: 9:41
+              - generic [ref=f1e69]: AI Skin Check
+              - generic [ref=f1e85]:
+                - button "Face" [ref=f1e86] [cursor=pointer]
+                - button "Neck" [ref=f1e87] [cursor=pointer]
+                - button "Chest" [ref=f1e88] [cursor=pointer]
+                - button "Arm" [pressed] [ref=f1e89] [cursor=pointer]
+                - button "Back" [ref=f1e90] [cursor=pointer]
+                - button "Hand" [ref=f1e91] [cursor=pointer]
+                - button "Leg" [ref=f1e92] [cursor=pointer]
+              - generic [ref=f1e93]:
+                - img "Simulated dermoscopy view for nv" [ref=f1e96]
+                - generic [ref=f1e111]: Hold steady · Good light
+              - generic [ref=f1e112]:
+                - generic [ref=f1e113]:
+                  - generic [ref=f1e114]: Possible match
+                  - generic [ref=f1e115]: Monitor at home
+                - generic [ref=f1e117]:
+                  - generic [ref=f1e118]: Common mole
+                  - generic [ref=f1e119]: 87%
+                - paragraph [ref=f1e122]: Not a diagnosis. Re-check in 3 months.
+            - generic [ref=f1e128]:
+              - generic [ref=f1e129]:
+                - generic [ref=f1e130]:
+                  - generic [ref=f1e131]: Spots tracked
+                  - img "Simulated dermoscopy view for bkl" [ref=f1e134]
+                - paragraph [ref=f1e149]: 12 spots
+                - generic [ref=f1e150]:
+                  - generic [ref=f1e151]: 3 body regions
+                  - generic [ref=f1e152]: Synced
+              - generic [ref=f1e153]:
+                - generic [ref=f1e154]: 90-day change
+                - paragraph [ref=f1e160]: +3% area
+                - generic [ref=f1e161]:
+                  - generic [ref=f1e162]: "Goal: under 5%"
+                  - generic [ref=f1e163]: Stable
+            - link "NR Consult a Dermatologist Verified · Online today" [ref=f1e165] [cursor=pointer]:
+              - /url: /dermatologists
+              - generic [ref=f1e166]: NR
+              - generic [ref=f1e167]:
+                - generic [ref=f1e168]: Consult a Dermatologist
+                - generic [ref=f1e169]: Verified · Online today
+        - generic [ref=f1e176]:
+          - generic [ref=f1e183]:
+            - term [ref=f1e184]: 7 classes
+            - definition [ref=f1e185]: HAM10000-style lesion taxonomy
+          - generic [ref=f1e190]:
+            - term [ref=f1e191]: < 60% guard
+            - definition [ref=f1e192]: Low-confidence results flagged automatically
+          - generic [ref=f1e198]:
+            - term [ref=f1e199]: Consent-first
+            - definition [ref=f1e200]: EXIF stripped · Revocable doctor access
+          - generic [ref=f1e207]:
+            - term [ref=f1e208]: EN / বাংলা
+            - definition [ref=f1e209]: Full bilingual interface & guidance
+        - generic [ref=f1e211]:
+          - generic [ref=f1e212]:
+            - generic [ref=f1e213]: User guide
+            - heading "How to use DermaScan in five steps" [level=2] [ref=f1e218]
+            - paragraph [ref=f1e219]: From your first photo to a specialist's opinion — every step is explained below, with a live example you can try.
+          - list [ref=f1e220]:
+            - listitem [ref=f1e221]:
+              - link "01 Take a clear photo Daylight, 10–15 cm away, spot in the centre. View step" [ref=f1e222] [cursor=pointer]:
+                - /url: "#step-1"
+                - generic [ref=f1e223]: "01"
+                - generic [ref=f1e229]:
+                  - heading "Take a clear photo" [level=3] [ref=f1e230]
+                  - paragraph [ref=f1e231]: Daylight, 10–15 cm away, spot in the centre.
+                - generic [ref=f1e232]: View step
+            - listitem [ref=f1e235]:
+              - link "02 Answer 6 quick questions ABCDE signs and red-flag symptoms. View step" [ref=f1e236] [cursor=pointer]:
+                - /url: "#step-2"
+                - generic [ref=f1e237]: "02"
+                - generic [ref=f1e243]:
+                  - heading "Answer 6 quick questions" [level=3] [ref=f1e244]
+                  - paragraph [ref=f1e245]: ABCDE signs and red-flag symptoms.
+                - generic [ref=f1e246]: View step
+            - listitem [ref=f1e249]:
+              - link "03 Read your result One plain next step, with the reasons. View step" [ref=f1e250] [cursor=pointer]:
+                - /url: "#step-3"
+                - generic [ref=f1e251]: "03"
+                - generic [ref=f1e261]:
+                  - heading "Read your result" [level=3] [ref=f1e262]
+                  - paragraph [ref=f1e263]: One plain next step, with the reasons.
+                - generic [ref=f1e264]: View step
+            - listitem [ref=f1e267]:
+              - link "04 Track it over time Pin it on your body map and compare. View step" [ref=f1e268] [cursor=pointer]:
+                - /url: "#step-4"
+                - generic [ref=f1e269]: "04"
+                - generic [ref=f1e275]:
+                  - heading "Track it over time" [level=3] [ref=f1e276]
+                  - paragraph [ref=f1e277]: Pin it on your body map and compare.
+                - generic [ref=f1e278]: View step
+            - listitem [ref=f1e281]:
+              - link "05 Share with a doctor Consent-based access for a specialist. View step" [ref=f1e282] [cursor=pointer]:
+                - /url: "#step-5"
+                - generic [ref=f1e283]: "05"
+                - generic [ref=f1e290]:
+                  - heading "Share with a doctor" [level=3] [ref=f1e291]
+                  - paragraph [ref=f1e292]: Consent-based access for a specialist.
+                - generic [ref=f1e293]: View step
+        - generic [ref=f1e297]:
+          - generic [ref=f1e298]:
+            - generic [ref=f1e299]:
+              - generic [ref=f1e300]:
+                - generic [ref=f1e301]: "01"
+                - generic [ref=f1e305]: Before you scan
+              - heading "Take a photo the AI can actually read" [level=2] [ref=f1e306]
+              - paragraph [ref=f1e307]: Most unclear results come from blur and bad light. Thirty seconds of setup makes the check far more reliable.
+            - list [ref=f1e308]:
+              - listitem [ref=f1e309]: Stand by a window in soft daylight — no flash, no yellow bulbs.
+              - listitem [ref=f1e313]: Hold the phone 10–15 cm away, parallel to your skin, and tap to focus.
+              - listitem [ref=f1e317]: Keep some normal skin around the spot and a coin beside it for scale.
+              - listitem [ref=f1e321]: Location data (EXIF/GPS) is removed before the photo leaves your phone.
+          - generic [ref=f1e325]:
+            - generic [ref=f1e326]:
+              - generic [ref=f1e327]:
+                - generic [ref=f1e328]:
+                  - generic [ref=f1e330]:
+                    - img "Simulated dermoscopy view for nv" [ref=f1e332]
+                    - generic: 10mm
+                  - generic [ref=f1e347]: Do
+                - paragraph [ref=f1e351]: Sharp, centred, daylight
+              - generic [ref=f1e352]:
+                - generic [ref=f1e353]:
+                  - img "Simulated dermoscopy view for nv" [ref=f1e357]
+                  - generic [ref=f1e372]: Don't
+                - paragraph [ref=f1e377]: Dark, blurry, flash glare
+            - generic [ref=f1e378]:
+              - generic [ref=f1e379]: Daylight
+              - generic [ref=f1e386]: 10–15 cm
+              - generic [ref=f1e393]: Tap to focus
+        - generic [ref=f1e401]:
+          - generic [ref=f1e402]:
+            - generic [ref=f1e403]:
+              - generic [ref=f1e404]:
+                - generic [ref=f1e405]: "02"
+                - generic [ref=f1e409]: Safety questions
+              - heading "Tell us what you have noticed" [level=2] [ref=f1e410]
+              - paragraph [ref=f1e411]: Tick any ABCDE sign you see. A red-flag symptom always overrides the AI score. Try it on the card.
+            - link "Open the ABCDE guide" [ref=f1e412] [cursor=pointer]:
+              - /url: /learn/abcde
+          - generic [ref=f1e417]:
+            - generic [ref=f1e418]:
+              - generic [ref=f1e419]: Quick safety check
+              - generic [ref=f1e420]: 1/6 ticked
+            - list [ref=f1e421]:
+              - listitem [ref=f1e422]:
+                - switch "A Asymmetry — halves look different" [checked] [ref=f1e423] [cursor=pointer]:
+                  - generic [ref=f1e424]: A
+                  - generic [ref=f1e425]: Asymmetry — halves look different
+              - listitem [ref=f1e428]:
+                - switch "B Border — ragged or blurred edge" [ref=f1e429] [cursor=pointer]:
+                  - generic [ref=f1e430]: B
+                  - generic [ref=f1e431]: Border — ragged or blurred edge
+              - listitem [ref=f1e434]:
+                - switch "C Colour — more than one shade" [ref=f1e435] [cursor=pointer]:
+                  - generic [ref=f1e436]: C
+                  - generic [ref=f1e437]: Colour — more than one shade
+              - listitem [ref=f1e440]:
+                - switch "D Diameter — 6 mm or wider" [ref=f1e441] [cursor=pointer]:
+                  - generic [ref=f1e442]: D
+                  - generic [ref=f1e443]: Diameter — 6 mm or wider
+              - listitem [ref=f1e446]:
+                - switch "E Evolving — changed recently" [ref=f1e447] [cursor=pointer]:
+                  - generic [ref=f1e448]: E
+                  - generic [ref=f1e449]: Evolving — changed recently
+              - listitem [ref=f1e452]:
+                - switch "Bleeding, painful or growing fast" [ref=f1e453] [cursor=pointer]
+            - generic [ref=f1e460]:
+              - generic [ref=f1e461]: Suggested next step
+              - generic [ref=f1e462]: Monitor at Home
+        - generic [ref=f1e468]:
+          - generic [ref=f1e469]:
+            - generic [ref=f1e470]:
+              - generic [ref=f1e471]:
+                - generic [ref=f1e472]: "03"
+                - generic [ref=f1e476]: Your result
+              - heading "One clear next step, never a diagnosis" [level=2] [ref=f1e477]
+              - paragraph [ref=f1e478]: Every result is one of four next steps. Tap “Why?” on the card to see the rules that produced it.
+            - list [ref=f1e479]:
+              - listitem [ref=f1e480]:
+                - generic [ref=f1e481]: Monitor at home
+                - paragraph [ref=f1e486]: Low-concern pattern. We remind you to re-check in 3 months.
+              - listitem [ref=f1e487]:
+                - generic [ref=f1e488]: Check within a few weeks
+                - paragraph [ref=f1e493]: Some signs worth a professional look. Book when convenient.
+              - listitem [ref=f1e494]:
+                - generic [ref=f1e495]: See a dermatologist soon
+                - paragraph [ref=f1e499]: High-concern pattern or a red flag. Please book promptly.
+              - listitem [ref=f1e500]:
+                - generic [ref=f1e501]: Retake or consult
+                - paragraph [ref=f1e506]: Confidence under 60% — we never guess. Retake in better light.
+          - generic [ref=f1e508]:
+            - generic [ref=f1e509]:
+              - generic [ref=f1e510]: "LESION #04 · Left forearm"
+              - generic [ref=f1e513]: Monitor at Home
+            - generic [ref=f1e518]:
+              - generic [ref=f1e519]:
+                - generic [ref=f1e520]:
+                  - img "Simulated dermoscopy view for nv" [ref=f1e522]
+                  - generic: 10mm
+                - button "View attention" [ref=f1e537] [cursor=pointer]
+              - generic [ref=f1e541]:
+                - generic [ref=f1e542]:
+                  - paragraph [ref=f1e543]: Possible match
+                  - paragraph [ref=f1e544]: Common Mole (Melanocytic Nevus)
+                - generic [ref=f1e545]:
+                  - generic [ref=f1e546]:
+                    - generic [ref=f1e547]: Melanocytic nevus
+                    - generic [ref=f1e548]: 87%
+                  - 'progressbar "Melanocytic nevus: 87% confidence" [ref=f1e549]'
+                - generic [ref=f1e550]:
+                  - generic [ref=f1e551]:
+                    - generic [ref=f1e552]: Diameter
+                    - text: 4.2 mm
+                  - generic [ref=f1e553]:
+                    - generic [ref=f1e554]: 90d delta
+                    - text: +3%
+                  - generic [ref=f1e555]:
+                    - generic [ref=f1e556]: Quality
+                    - text: Good
+              - generic [ref=f1e557]:
+                - generic [ref=f1e558]:
+                  - generic [ref=f1e559]: Even borders, stable over 90 days. Check again in 3 months.
+                  - button "Why?" [expanded] [ref=f1e560] [cursor=pointer]
+                - generic [ref=f1e565]:
+                  - paragraph [ref=f1e566]: • Confidence (87%) ≥ 60% quality threshold
+                  - paragraph [ref=f1e567]: • 0 red-flag symptoms (no bleeding or rapid growth)
+                  - paragraph [ref=f1e568]: • Predicted class is low-concern; 3-month recheck suggested
+        - generic [ref=f1e570]:
+          - generic [ref=f1e571]:
+            - generic [ref=f1e572]:
+              - generic [ref=f1e573]: "04"
+              - generic [ref=f1e577]: Track changes
+            - heading "Pin every spot and compare it month to month" [level=2] [ref=f1e578]
+            - paragraph [ref=f1e579]: Change is the strongest warning sign. Drag the slider to compare two checks, and tap a pin on the body map.
+          - generic [ref=f1e580]:
+            - generic [ref=f1e582]:
+              - generic [ref=f1e585]:
+                - img "Simulated dermoscopy view for akiec" [ref=f1e587]
+                - generic: 10mm
+              - img "Simulated dermoscopy view for nv" [ref=f1e608]
+              - generic: Sep 2026
+              - generic: Dec 2026 (+6%)
+              - slider "Before and after comparison slider" [ref=f1e623]
+            - generic [ref=f1e627]:
+              - generic [ref=f1e628]:
+                - generic [ref=f1e629]: Left Forearm Mole
+                - generic [ref=f1e630]: Left Arm / Shoulder
+              - generic [ref=f1e631]:
+                - generic [ref=f1e632]:
+                  - generic [ref=f1e633]:
+                    - button "front" [ref=f1e634] [cursor=pointer]
+                    - button "back" [ref=f1e635] [cursor=pointer]
+                  - generic [ref=f1e636]:
+                    - generic [ref=f1e637]:
+                      - button "female" [ref=f1e638] [cursor=pointer]
+                      - button "male" [ref=f1e639] [cursor=pointer]
+                    - button "Flip body view" [ref=f1e640] [cursor=pointer]
+                - generic [ref=f1e644]:
+                  - img "Interactive front body map (female)" [ref=f1e645]:
+                    - generic "Left Forearm Mole (Left Arm / Shoulder)" [ref=f1e648] [cursor=pointer]
+                    - generic "Chest Sun Spot (Chest / Upper Torso)" [ref=f1e651] [cursor=pointer]
+                  - generic [ref=f1e654]: front view
+                - generic [ref=f1e655]:
+                  - generic [ref=f1e656]: Monitor
+                  - generic [ref=f1e658]: Check soon
+                  - generic [ref=f1e660]: See doctor
+                  - generic [ref=f1e662]: Uncertain
+        - generic [ref=f1e665]:
+          - generic [ref=f1e666]:
+            - generic [ref=f1e667]:
+              - generic [ref=f1e668]:
+                - generic [ref=f1e669]: "05"
+                - generic [ref=f1e673]: Get a second opinion
+              - heading "Share with a verified dermatologist" [level=2] [ref=f1e674]
+              - paragraph [ref=f1e675]: Send a PDF report or a time-limited link. Doctors only see what you share, and every view is logged.
+            - generic [ref=f1e676]:
+              - link "Find a Dermatologist" [ref=f1e677] [cursor=pointer]:
+                - /url: /dermatologists
+              - link "How Privacy Works" [ref=f1e680] [cursor=pointer]:
+                - /url: /privacy
+          - generic [ref=f1e681]:
+            - list [ref=f1e682]:
+              - listitem [ref=f1e683]:
+                - link "AT Dr. Aris Thorne, MD Pigmented Lesions & Dermoscopy · Remote Today, 4:30 PM" [ref=f1e684] [cursor=pointer]:
+                  - /url: /dermatologists/doc-thorne
+                  - generic [ref=f1e685]: AT
+                  - generic [ref=f1e686]:
+                    - generic [ref=f1e687]: Dr. Aris Thorne, MD
+                    - generic [ref=f1e692]: Pigmented Lesions & Dermoscopy · Remote
+                  - generic [ref=f1e693]: Today, 4:30 PM
+              - listitem [ref=f1e694]:
+                - link "NR Dr. Nadia Rahman, FCPS General & Pigmentary Dermatology · Dhaka Tomorrow, 11:00 AM" [ref=f1e695] [cursor=pointer]:
+                  - /url: /dermatologists/doc-rahman
+                  - generic [ref=f1e696]: NR
+                  - generic [ref=f1e697]:
+                    - generic [ref=f1e698]: Dr. Nadia Rahman, FCPS
+                    - generic [ref=f1e703]: General & Pigmentary Dermatology · Dhaka
+                  - generic [ref=f1e704]: Tomorrow, 11:00 AM
+              - listitem [ref=f1e705]:
+                - link "ML Dr. Maya Lin, MD Non-Melanoma Skin Cancer & Biopsy · Dhaka Tomorrow, 3:00 PM" [ref=f1e706] [cursor=pointer]:
+                  - /url: /dermatologists/doc-lin
+                  - generic [ref=f1e707]: ML
+                  - generic [ref=f1e708]:
+                    - generic [ref=f1e709]: Dr. Maya Lin, MD
+                    - generic [ref=f1e714]: Non-Melanoma Skin Cancer & Biopsy · Dhaka
+                  - generic [ref=f1e715]: Tomorrow, 3:00 PM
+            - paragraph [ref=f1e716]: Location metadata removed · Consent-gated doctor access
+        - generic [ref=f1e722]:
+          - generic [ref=f1e723]:
+            - paragraph [ref=f1e724]: Clear Next Steps
+            - heading "Every result explains why, never guesses silently." [level=2] [ref=f1e725]
+            - paragraph [ref=f1e726]: We pair AI top-3 probabilities with your ABCDE answers, red-flag checks, and change history to give one plain-language recommendation.
+            - link "About AI" [ref=f1e727] [cursor=pointer]:
+              - /url: /about-ai
+          - generic [ref=f1e730]:
+            - paragraph [ref=f1e731]: Honest Limitations & Privacy
+            - list [ref=f1e732]:
+              - listitem [ref=f1e733]:
+                - generic [ref=f1e736]: May be less accurate on darker skin tones (Fitzpatrick V–VI) due to dataset under-representation.
+              - listitem [ref=f1e737]:
+                - generic [ref=f1e740]: Not trained on nail, mucosal, eye, or dense scalp lesions.
+              - listitem [ref=f1e741]:
+                - generic [ref=f1e744]: Cannot detect skin conditions outside the 7 supported lesion classes.
+              - listitem [ref=f1e745]:
+                - generic [ref=f1e748]: Image quality (blur, poor lighting, filters) directly reduces reliability.
+        - generic [ref=f1e750]:
+          - generic [ref=f1e751]:
+            - generic [ref=f1e752]: FAQ
+            - heading "Questions people ask before their first scan" [level=2] [ref=f1e757]
+          - generic [ref=f1e758]:
+            - generic [ref=f1e759]:
+              - button "Does this diagnose skin cancer?" [expanded] [ref=f1e760] [cursor=pointer]
+              - paragraph [ref=f1e768]: No. Every result is an AI-assisted educational analysis and triage suggestion — never a medical diagnosis. Only a qualified dermatologist can diagnose skin conditions.
+            - generic [ref=f1e769]:
+              - button "How accurate is the AI model?" [ref=f1e770] [cursor=pointer]
+              - paragraph [ref=f1e774]: Accuracy depends heavily on lighting, focus, and skin tone. We keep placeholder metrics transparently labeled in our model registry and hide class emphasis whenever confidence falls below 60%.
+            - generic [ref=f1e775]:
+              - button "Are my skin photos private?" [ref=f1e776] [cursor=pointer]
+              - paragraph [ref=f1e780]: Yes. Location/EXIF metadata is stripped before upload, photos are stored privately, and dermatologists can only view records you explicitly grant consent to share.
+            - generic [ref=f1e781]:
+              - button "What if the result is unclear?" [ref=f1e782] [cursor=pointer]
+              - paragraph [ref=f1e786]: Low-confidence or poor-quality images trigger an 'Uncertain — Retake or Consult' recommendation with step-by-step capture guidance.
+          - link "Read Every Answer" [ref=f1e788] [cursor=pointer]:
+            - /url: /faq
+    - contentinfo [ref=f1e792]:
+      - generic [ref=f1e794]:
+        - heading "Start your first skin check with calm clarity." [level=2] [ref=f1e795]
+        - link "Start Skin Check" [ref=f1e797] [cursor=pointer]:
+          - /url: /scan
+      - generic [ref=f1e800]:
+        - generic [ref=f1e801]:
+          - generic [ref=f1e802]:
+            - link "DermaScan AI" [ref=f1e803] [cursor=pointer]:
+              - /url: /
+            - paragraph [ref=f1e810]: Scan · Track · Learn · Consult — built with privacy and clinical caution first.
+            - group "Language switcher" [ref=f1e811]:
+              - button "EN" [pressed] [ref=f1e812] [cursor=pointer]
+              - button "বাং" [ref=f1e813] [cursor=pointer]
+          - generic [ref=f1e814]:
+            - generic [ref=f1e815]:
+              - heading "Companion" [level=3] [ref=f1e816]
+              - list [ref=f1e817]:
+                - listitem [ref=f1e818]:
+                  - link "How It Works" [ref=f1e819] [cursor=pointer]:
+                    - /url: /how-it-works
+                - listitem [ref=f1e820]:
+                  - link "Start Skin Check" [ref=f1e821] [cursor=pointer]:
+                    - /url: /scan
+                - listitem [ref=f1e822]:
+                  - link "Patient App" [ref=f1e823] [cursor=pointer]:
+                    - /url: /dashboard/user
+                - listitem [ref=f1e824]:
+                  - link "Dermatologist" [ref=f1e825] [cursor=pointer]:
+                    - /url: /dashboard/doctor
+                - listitem [ref=f1e826]:
+                  - link "Admin" [ref=f1e827] [cursor=pointer]:
+                    - /url: /dashboard/admin
+            - generic [ref=f1e828]:
+              - heading "Learn & Safety" [level=3] [ref=f1e829]
+              - list [ref=f1e830]:
+                - listitem [ref=f1e831]:
+                  - link "Learn" [ref=f1e832] [cursor=pointer]:
+                    - /url: /learn
+                - listitem [ref=f1e833]:
+                  - link "ABCDE Guide" [ref=f1e834] [cursor=pointer]:
+                    - /url: /learn/abcde
+                - listitem [ref=f1e835]:
+                  - link "Lesion Types" [ref=f1e836] [cursor=pointer]:
+                    - /url: /learn/conditions
+                - listitem [ref=f1e837]:
+                  - link "About AI" [ref=f1e838] [cursor=pointer]:
+                    - /url: /about-ai
+                - listitem [ref=f1e839]:
+                  - link "Privacy & Safety" [ref=f1e840] [cursor=pointer]:
+                    - /url: /privacy
+            - generic [ref=f1e841]:
+              - heading "For Clinicians" [level=3] [ref=f1e842]
+              - list [ref=f1e843]:
+                - listitem [ref=f1e844]:
+                  - link "Dermatologists" [ref=f1e845] [cursor=pointer]:
+                    - /url: /dermatologists
+                - listitem [ref=f1e846]:
+                  - link "Join as a Dermatologist" [ref=f1e847] [cursor=pointer]:
+                    - /url: /for-dermatologists
+                - listitem [ref=f1e848]:
+                  - link "FAQ" [ref=f1e849] [cursor=pointer]:
+                    - /url: /faq
+                - listitem [ref=f1e850]:
+                  - link "Contact" [ref=f1e851] [cursor=pointer]:
+                    - /url: /contact
+        - generic [ref=f1e852]:
+          - paragraph [ref=f1e857]: This is an AI-generated analysis, not a medical diagnosis. Always consult a qualified dermatologist.
+          - paragraph [ref=f1e861]: If a spot is bleeding, growing fast, or you feel unwell, seek medical care promptly.
+        - generic [ref=f1e862]:
+          - paragraph [ref=f1e863]: © 2026 DermaScan AI. Educational & triage companion.
+          - paragraph [ref=f1e864]: EN / বাংলা · Privacy-first architecture
+  - generic [ref=f1e867]:
+    - generic [ref=f1e868]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f1e871]

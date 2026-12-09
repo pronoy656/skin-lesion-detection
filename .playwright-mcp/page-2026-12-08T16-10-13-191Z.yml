@@ -1,0 +1,234 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e2]:
+    - link "Skip to content" [ref=f3e3] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f3e4]:
+      - generic [ref=f3e5]:
+        - link "DermaScan AI home" [ref=f3e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f3e12]: DermaScan AI
+        - navigation "Primary navigation" [ref=f3e13]:
+          - link "How It Works" [ref=f3e14] [cursor=pointer]:
+            - /url: /how-it-works
+          - link "Learn" [ref=f3e15] [cursor=pointer]:
+            - /url: /learn
+          - link "Dermatologists" [ref=f3e16] [cursor=pointer]:
+            - /url: /dermatologists
+          - link "About AI" [ref=f3e17] [cursor=pointer]:
+            - /url: /about-ai
+        - generic [ref=f3e19]:
+          - group "Language switcher" [ref=f3e20]:
+            - button "EN" [pressed] [ref=f3e21] [cursor=pointer]
+            - button "বাং" [ref=f3e22] [cursor=pointer]
+          - button "Toggle dark mode" [ref=f3e23] [cursor=pointer]
+          - link "Log in" [ref=f3e26] [cursor=pointer]:
+            - /url: /dashboard/user
+          - link "Start Skin Check" [ref=f3e27] [cursor=pointer]:
+            - /url: /scan
+    - main [ref=f3e30]:
+      - generic [ref=f3e32]:
+        - generic [ref=f3e34]:
+          - generic [ref=f3e35]: New
+          - generic [ref=f3e39]: About AI
+        - heading "How our AI works — and where its limits are." [level=1] [ref=f3e43]
+        - paragraph [ref=f3e44]: "Designed around clinical caution: never calling a prediction a diagnosis, hiding uncertain classes below 60%, and openly stating dataset limitations."
+        - generic [ref=f3e46]:
+          - generic [ref=f3e47]:
+            - generic [ref=f3e48]: Active model card
+            - generic [ref=f3e49]: Live
+          - generic [ref=f3e51]:
+            - generic [ref=f3e52]:
+              - term [ref=f3e53]: Model name
+              - definition [ref=f3e54]: DermaCompanion-ViT
+            - generic [ref=f3e55]:
+              - term [ref=f3e56]: Version
+              - definition [ref=f3e57]: v2.4.0-preview
+            - generic [ref=f3e58]:
+              - term [ref=f3e59]: Release date
+              - definition [ref=f3e60]: 2026-10-15
+            - generic [ref=f3e61]:
+              - term [ref=f3e62]: Confidence threshold
+              - definition [ref=f3e63]: 60% minimum
+            - generic [ref=f3e64]:
+              - term [ref=f3e65]: Supported classes
+              - definition [ref=f3e66]: 7 classes
+      - generic [ref=f3e68]:
+        - generic [ref=f3e69]:
+          - heading "Validation & dataset transparency" [level=2] [ref=f3e70]
+          - paragraph [ref=f3e71]: Placeholder status clearly marked until clinical study results are published.
+          - generic [ref=f3e72]:
+            - generic [ref=f3e73]: Placeholder metrics policy
+            - paragraph [ref=f3e76]: Placeholder — pending clinical validation. We never publish unverified or fabricated accuracy percentages.
+          - generic [ref=f3e77]:
+            - paragraph [ref=f3e78]: Taxonomy & training basis
+            - paragraph [ref=f3e79]: HAM10000 / ISIC-style 7-class research taxonomy (reference baseline)
+          - generic [ref=f3e80]:
+            - paragraph [ref=f3e81]: Skin tone fairness note
+            - paragraph [ref=f3e82]: Public dermoscopy datasets contain fewer Fitzpatrick V–VI skin tone images. Because visual contrast differs across melanin levels, always pair AI checks with a dermatologist review when uncertain.
+        - generic [ref=f3e83]:
+          - heading "Known limitations" [level=2] [ref=f3e84]
+          - paragraph [ref=f3e87]: Situations where this AI companion should not be relied on alone.
+          - list [ref=f3e88]:
+            - listitem [ref=f3e89]:
+              - generic [ref=f3e90]: "01"
+              - paragraph [ref=f3e91]: May be less accurate on darker skin tones (Fitzpatrick V–VI) due to dataset under-representation.
+            - listitem [ref=f3e92]:
+              - generic [ref=f3e93]: "02"
+              - paragraph [ref=f3e94]: Not trained on nail, mucosal, eye, or dense scalp lesions.
+            - listitem [ref=f3e95]:
+              - generic [ref=f3e96]: "03"
+              - paragraph [ref=f3e97]: Cannot detect skin conditions outside the 7 supported lesion classes.
+            - listitem [ref=f3e98]:
+              - generic [ref=f3e99]: "04"
+              - paragraph [ref=f3e100]: Image quality (blur, poor lighting, filters) directly reduces reliability.
+      - generic [ref=f3e102]:
+        - generic [ref=f3e103]:
+          - generic [ref=f3e104]:
+            - paragraph [ref=f3e105]: Taxonomy
+            - heading "Supported lesion classes" [level=2] [ref=f3e106]
+          - link "See each class" [ref=f3e108] [cursor=pointer]:
+            - /url: /learn/conditions
+        - generic [ref=f3e111]:
+          - generic [ref=f3e112]:
+            - generic [ref=f3e113]:
+              - generic [ref=f3e114]: nv
+              - generic [ref=f3e115]: Low concern
+            - paragraph [ref=f3e120]: Common Mole (Melanocytic Nevus)
+            - paragraph [ref=f3e121]: A common, typically harmless collection of pigment-producing cells with even borders and uniform color.
+          - generic [ref=f3e122]:
+            - generic [ref=f3e123]:
+              - generic [ref=f3e124]: bkl
+              - generic [ref=f3e125]: Low concern
+            - paragraph [ref=f3e130]: Benign Keratosis (Sun Spot / Seborrheic)
+            - paragraph [ref=f3e131]: Non-cancerous surface skin growths such as seborrheic keratoses or solar lentigines.
+          - generic [ref=f3e132]:
+            - generic [ref=f3e133]:
+              - generic [ref=f3e134]: df
+              - generic [ref=f3e135]: Low concern
+            - paragraph [ref=f3e140]: Dermatofibroma (Firm Skin Nodule)
+            - paragraph [ref=f3e141]: A benign, firm fibrous bump under the skin, often appearing after a minor injury or insect bite.
+          - generic [ref=f3e142]:
+            - generic [ref=f3e143]:
+              - generic [ref=f3e144]: vasc
+              - generic [ref=f3e145]: Low concern
+            - paragraph [ref=f3e150]: Vascular Spot (Cherry Angioma / Blood Vessel)
+            - paragraph [ref=f3e151]: Benign red or purple skin marks formed by small clusters of surface blood vessels.
+          - generic [ref=f3e152]:
+            - generic [ref=f3e153]:
+              - generic [ref=f3e154]: akiec
+              - generic [ref=f3e155]: High priority
+            - paragraph [ref=f3e159]: Sun-Damaged Patch (Actinic Keratosis)
+            - paragraph [ref=f3e160]: A rough, scaly pre-cancerous patch caused by long-term sun exposure that should be checked by a doctor.
+          - generic [ref=f3e161]:
+            - generic [ref=f3e162]:
+              - generic [ref=f3e163]: bcc
+              - generic [ref=f3e164]: High priority
+            - paragraph [ref=f3e168]: Basal Cell Carcinoma (Possible)
+            - paragraph [ref=f3e169]: A slow-growing form of skin cancer that often appears as a pearly bump or non-healing sore and needs clinical care.
+          - generic [ref=f3e170]:
+            - generic [ref=f3e171]:
+              - generic [ref=f3e172]: mel
+              - generic [ref=f3e173]: High priority
+            - paragraph [ref=f3e177]: Melanoma (High-Priority Concern)
+            - paragraph [ref=f3e178]: A serious form of pigment-cell skin cancer where early evaluation by a dermatologist makes a critical difference.
+      - generic [ref=f3e179]:
+        - generic [ref=f3e180]:
+          - generic [ref=f3e181]:
+            - paragraph [ref=f3e182]: Releases
+            - heading "Model changelog" [level=2] [ref=f3e183]
+          - list [ref=f3e184]:
+            - listitem [ref=f3e185]:
+              - generic [ref=f3e187]:
+                - generic [ref=f3e188]: v2.4.0-preview
+                - generic [ref=f3e189]: 2026-10-15
+                - generic [ref=f3e190]: Current
+              - paragraph [ref=f3e191]: Added 60% low-confidence safety fallback, quality blur/brightness gating, and red-flag override rules.
+            - listitem [ref=f3e192]:
+              - generic [ref=f3e194]:
+                - generic [ref=f3e195]: v2.3.0
+                - generic [ref=f3e196]: 2026-07-22
+              - paragraph [ref=f3e197]: Expanded attention heatmap calibration and bilingual EN/বাংলা lesion descriptions.
+            - listitem [ref=f3e198]:
+              - generic [ref=f3e200]:
+                - generic [ref=f3e201]: v2.1.0
+                - generic [ref=f3e202]: 2026-03-10
+              - paragraph [ref=f3e203]: Initial 7-class HAM10000-taxonomy baseline with temporal change comparison.
+        - generic [ref=f3e205]:
+          - generic [ref=f3e206]: This is an AI-generated analysis, not a medical diagnosis. Always consult a qualified dermatologist.
+          - link "Try Guest Quick Scan" [ref=f3e211] [cursor=pointer]:
+            - /url: /scan
+    - contentinfo [ref=f3e212]:
+      - generic [ref=f3e214]:
+        - heading "Start your first skin check with calm clarity." [level=2] [ref=f3e215]
+        - link "Start Skin Check" [ref=f3e217] [cursor=pointer]:
+          - /url: /scan
+      - generic [ref=f3e220]:
+        - generic [ref=f3e221]:
+          - generic [ref=f3e222]:
+            - link "DermaScan AI" [ref=f3e223] [cursor=pointer]:
+              - /url: /
+            - paragraph [ref=f3e230]: Scan · Track · Learn · Consult — built with privacy and clinical caution first.
+            - group "Language switcher" [ref=f3e231]:
+              - button "EN" [pressed] [ref=f3e232] [cursor=pointer]
+              - button "বাং" [ref=f3e233] [cursor=pointer]
+          - generic [ref=f3e234]:
+            - generic [ref=f3e235]:
+              - heading "Companion" [level=3] [ref=f3e236]
+              - list [ref=f3e237]:
+                - listitem [ref=f3e238]:
+                  - link "How It Works" [ref=f3e239] [cursor=pointer]:
+                    - /url: /how-it-works
+                - listitem [ref=f3e240]:
+                  - link "Start Skin Check" [ref=f3e241] [cursor=pointer]:
+                    - /url: /scan
+                - listitem [ref=f3e242]:
+                  - link "Patient App" [ref=f3e243] [cursor=pointer]:
+                    - /url: /dashboard/user
+                - listitem [ref=f3e244]:
+                  - link "Dermatologist" [ref=f3e245] [cursor=pointer]:
+                    - /url: /dashboard/doctor
+                - listitem [ref=f3e246]:
+                  - link "Admin" [ref=f3e247] [cursor=pointer]:
+                    - /url: /dashboard/admin
+            - generic [ref=f3e248]:
+              - heading "Learn & Safety" [level=3] [ref=f3e249]
+              - list [ref=f3e250]:
+                - listitem [ref=f3e251]:
+                  - link "Learn" [ref=f3e252] [cursor=pointer]:
+                    - /url: /learn
+                - listitem [ref=f3e253]:
+                  - link "ABCDE Guide" [ref=f3e254] [cursor=pointer]:
+                    - /url: /learn/abcde
+                - listitem [ref=f3e255]:
+                  - link "Lesion Types" [ref=f3e256] [cursor=pointer]:
+                    - /url: /learn/conditions
+                - listitem [ref=f3e257]:
+                  - link "About AI" [ref=f3e258] [cursor=pointer]:
+                    - /url: /about-ai
+                - listitem [ref=f3e259]:
+                  - link "Privacy & Safety" [ref=f3e260] [cursor=pointer]:
+                    - /url: /privacy
+            - generic [ref=f3e261]:
+              - heading "For Clinicians" [level=3] [ref=f3e262]
+              - list [ref=f3e263]:
+                - listitem [ref=f3e264]:
+                  - link "Dermatologists" [ref=f3e265] [cursor=pointer]:
+                    - /url: /dermatologists
+                - listitem [ref=f3e266]:
+                  - link "Join as a Dermatologist" [ref=f3e267] [cursor=pointer]:
+                    - /url: /for-dermatologists
+                - listitem [ref=f3e268]:
+                  - link "FAQ" [ref=f3e269] [cursor=pointer]:
+                    - /url: /faq
+                - listitem [ref=f3e270]:
+                  - link "Contact" [ref=f3e271] [cursor=pointer]:
+                    - /url: /contact
+        - generic [ref=f3e272]:
+          - paragraph [ref=f3e277]: This is an AI-generated analysis, not a medical diagnosis. Always consult a qualified dermatologist.
+          - paragraph [ref=f3e281]: If a spot is bleeding, growing fast, or you feel unwell, seek medical care promptly.
+        - generic [ref=f3e282]:
+          - paragraph [ref=f3e283]: © 2026 DermaScan AI. Educational & triage companion.
+          - paragraph [ref=f3e284]: EN / বাংলা · Privacy-first architecture
+  - generic [ref=f3e287]:
+    - generic [ref=f3e288]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f3e291]

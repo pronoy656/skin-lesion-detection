@@ -1,0 +1,117 @@
+[     406ms] [LOG] %c Console Ninja extension is connected to Next.js browser, background: rgb(30,30,30); color: rgb(255,213,92) see https://tinyurl.com/2vt8jxzw for more info. @ :1
+[     411ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[     433ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   11606ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   11695ms] [LOG] [Fast Refresh] done in 86ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   49918ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   50017ms] [LOG] [Fast Refresh] done in 85ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   60860ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   60953ms] [LOG] [Fast Refresh] done in 90ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   80295ms] [LOG] %c Console Ninja extension is connected to Next.js browser, background: rgb(30,30,30); color: rgb(255,213,92) see https://tinyurl.com/2vt8jxzw for more info. @ :1
+[   80334ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   83043ms] [LOG] %c Console Ninja extension is connected to Next.js browser, background: rgb(30,30,30); color: rgb(255,213,92) see https://tinyurl.com/2vt8jxzw for more info. @ :1
+[   83086ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   85811ms] [LOG] %c Console Ninja extension is connected to Next.js browser, background: rgb(30,30,30); color: rgb(255,213,92) see https://tinyurl.com/2vt8jxzw for more info. @ :1
+[   85844ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   88520ms] [LOG] %c Console Ninja extension is connected to Next.js browser, background: rgb(30,30,30); color: rgb(255,213,92) see https://tinyurl.com/2vt8jxzw for more info. @ :1
+[   88549ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   91240ms] [LOG] %c Console Ninja extension is connected to Next.js browser, background: rgb(30,30,30); color: rgb(255,213,92) see https://tinyurl.com/2vt8jxzw for more info. @ :1
+[   91279ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   94006ms] [LOG] %c Console Ninja extension is connected to Next.js browser, background: rgb(30,30,30); color: rgb(255,213,92) see https://tinyurl.com/2vt8jxzw for more info. @ :1
+[   94058ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[  183944ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  183959ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  184458ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  184473ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  184505ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=dS0JOQVpFJAdSvgCPpv-a' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js:16292
+[  184960ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  184975ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  185473ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  185488ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  185520ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=dS0JOQVpFJAdSvgCPpv-a' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js:16292
+[  185989ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  186003ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  186491ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  186506ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  186523ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=dS0JOQVpFJAdSvgCPpv-a' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js:16292
+[  186995ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  187011ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  187502ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  187518ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  187534ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=dS0JOQVpFJAdSvgCPpv-a' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js:16292
+[  188008ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  188023ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  188515ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  188531ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  188547ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=dS0JOQVpFJAdSvgCPpv-a' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js:16292
+[  189021ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  189036ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  189527ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  189543ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  190035ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  190051ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  190538ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  190553ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  191043ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  191058ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  191549ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  191565ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  192057ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  192072ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  192562ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  192575ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  193078ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  193093ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  193561ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=dS0JOQVpFJAdSvgCPpv-a' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js:16292
+[  193592ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  193608ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  194109ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  194124ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  194613ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  194629ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  195130ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  195144ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  195646ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  195661ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  196160ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  196176ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  196670ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  196685ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  197180ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  197196ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  197683ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  197699ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  198185ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  198201ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  198564ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=dS0JOQVpFJAdSvgCPpv-a' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js:16292
+[  198690ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  198705ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  199193ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  199208ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  199703ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  199719ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  200216ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  200231ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  200723ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  200738ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  201239ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  201253ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  201755ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  201770ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  202273ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  202288ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  202777ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  202792ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  203293ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  203307ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  203574ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=dS0JOQVpFJAdSvgCPpv-a' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js:16292
+[  203796ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  203810ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  204313ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  204329ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  204821ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  204833ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:56554/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ :1
+[  208579ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=dS0JOQVpFJAdSvgCPpv-a' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js:16292
+[  213583ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=dS0JOQVpFJAdSvgCPpv-a' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js:16292
+[  218601ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=dS0JOQVpFJAdSvgCPpv-a' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js:16292
+[  223615ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=dS0JOQVpFJAdSvgCPpv-a' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js:16292

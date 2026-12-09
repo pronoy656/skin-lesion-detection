@@ -1,0 +1,475 @@
+- generic [active] [ref=f40e1]:
+  - generic [ref=f40e2]:
+    - link "Skip to content" [ref=f40e3] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f40e4]:
+      - generic [ref=f40e5]:
+        - link "DermaScan AI home" [ref=f40e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f40e12]: DermaScan AI
+        - navigation "Primary navigation" [ref=f40e13]:
+          - link "কীভাবে কাজ করে" [ref=f40e14] [cursor=pointer]:
+            - /url: /how-it-works
+          - link "জানুন" [ref=f40e15] [cursor=pointer]:
+            - /url: /learn
+          - link "চর্মরোগ বিশেষজ্ঞ" [ref=f40e16] [cursor=pointer]:
+            - /url: /dermatologists
+          - link "এআই সম্পর্কে" [ref=f40e17] [cursor=pointer]:
+            - /url: /about-ai
+        - generic [ref=f40e18]:
+          - group "Language switcher" [ref=f40e19]:
+            - button "EN" [ref=f40e20] [cursor=pointer]
+            - button "বাং" [pressed] [ref=f40e21] [cursor=pointer]
+          - button "ডার্ক মোড পরিবর্তন" [ref=f40e22] [cursor=pointer]
+          - link "লগ ইন" [ref=f40e25] [cursor=pointer]:
+            - /url: /dashboard/user
+          - link "স্কিন চেক শুরু করুন" [ref=f40e26] [cursor=pointer]:
+            - /url: /scan
+    - main [ref=f40e29]:
+      - generic [ref=f40e30]:
+        - generic [ref=f40e31]:
+          - generic [ref=f40e32]:
+            - generic [ref=f40e34]:
+              - generic [ref=f40e35]: নতুন
+              - generic [ref=f40e39]: এআই-চালিত ত্বকের স্বাস্থ্য সঙ্গী
+            - heading "এআই স্কিন চেক DermaScan-এর সাথে বুঝে নিন প্রতিটি দাগ" [level=1] [ref=f40e40]
+          - generic [ref=f40e42]:
+            - generic [ref=f40e43]:
+              - paragraph [ref=f40e44]: তিল বা দাগের ছবি তুলুন, ৩০ সেকেন্ডে এআই-সহায়িত পরবর্তী পদক্ষেপ জানুন, বডি ম্যাপে ট্র্যাক করুন এবং প্রয়োজনে যাচাইকৃত চর্মরোগ বিশেষজ্ঞের সাথে শেয়ার করুন।
+              - generic [ref=f40e45]:
+                - link "স্কিন চেক শুরু করুন" [ref=f40e46] [cursor=pointer]:
+                  - /url: /scan
+                - link "গাইড পড়ুন" [ref=f40e49] [cursor=pointer]:
+                  - /url: "#guide"
+              - list [ref=f40e52]:
+                - listitem [ref=f40e53]: প্রায় ৩০ সেকেন্ডে পরবর্তী পদক্ষেপ
+                - listitem [ref=f40e57]: নির্দেশনা, কখনো রোগ নির্ণয় নয়
+                - listitem [ref=f40e61]: প্রতিটি ছবি থেকে লোকেশন তথ্য মুছে ফেলা হয়
+            - generic [ref=f40e66]:
+              - img "হাতে ধরা ফোনে DermaScan AI দিয়ে ত্বক পরীক্ষা" [ref=f40e67]
+              - generic [ref=f40e69]:
+                - generic [ref=f40e70]: 9:41
+                - generic [ref=f40e81]: DermaScan AI
+                - generic [ref=f40e93]: স্ক্যান সম্পূর্ণ
+                - generic [ref=f40e104]:
+                  - generic [ref=f40e109]:
+                    - generic [ref=f40e110]: ৮৭%
+                    - generic [ref=f40e111]: মিল
+                  - generic [ref=f40e112]:
+                    - generic [ref=f40e113]: বাসায় পর্যবেক্ষণ
+                    - paragraph [ref=f40e115]: সাধারণ তিল
+                    - paragraph [ref=f40e116]: স্বাভাবিক দেখাচ্ছে। ৩ মাস পর আবার দেখুন।
+                - generic [ref=f40e117]:
+                  - generic [ref=f40e118]: বিস্তারিত
+                  - generic [ref=f40e124]:
+                    - generic [ref=f40e129]: দাগের ধরন
+                    - generic [ref=f40e130]: মেলানোসাইটিক নেভাস
+                  - generic [ref=f40e131]:
+                    - generic [ref=f40e135]: আত্মবিশ্বাস
+                    - generic [ref=f40e136]: ৮৭%
+                  - generic [ref=f40e137]:
+                    - generic [ref=f40e143]: আকার
+                    - generic [ref=f40e144]: ~ ৪.২ মিমি
+                  - generic [ref=f40e145]:
+                    - generic [ref=f40e149]: অবস্থান
+                    - generic [ref=f40e150]: বাম বাহু
+                - generic [ref=f40e154]:
+                  - generic [ref=f40e155]: পরবর্তী পদক্ষেপ
+                  - generic [ref=f40e156]: পরিবর্তন দেখতে ৩ মাস পর আবার স্ক্যান করুন।
+                - generic [ref=f40e160]: আবার স্ক্যান
+            - generic [ref=f40e167]:
+              - generic [ref=f40e168]:
+                - generic [ref=f40e169]:
+                  - generic [ref=f40e170]: ট্র্যাক করা দাগ
+                  - paragraph [ref=f40e173]: 12 টি
+                  - generic [ref=f40e174]:
+                    - generic [ref=f40e175]: ৩টি অঞ্চল
+                    - generic [ref=f40e176]: সিঙ্কড
+                - generic [ref=f40e177]:
+                  - generic [ref=f40e178]: ৯০ দিনের পরিবর্তন
+                  - paragraph [ref=f40e184]: +3% আকার
+                  - generic [ref=f40e185]:
+                    - generic [ref=f40e186]: "লক্ষ্য: < ৫%"
+                    - generic [ref=f40e187]: স্থিতিশীল
+              - link "NR বিশেষজ্ঞের পরামর্শ যাচাইকৃত · আজ অনলাইনে" [ref=f40e188] [cursor=pointer]:
+                - /url: /dermatologists
+                - generic [ref=f40e189]: NR
+                - generic [ref=f40e190]:
+                  - generic [ref=f40e191]: বিশেষজ্ঞের পরামর্শ
+                  - generic [ref=f40e192]: যাচাইকৃত · আজ অনলাইনে
+        - generic [ref=f40e199]:
+          - generic [ref=f40e206]:
+            - term [ref=f40e207]: ৭টি শ্রেণি
+            - definition [ref=f40e208]: HAM10000-ধাঁচের ত্বকের দাগের শ্রেণিবিন্যাস
+          - generic [ref=f40e213]:
+            - term [ref=f40e214]: < ৬০% সুরক্ষা
+            - definition [ref=f40e215]: কম আত্মবিশ্বাসের ফলাফল স্বয়ংক্রিয়ভাবে আলাদা করা হয়
+          - generic [ref=f40e221]:
+            - term [ref=f40e222]: সম্মতি-ভিত্তিক
+            - definition [ref=f40e223]: EXIF তথ্য মুছে ফেলা হয় · ডাক্তারের অ্যাক্সেস নিয়ন্ত্রণযোগ্য
+          - generic [ref=f40e230]:
+            - term [ref=f40e231]: EN / বাংলা
+            - definition [ref=f40e232]: সম্পূর্ণ ইংরেজি ও বাংলা ইন্টারফেস
+        - generic [ref=f40e234]:
+          - generic [ref=f40e235]:
+            - generic [ref=f40e236]: ব্যবহার নির্দেশিকা
+            - heading "পাঁচ ধাপে DermaScan ব্যবহার করুন" [level=2] [ref=f40e241]
+            - paragraph [ref=f40e242]: প্রথম ছবি থেকে বিশেষজ্ঞের মতামত পর্যন্ত — প্রতিটি ধাপ নিচে সহজভাবে বোঝানো হয়েছে।
+          - list [ref=f40e243]:
+            - listitem [ref=f40e244]:
+              - link "01 স্পষ্ট ছবি তুলুন দিনের আলো, ১০–১৫ সেমি দূর, দাগ মাঝখানে। ধাপটি দেখুন" [ref=f40e245] [cursor=pointer]:
+                - /url: "#step-1"
+                - generic [ref=f40e246]: "01"
+                - generic [ref=f40e252]:
+                  - heading "স্পষ্ট ছবি তুলুন" [level=3] [ref=f40e253]
+                  - paragraph [ref=f40e254]: দিনের আলো, ১০–১৫ সেমি দূর, দাগ মাঝখানে।
+                - generic [ref=f40e255]: ধাপটি দেখুন
+            - listitem [ref=f40e258]:
+              - link "02 ৬টি দ্রুত প্রশ্নের উত্তর দিন ABCDE লক্ষণ ও জরুরি উপসর্গ। ধাপটি দেখুন" [ref=f40e259] [cursor=pointer]:
+                - /url: "#step-2"
+                - generic [ref=f40e260]: "02"
+                - generic [ref=f40e266]:
+                  - heading "৬টি দ্রুত প্রশ্নের উত্তর দিন" [level=3] [ref=f40e267]
+                  - paragraph [ref=f40e268]: ABCDE লক্ষণ ও জরুরি উপসর্গ।
+                - generic [ref=f40e269]: ধাপটি দেখুন
+            - listitem [ref=f40e272]:
+              - link "03 ফলাফল বুঝে নিন কারণসহ একটি সহজ পরবর্তী পদক্ষেপ। ধাপটি দেখুন" [ref=f40e273] [cursor=pointer]:
+                - /url: "#step-3"
+                - generic [ref=f40e274]: "03"
+                - generic [ref=f40e284]:
+                  - heading "ফলাফল বুঝে নিন" [level=3] [ref=f40e285]
+                  - paragraph [ref=f40e286]: কারণসহ একটি সহজ পরবর্তী পদক্ষেপ।
+                - generic [ref=f40e287]: ধাপটি দেখুন
+            - listitem [ref=f40e290]:
+              - link "04 সময়ের সাথে ট্র্যাক করুন বডি ম্যাপে পিন করে তুলনা করুন। ধাপটি দেখুন" [ref=f40e291] [cursor=pointer]:
+                - /url: "#step-4"
+                - generic [ref=f40e292]: "04"
+                - generic [ref=f40e298]:
+                  - heading "সময়ের সাথে ট্র্যাক করুন" [level=3] [ref=f40e299]
+                  - paragraph [ref=f40e300]: বডি ম্যাপে পিন করে তুলনা করুন।
+                - generic [ref=f40e301]: ধাপটি দেখুন
+            - listitem [ref=f40e304]:
+              - link "05 ডাক্তারের সাথে শেয়ার করুন সম্মতি-ভিত্তিক বিশেষজ্ঞ অ্যাক্সেস। ধাপটি দেখুন" [ref=f40e305] [cursor=pointer]:
+                - /url: "#step-5"
+                - generic [ref=f40e306]: "05"
+                - generic [ref=f40e313]:
+                  - heading "ডাক্তারের সাথে শেয়ার করুন" [level=3] [ref=f40e314]
+                  - paragraph [ref=f40e315]: সম্মতি-ভিত্তিক বিশেষজ্ঞ অ্যাক্সেস।
+                - generic [ref=f40e316]: ধাপটি দেখুন
+        - generic [ref=f40e320]:
+          - generic [ref=f40e321]:
+            - generic [ref=f40e322]:
+              - generic [ref=f40e323]:
+                - generic [ref=f40e324]: "01"
+                - generic [ref=f40e328]: স্ক্যানের আগে
+              - heading "এমন ছবি তুলুন যা এআই ঠিকভাবে পড়তে পারে" [level=2] [ref=f40e329]
+              - paragraph [ref=f40e330]: বেশিরভাগ অস্পষ্ট ফলাফলের কারণ ঝাপসা ছবি ও খারাপ আলো। ৩০ সেকেন্ডের প্রস্তুতিতে পরীক্ষা অনেক নির্ভরযোগ্য হয়।
+            - list [ref=f40e331]:
+              - listitem [ref=f40e332]: জানালার পাশে নরম দিনের আলোয় দাঁড়ান — ফ্ল্যাশ বা হলুদ বাতি নয়।
+              - listitem [ref=f40e336]: ফোন ১০–১৫ সেমি দূরে, ত্বকের সমান্তরালে রাখুন এবং ট্যাপ করে ফোকাস করুন।
+              - listitem [ref=f40e340]: দাগের চারপাশে কিছু স্বাভাবিক ত্বক রাখুন এবং মাপের জন্য পাশে একটি কয়েন রাখুন।
+              - listitem [ref=f40e344]: ছবি ফোন থেকে যাওয়ার আগেই লোকেশন তথ্য (EXIF/GPS) মুছে ফেলা হয়।
+          - generic [ref=f40e348]:
+            - generic [ref=f40e349]:
+              - generic [ref=f40e350]:
+                - generic [ref=f40e351]:
+                  - img "দিনের আলোয় তোলা স্পষ্ট তিলের ছবি" [ref=f40e353]
+                  - generic [ref=f40e354]: সঠিক
+                - paragraph [ref=f40e358]: স্পষ্ট, মাঝখানে, দিনের আলো
+              - generic [ref=f40e359]:
+                - generic [ref=f40e360]:
+                  - img "অন্ধকার ও ঝাপসা তিলের ছবি" [ref=f40e362]
+                  - generic [ref=f40e363]: ভুল
+                - paragraph [ref=f40e368]: অন্ধকার, ঝাপসা, ফ্ল্যাশ
+            - generic [ref=f40e369]:
+              - generic [ref=f40e370]: দিনের আলো
+              - generic [ref=f40e377]: ১০–১৫ সেমি
+              - generic [ref=f40e384]: ট্যাপ-ফোকাস
+        - generic [ref=f40e392]:
+          - generic [ref=f40e393]:
+            - generic [ref=f40e394]:
+              - generic [ref=f40e395]:
+                - generic [ref=f40e396]: "02"
+                - generic [ref=f40e400]: নিরাপত্তা প্রশ্ন
+              - heading "আপনি কী লক্ষ্য করেছেন তা জানান" [level=2] [ref=f40e401]
+              - paragraph [ref=f40e402]: যে ABCDE লক্ষণ দেখছেন তা টিক দিন। জরুরি উপসর্গ থাকলে তা সবসময় এআই স্কোরের চেয়ে বেশি গুরুত্ব পায়। কার্ডে চেষ্টা করে দেখুন।
+            - link "ABCDE গাইড খুলুন" [ref=f40e403] [cursor=pointer]:
+              - /url: /learn/abcde
+          - generic [ref=f40e408]:
+            - generic [ref=f40e409]:
+              - generic [ref=f40e410]: দ্রুত নিরাপত্তা যাচাই
+              - generic [ref=f40e411]: 1/6 চিহ্নিত
+            - list [ref=f40e412]:
+              - listitem [ref=f40e413]:
+                - switch "A অসামঞ্জস্য — দুই অর্ধেক আলাদা" [checked] [ref=f40e414] [cursor=pointer]:
+                  - generic [ref=f40e415]: A
+                  - generic [ref=f40e416]: অসামঞ্জস্য — দুই অর্ধেক আলাদা
+              - listitem [ref=f40e419]:
+                - switch "B কিনারা — খাঁজকাটা বা ঝাপসা" [ref=f40e420] [cursor=pointer]:
+                  - generic [ref=f40e421]: B
+                  - generic [ref=f40e422]: কিনারা — খাঁজকাটা বা ঝাপসা
+              - listitem [ref=f40e425]:
+                - switch "C রঙ — একাধিক রঙের মিশ্রণ" [ref=f40e426] [cursor=pointer]:
+                  - generic [ref=f40e427]: C
+                  - generic [ref=f40e428]: রঙ — একাধিক রঙের মিশ্রণ
+              - listitem [ref=f40e431]:
+                - switch "D ব্যাস — ৬ মিমি বা বড়" [ref=f40e432] [cursor=pointer]:
+                  - generic [ref=f40e433]: D
+                  - generic [ref=f40e434]: ব্যাস — ৬ মিমি বা বড়
+              - listitem [ref=f40e437]:
+                - switch "E পরিবর্তন — সম্প্রতি বদলেছে" [ref=f40e438] [cursor=pointer]:
+                  - generic [ref=f40e439]: E
+                  - generic [ref=f40e440]: পরিবর্তন — সম্প্রতি বদলেছে
+              - listitem [ref=f40e443]:
+                - switch "রক্তপাত, ব্যথা বা দ্রুত বৃদ্ধি" [ref=f40e444] [cursor=pointer]
+            - generic [ref=f40e451]:
+              - generic [ref=f40e452]: প্রস্তাবিত পদক্ষেপ
+              - generic [ref=f40e453]: বাসায় পর্যবেক্ষণ করুন
+        - generic [ref=f40e459]:
+          - generic [ref=f40e460]:
+            - generic [ref=f40e461]:
+              - generic [ref=f40e462]:
+                - generic [ref=f40e463]: "03"
+                - generic [ref=f40e467]: আপনার ফলাফল
+              - heading "একটি স্পষ্ট পরবর্তী পদক্ষেপ, কখনো রোগ নির্ণয় নয়" [level=2] [ref=f40e468]
+              - paragraph [ref=f40e469]: প্রতিটি ফলাফল চারটি পরবর্তী পদক্ষেপের একটি। কার্ডে “Why?” চাপলে কোন নিয়মে ফলাফল এসেছে তা দেখবেন।
+            - list [ref=f40e470]:
+              - listitem [ref=f40e471]:
+                - generic [ref=f40e472]: বাসায় পর্যবেক্ষণ করুন
+                - paragraph [ref=f40e477]: কম ঝুঁকির ধরন। ৩ মাস পর আবার পরীক্ষার রিমাইন্ডার দেওয়া হবে।
+              - listitem [ref=f40e478]:
+                - generic [ref=f40e479]: কয়েক সপ্তাহের মধ্যে দেখান
+                - paragraph [ref=f40e484]: কিছু লক্ষণ বিশেষজ্ঞকে দেখানো উচিত। সুবিধামতো সময় নিন।
+              - listitem [ref=f40e485]:
+                - generic [ref=f40e486]: দ্রুত চর্মরোগ বিশেষজ্ঞ দেখান
+                - paragraph [ref=f40e490]: উচ্চ ঝুঁকির ধরন বা জরুরি লক্ষণ। দ্রুত অ্যাপয়েন্টমেন্ট নিন।
+              - listitem [ref=f40e491]:
+                - generic [ref=f40e492]: আবার ছবি তুলুন বা পরামর্শ নিন
+                - paragraph [ref=f40e497]: আত্মবিশ্বাস ৬০%-এর কম — আমরা অনুমান করি না। ভালো আলোয় আবার তুলুন।
+          - generic [ref=f40e499]:
+            - generic [ref=f40e500]:
+              - generic [ref=f40e503]:
+                - text: "দাগ #০৪"
+                - generic [ref=f40e504]: · বাম বাহু
+              - generic [ref=f40e505]: বাসায় পর্যবেক্ষণ করুন
+            - generic [ref=f40e510]:
+              - generic [ref=f40e511]:
+                - img "ডার্মোস্কোপে তোলা একটি সাধারণ তিল" [ref=f40e513]
+                - button "অ্যাটেনশন দেখুন" [ref=f40e514] [cursor=pointer]
+              - generic [ref=f40e518]:
+                - generic [ref=f40e519]:
+                  - paragraph [ref=f40e520]: সম্ভাব্য মিল
+                  - paragraph [ref=f40e521]: সাধারণ তিল (মেলানোসাইটিক নেভাস)
+                - generic [ref=f40e522]:
+                  - generic [ref=f40e523]:
+                    - generic [ref=f40e524]: Melanocytic nevus
+                    - generic [ref=f40e525]: 87%
+                  - 'progressbar "Melanocytic nevus: 87% confidence" [ref=f40e526]'
+                - generic [ref=f40e527]:
+                  - generic [ref=f40e528]:
+                    - generic [ref=f40e529]: ব্যাস
+                    - text: ৪.২ মিমি
+                  - generic [ref=f40e530]:
+                    - generic [ref=f40e531]: ৯০ দিনে
+                    - text: +৩%
+                  - generic [ref=f40e532]:
+                    - generic [ref=f40e533]: ছবির মান
+                    - text: ভালো
+              - generic [ref=f40e534]:
+                - generic [ref=f40e535]:
+                  - generic [ref=f40e536]: কিনারা মসৃণ, ৯০ দিনে স্থিতিশীল। ৩ মাস পর আবার পরীক্ষা করুন।
+                  - button "Why?" [expanded] [ref=f40e537] [cursor=pointer]
+                - generic [ref=f40e542]:
+                  - paragraph [ref=f40e543]: • আত্মবিশ্বাস (৮৭%) ≥ ৬০% ন্যূনতম মান
+                  - paragraph [ref=f40e544]: • কোনো জরুরি উপসর্গ নেই (রক্তপাত বা দ্রুত বৃদ্ধি নেই)
+                  - paragraph [ref=f40e545]: • কম ঝুঁকিপূর্ণ শ্রেণি; ৩ মাস পর পুনরায় দেখার পরামর্শ
+        - generic [ref=f40e547]:
+          - generic [ref=f40e548]:
+            - generic [ref=f40e549]:
+              - generic [ref=f40e550]: "04"
+              - generic [ref=f40e554]: পরিবর্তন ট্র্যাক
+            - heading "প্রতিটি দাগ পিন করুন এবং মাসে মাসে তুলনা করুন" [level=2] [ref=f40e555]
+            - paragraph [ref=f40e556]: পরিবর্তনই সবচেয়ে বড় সতর্ক সংকেত। দুটি পরীক্ষা তুলনা করতে স্লাইডার টানুন এবং বডি ম্যাপের পিনে ট্যাপ করুন।
+          - generic [ref=f40e557]:
+            - generic [ref=f40e559]:
+              - img "ডিসেম্বরে তোলা একই তিলের ছবি" [ref=f40e562]
+              - img "সেপ্টেম্বরে তোলা তিলের ছবি" [ref=f40e565]
+              - generic: সেপ্টেম্বর ২০২৬
+              - generic: ডিসেম্বর ২০২৬ (+৬%)
+              - slider "Before and after comparison slider" [ref=f40e566]
+            - generic [ref=f40e570]:
+              - generic [ref=f40e571]:
+                - generic [ref=f40e572]: বাম বাহুর তিল
+                - generic [ref=f40e573]: বাম বাহু / কাঁধ
+              - generic [ref=f40e574]:
+                - generic [ref=f40e575]:
+                  - generic [ref=f40e576]:
+                    - button "সামনে" [pressed] [ref=f40e577] [cursor=pointer]
+                    - button "পেছনে" [ref=f40e578] [cursor=pointer]
+                  - generic [ref=f40e579]:
+                    - generic [ref=f40e580]:
+                      - button "নারী" [pressed] [ref=f40e581] [cursor=pointer]
+                      - button "পুরুষ" [ref=f40e582] [cursor=pointer]
+                    - button "শরীর ঘোরান" [ref=f40e583] [cursor=pointer]
+                - generic [ref=f40e587]:
+                  - img "সামনের দিক" [ref=f40e588]:
+                    - generic "বাম বাহুর তিল (বাম বাহু / কাঁধ)" [ref=f40e606] [cursor=pointer]
+                    - generic "বুকের রোদে-পোড়া দাগ (বুক / ওপরের ধড়)" [ref=f40e609] [cursor=pointer]
+                  - generic [ref=f40e611]: সামনের দিক
+                - generic [ref=f40e612]:
+                  - generic [ref=f40e613]: পর্যবেক্ষণ
+                  - generic [ref=f40e615]: শিগগির দেখান
+                  - generic [ref=f40e617]: ডাক্তার দেখান
+                  - generic [ref=f40e619]: অনিশ্চিত
+        - generic [ref=f40e622]:
+          - generic [ref=f40e623]:
+            - generic [ref=f40e624]:
+              - generic [ref=f40e625]:
+                - generic [ref=f40e626]: "05"
+                - generic [ref=f40e630]: বিশেষজ্ঞের মতামত
+              - heading "যাচাইকৃত চর্মরোগ বিশেষজ্ঞের সাথে শেয়ার করুন" [level=2] [ref=f40e631]
+              - paragraph [ref=f40e632]: পিডিএফ রিপোর্ট বা সময়সীমাবদ্ধ লিংক পাঠান। ডাক্তার শুধু আপনার শেয়ার করা তথ্য দেখেন এবং প্রতিটি দেখা লগ হয়।
+            - generic [ref=f40e633]:
+              - link "বিশেষজ্ঞ খুঁজুন" [ref=f40e634] [cursor=pointer]:
+                - /url: /dermatologists
+              - link "গোপনীয়তা কীভাবে কাজ করে" [ref=f40e637] [cursor=pointer]:
+                - /url: /privacy
+          - generic [ref=f40e638]:
+            - list [ref=f40e639]:
+              - listitem [ref=f40e640]:
+                - link "AT Dr. Aris Thorne, MD Pigmented Lesions & Dermoscopy · Remote Today, 4:30 PM" [ref=f40e641] [cursor=pointer]:
+                  - /url: /dermatologists/doc-thorne
+                  - generic [ref=f40e642]: AT
+                  - generic [ref=f40e643]:
+                    - generic [ref=f40e644]: Dr. Aris Thorne, MD
+                    - generic [ref=f40e649]: Pigmented Lesions & Dermoscopy · Remote
+                  - generic [ref=f40e650]: Today, 4:30 PM
+              - listitem [ref=f40e651]:
+                - link "NR Dr. Nadia Rahman, FCPS General & Pigmentary Dermatology · Dhaka Tomorrow, 11:00 AM" [ref=f40e652] [cursor=pointer]:
+                  - /url: /dermatologists/doc-rahman
+                  - generic [ref=f40e653]: NR
+                  - generic [ref=f40e654]:
+                    - generic [ref=f40e655]: Dr. Nadia Rahman, FCPS
+                    - generic [ref=f40e660]: General & Pigmentary Dermatology · Dhaka
+                  - generic [ref=f40e661]: Tomorrow, 11:00 AM
+              - listitem [ref=f40e662]:
+                - link "ML Dr. Maya Lin, MD Non-Melanoma Skin Cancer & Biopsy · Dhaka Tomorrow, 3:00 PM" [ref=f40e663] [cursor=pointer]:
+                  - /url: /dermatologists/doc-lin
+                  - generic [ref=f40e664]: ML
+                  - generic [ref=f40e665]:
+                    - generic [ref=f40e666]: Dr. Maya Lin, MD
+                    - generic [ref=f40e671]: Non-Melanoma Skin Cancer & Biopsy · Dhaka
+                  - generic [ref=f40e672]: Tomorrow, 3:00 PM
+            - paragraph [ref=f40e673]: লোকেশন মেটাডেটা মুছে ফেলা হয় · সম্মতি-ভিত্তিক ডাক্তার অ্যাক্সেস
+        - generic [ref=f40e679]:
+          - generic [ref=f40e680]:
+            - paragraph [ref=f40e681]: স্পষ্ট পরবর্তী পদক্ষেপ
+            - heading "প্রতিটি ফলাফলের পেছনের কারণ ব্যাখ্যা করা হয়।" [level=2] [ref=f40e682]
+            - paragraph [ref=f40e683]: এআই-এর শীর্ষ ৩টি সম্ভাবনার সাথে আপনার ABCDE উত্তর, জরুরি লক্ষণ এবং পরিবর্তনের ইতিহাস মিলিয়ে সহজ ভাষায় পরামর্শ দেওয়া হয়।
+            - link "এআই সম্পর্কে" [ref=f40e684] [cursor=pointer]:
+              - /url: /about-ai
+          - generic [ref=f40e687]:
+            - paragraph [ref=f40e688]: সততা, সীমাবদ্ধতা ও গোপনীয়তা
+            - list [ref=f40e689]:
+              - listitem [ref=f40e690]:
+                - generic [ref=f40e693]: ডেটাসেটে পর্যাপ্ত প্রতিনিধিত্বের অভাবে গাঢ় ত্বকের রঙে (Fitzpatrick V–VI) নির্ভুলতা কম হতে পারে।
+              - listitem [ref=f40e694]:
+                - generic [ref=f40e697]: নখ, মুখের ভেতরের অংশ, চোখ বা ঘন চুলের নিচের দাগের জন্য প্রশিক্ষিত নয়।
+              - listitem [ref=f40e698]:
+                - generic [ref=f40e701]: সমর্থিত ৭টি শ্রেণির বাইরের কোনো চর্মরোগ শনাক্ত করতে পারে না।
+              - listitem [ref=f40e702]:
+                - generic [ref=f40e705]: ছবি ঝাপসা, অন্ধকার বা ফিল্টারযুক্ত হলে ফলাফলের নির্ভরযোগ্যতা কমে যায়।
+        - generic [ref=f40e707]:
+          - generic [ref=f40e708]:
+            - generic [ref=f40e709]: FAQ
+            - heading "প্রথম স্ক্যানের আগে সাধারণ প্রশ্ন" [level=2] [ref=f40e714]
+          - generic [ref=f40e715]:
+            - generic [ref=f40e716]:
+              - button "এটি কি ত্বকের ক্যান্সার নির্ণয় করে?" [expanded] [ref=f40e717] [cursor=pointer]
+              - paragraph [ref=f40e725]: না। প্রতিটি ফলাফল কেবল এআই-সহায়তা বিশ্লেষণ ও পরবর্তী পদক্ষেপের পরামর্শ — কখনোই চিকিৎসাগত রোগ নির্ণয় নয়। একমাত্র যোগ্য চর্মরোগ বিশেষজ্ঞই রোগ নির্ণয় করতে পারেন।
+            - generic [ref=f40e726]:
+              - button "এআই মডেলটি কতটা নির্ভুল?" [ref=f40e727] [cursor=pointer]
+              - paragraph [ref=f40e731]: আলো, ফোকাস ও ত্বকের রঙের ওপর নির্ভুলতা নির্ভর করে। আত্মবিশ্বাস ৬০%-এর নিচে নামলে আমরা স্বয়ংক্রিয়ভাবে শ্রেণি গুরুত্ব না দিয়ে পুনরায় ছবি তুলতে বা ডাক্তার দেখাতে বলি।
+            - generic [ref=f40e732]:
+              - button "আমার ত্বকের ছবিগুলো কি গোপন থাকে?" [ref=f40e733] [cursor=pointer]
+              - paragraph [ref=f40e737]: হ্যাঁ। আপলোডের আগেই লোকেশন/EXIF তথ্য মুছে ফেলা হয় এবং আপনার স্পষ্ট সম্মতি ছাড়া কোনো চর্মরোগ বিশেষজ্ঞ আপনার ছবি দেখতে পারেন না।
+            - generic [ref=f40e738]:
+              - button "ফলাফল অস্পষ্ট হলে কী করব?" [ref=f40e739] [cursor=pointer]
+              - paragraph [ref=f40e743]: ছবি অস্পষ্ট হলে বা আত্মবিশ্বাস কম থাকলে 'পুনরায় ছবি তুলুন বা পরামর্শ নিন' নির্দেশনা ও স্পষ্ট ছবি তোলার টিপস দেখানো হয়।
+          - link "সব প্রশ্ন দেখুন" [ref=f40e745] [cursor=pointer]:
+            - /url: /faq
+    - contentinfo [ref=f40e749]:
+      - generic [ref=f40e751]:
+        - heading "নিশ্চিন্তে আপনার প্রথম স্কিন চেক শুরু করুন।" [level=2] [ref=f40e752]
+        - link "স্কিন চেক শুরু করুন" [ref=f40e754] [cursor=pointer]:
+          - /url: /scan
+      - generic [ref=f40e757]:
+        - generic [ref=f40e758]:
+          - generic [ref=f40e759]:
+            - link "DermaScan AI" [ref=f40e760] [cursor=pointer]:
+              - /url: /
+            - paragraph [ref=f40e767]: স্ক্যান · ট্র্যাক · জানুন · পরামর্শ নিন — গোপনীয়তা ও নিরাপত্তা সবার আগে।
+            - group "Language switcher" [ref=f40e768]:
+              - button "EN" [ref=f40e769] [cursor=pointer]
+              - button "বাং" [pressed] [ref=f40e770] [cursor=pointer]
+          - generic [ref=f40e771]:
+            - generic [ref=f40e772]:
+              - heading "প্ল্যাটফর্ম" [level=3] [ref=f40e773]
+              - list [ref=f40e774]:
+                - listitem [ref=f40e775]:
+                  - link "কীভাবে কাজ করে" [ref=f40e776] [cursor=pointer]:
+                    - /url: /how-it-works
+                - listitem [ref=f40e777]:
+                  - link "স্কিন চেক শুরু করুন" [ref=f40e778] [cursor=pointer]:
+                    - /url: /scan
+                - listitem [ref=f40e779]:
+                  - link "রোগী অ্যাপ" [ref=f40e780] [cursor=pointer]:
+                    - /url: /dashboard/user
+                - listitem [ref=f40e781]:
+                  - link "চর্মরোগ বিশেষজ্ঞ" [ref=f40e782] [cursor=pointer]:
+                    - /url: /dashboard/doctor
+                - listitem [ref=f40e783]:
+                  - link "অ্যাডমিন" [ref=f40e784] [cursor=pointer]:
+                    - /url: /dashboard/admin
+            - generic [ref=f40e785]:
+              - heading "শিক্ষা ও নিরাপত্তা" [level=3] [ref=f40e786]
+              - list [ref=f40e787]:
+                - listitem [ref=f40e788]:
+                  - link "জানুন" [ref=f40e789] [cursor=pointer]:
+                    - /url: /learn
+                - listitem [ref=f40e790]:
+                  - link "ABCDE গাইড" [ref=f40e791] [cursor=pointer]:
+                    - /url: /learn/abcde
+                - listitem [ref=f40e792]:
+                  - link "দাগের ধরন" [ref=f40e793] [cursor=pointer]:
+                    - /url: /learn/conditions
+                - listitem [ref=f40e794]:
+                  - link "এআই সম্পর্কে" [ref=f40e795] [cursor=pointer]:
+                    - /url: /about-ai
+                - listitem [ref=f40e796]:
+                  - link "গোপনীয়তা ও নিরাপত্তা" [ref=f40e797] [cursor=pointer]:
+                    - /url: /privacy
+            - generic [ref=f40e798]:
+              - heading "চিকিৎসকদের জন্য" [level=3] [ref=f40e799]
+              - list [ref=f40e800]:
+                - listitem [ref=f40e801]:
+                  - link "চর্মরোগ বিশেষজ্ঞ" [ref=f40e802] [cursor=pointer]:
+                    - /url: /dermatologists
+                - listitem [ref=f40e803]:
+                  - link "চর্মরোগ বিশেষজ্ঞ হিসেবে যোগ দিন" [ref=f40e804] [cursor=pointer]:
+                    - /url: /for-dermatologists
+                - listitem [ref=f40e805]:
+                  - link "প্রশ্নোত্তর" [ref=f40e806] [cursor=pointer]:
+                    - /url: /faq
+                - listitem [ref=f40e807]:
+                  - link "যোগাযোগ" [ref=f40e808] [cursor=pointer]:
+                    - /url: /contact
+        - generic [ref=f40e809]:
+          - paragraph [ref=f40e814]: এটি একটি এআই-ভিত্তিক বিশ্লেষণ, কোনো চিকিৎসাগত রোগ নির্ণয় নয়। সর্বদা একজন যোগ্য চর্মরোগ বিশেষজ্ঞের পরামর্শ নিন।
+          - paragraph [ref=f40e818]: কোনো তিল বা দাগ থেকে রক্তপাত হলে, দ্রুত বড় হলে, বা অসুস্থ বোধ করলে অবিলম্বে চিকিৎসকের শরণাপন্ন হোন।
+        - generic [ref=f40e819]:
+          - paragraph [ref=f40e820]: © 2026 DermaScan AI. Educational & triage companion.
+          - paragraph [ref=f40e821]: EN / বাংলা · Privacy-first architecture
+  - generic [ref=f40e824]:
+    - generic [ref=f40e825]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f40e828]

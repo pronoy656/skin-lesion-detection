@@ -1,0 +1,91 @@
+export type UserRole = "user" | "doctor" | "admin";
+
+export type RiskLevel = "low" | "moderate" | "high" | "critical";
+
+export type CaseStatus =
+  | "pending_ai"
+  | "awaiting_review"
+  | "reviewed"
+  | "follow_up_required";
+
+export type LesionClassCode =
+  | "nv"
+  | "mel"
+  | "bkl"
+  | "bcc"
+  | "akiec"
+  | "vasc"
+  | "df";
+
+export interface DifferentialPrediction {
+  code: LesionClassCode;
+  label: string;
+  probability: number; // 0-100
+}
+
+export interface ABCDEAssessment {
+  asymmetry: "Symmetric" | "Slightly Asymmetric" | "Asymmetric";
+  border: "Regular" | "Slightly Irregular" | "Irregular / Notched";
+  color: "Uniform Tan/Brown" | "Two-Tone" | "Multicolored / Dark";
+  diameterMm: number;
+  evolving: boolean;
+}
+
+export interface LesionCase {
+  id: string;
+  patientId: string;
+  patientName: string;
+  patientAge: number;
+  bodyLocation: string;
+  uploadedAt: string;
+  imageUrl?: string;
+  lesionVisualSeed: number;
+  primaryClass: LesionClassCode;
+  primaryLabel: string;
+  confidenceScore: number; // 0-100
+  differentials: DifferentialPrediction[];
+  riskLevel: RiskLevel;
+  status: CaseStatus;
+  symptoms: string[];
+  abcde: ABCDEAssessment;
+  assignedDoctorId: string;
+  assignedDoctorName: string;
+  doctorDiagnosis?: string;
+  doctorNotes?: string;
+  reviewedAt?: string;
+  modelVersion: string;
+}
+
+export interface PlatformUser {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  status: "active" | "pending_verification" | "suspended";
+  specialty?: string;
+  licenseNumber?: string;
+  casesCount: number;
+  joinedAt: string;
+}
+
+export interface AuditLogEntry {
+  id: string;
+  timestamp: string;
+  actor: string;
+  actorRole: UserRole | "system";
+  action: string;
+  target: string;
+  severity: "info" | "warning" | "critical";
+}
+
+export interface ModelMetrics {
+  version: string;
+  architecture: string;
+  dataset: string;
+  sensitivity: number;
+  specificity: number;
+  aucRoc: number;
+  avgInferenceMs: number;
+  highRiskThreshold: number;
+  autoEscalateMelanoma: boolean;
+}

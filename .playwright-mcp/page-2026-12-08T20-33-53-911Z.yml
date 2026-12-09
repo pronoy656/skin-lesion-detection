@@ -1,0 +1,88 @@
+- generic [active] [ref=f59e1]:
+  - generic [ref=f59e2]:
+    - generic [ref=f59e3]:
+      - banner [ref=f59e4]:
+        - link "DermaScan AI home" [ref=f59e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f59e11]: DermaScan AI
+        - generic [ref=f59e12]:
+          - group "Language switcher" [ref=f59e13]:
+            - button "EN" [ref=f59e14] [cursor=pointer]
+            - button "বাং" [pressed] [ref=f59e15] [cursor=pointer]
+          - button "ডার্ক মোড পরিবর্তন" [ref=f59e16] [cursor=pointer]
+      - main [ref=f59e19]:
+        - generic [ref=f59e20]:
+          - generic [ref=f59e21]:
+            - heading "আবার স্বাগতম" [level=1] [ref=f59e22]
+            - paragraph [ref=f59e23]: আপনার ত্বকের ইতিহাস, বডি ম্যাপ ও রিপোর্ট দেখতে লগ ইন করুন।
+          - button "Google দিয়ে চালিয়ে যান" [ref=f59e24] [cursor=pointer]
+          - generic [ref=f59e30]: অথবা
+          - generic [ref=f59e34]:
+            - tablist [ref=f59e35]:
+              - tab "ইমেইল" [selected] [ref=f59e36] [cursor=pointer]
+              - tab "মোবাইল" [ref=f59e40] [cursor=pointer]
+            - generic [ref=f59e43]:
+              - generic [ref=f59e44]: ইমেইল ঠিকানা
+              - textbox "ইমেইল ঠিকানা" [ref=f59e47]:
+                - /placeholder: you@example.com
+            - generic [ref=f59e48]:
+              - generic [ref=f59e49]:
+                - generic [ref=f59e50]: পাসওয়ার্ড
+                - link "পাসওয়ার্ড ভুলে গেছেন?" [ref=f59e51] [cursor=pointer]:
+                  - /url: /forgot-password
+              - generic [ref=f59e52]:
+                - textbox "পাসওয়ার্ড" [ref=f59e53]:
+                  - /placeholder: ••••••••
+                - button "পাসওয়ার্ড দেখুন" [ref=f59e55] [cursor=pointer]
+            - generic [ref=f59e59] [cursor=pointer]:
+              - checkbox "এই ডিভাইসে লগ ইন রাখুন" [checked] [ref=f59e60]
+              - generic [ref=f59e64]: এই ডিভাইসে লগ ইন রাখুন
+            - button "লগ ইন করুন" [ref=f59e65] [cursor=pointer]
+          - paragraph [ref=f59e68]:
+            - text: DermaScan-এ নতুন?
+            - link "অ্যাকাউন্ট খুলুন" [ref=f59e69] [cursor=pointer]:
+              - /url: /signup
+      - contentinfo [ref=f59e70]:
+        - link "হোমে ফিরে যান" [ref=f59e71] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f59e74]:
+          - link "গোপনীয়তা" [ref=f59e75] [cursor=pointer]:
+            - /url: /privacy
+          - link "সাহায্য" [ref=f59e76] [cursor=pointer]:
+            - /url: /contact
+    - complementary [ref=f59e77]:
+      - generic [ref=f59e78]:
+        - generic [ref=f59e79]:
+          - paragraph [ref=f59e80]: আপনার ত্বকের রেকর্ড
+          - heading "যেখানে রেখেছিলেন, প্রতিটি দাগ সেখানেই।" [level=2] [ref=f59e81]
+          - paragraph [ref=f59e82]: ইতিহাস, বডি ম্যাপ আর ডাক্তারের রিপোর্ট — সব আপনার অ্যাকাউন্টে।
+        - generic [ref=f59e84]:
+          - generic [ref=f59e85]:
+            - generic [ref=f59e86]:
+              - generic [ref=f59e88]:
+                - paragraph [ref=f59e89]: বাম বাহুর তিল
+                - paragraph [ref=f59e90]: আজ পরীক্ষা · ৯:৪১
+              - generic [ref=f59e91]: পর্যবেক্ষণ
+            - generic [ref=f59e93]:
+              - generic [ref=f59e94]:
+                - paragraph [ref=f59e95]: ৯০ দিনে আকারের পরিবর্তন
+                - paragraph [ref=f59e96]: +৩%
+              - generic [ref=f59e97]: স্থিতিশীল
+          - generic [ref=f59e109]:
+            - generic [ref=f59e110]: ডিফল্টভাবে গোপনীয়
+            - generic [ref=f59e111]: লোকেশন তথ্য মুছে ফেলা
+          - generic [ref=f59e112]:
+            - generic [ref=f59e113]:
+              - img "Dr. Aris Thorne, MD" [ref=f59e114]
+              - img "Dr. Nadia Rahman, FCPS" [ref=f59e115]
+              - img "Dr. Maya Lin, MD" [ref=f59e116]
+            - generic [ref=f59e117]:
+              - generic [ref=f59e118]: যাচাইকৃত ডাক্তার
+              - generic [ref=f59e122]: শুধু সম্মতিতে শেয়ার
+        - list [ref=f59e123]:
+          - listitem [ref=f59e124]: EXIF মুছে ফেলা
+          - listitem [ref=f59e130]: সম্মতি আগে
+          - listitem [ref=f59e135]: রোগ নির্ণয় নয়
+  - generic [ref=f59e141]:
+    - generic [ref=f59e142]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f59e145]

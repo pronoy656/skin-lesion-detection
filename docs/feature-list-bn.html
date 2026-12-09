@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>DermaScan AI — ফিচার তালিকা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Hind Siliguri", Inter, "Nirmala UI", sans-serif; color: #0f1b2d; background: #fff; font-size: 10.5pt; line-height: 1.55; }
+  .en { font-family: Inter, "Segoe UI", sans-serif; }
+
+  .page { width: 210mm; height: 297mm; padding: 15mm 15mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: #f6f9ff; }
+  .page:last-child { page-break-after: auto; }
+  .page::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 30% at 50% 0%, rgba(124,196,255,.35), transparent 70%); pointer-events: none; }
+  .page > * { position: relative; }
+  .foot { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #7a879a; }
+
+  /* ---------- cover ---------- */
+  .cover { background: linear-gradient(160deg, #0b3a8f 0%, #0b72e0 55%, #2f9bff 100%); color: #fff; padding: 22mm 18mm; }
+  .cover::before { background: radial-gradient(50% 40% at 80% 10%, rgba(255,255,255,.22), transparent 70%), radial-gradient(40% 30% at 10% 90%, rgba(124,196,255,.4), transparent 70%); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14pt; font-family: Inter, sans-serif; }
+  .mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(140deg, #7cc4ff, #ffffff); display: grid; place-items: center; }
+  .mark i { width: 16px; height: 16px; border-radius: 50%; border: 3px solid #0b72e0; position: relative; }
+  .mark i::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #0b72e0; left: 2.5px; top: 2.5px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 30mm; padding: 5px 14px 5px 5px; border-radius: 99px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); font-size: 10pt; }
+  .pill b { background: #fff; color: #0b72e0; border-radius: 99px; padding: 1px 10px; font-size: 9pt; }
+  .cover h1 { font-size: 44pt; line-height: 1.2; font-weight: 700; margin-top: 7mm; }
+  .cover h1 span { color: #bfe2ff; font-weight: 500; }
+  .cover .lede { font-size: 13pt; max-width: 150mm; margin-top: 5mm; color: #dcecff; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12mm; }
+  .stat { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); border-radius: 16px; padding: 11px 14px; }
+  .stat strong { display: block; font-size: 24pt; line-height: 1.15; }
+  .stat span { font-size: 9.5pt; color: #dcecff; }
+  .toc { margin-top: 12mm; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .toc div { display: flex; align-items: center; gap: 10px; background: #fff; color: #0f1b2d; border-radius: 12px; padding: 8px 12px; font-weight: 600; font-size: 10.5pt; }
+  .toc em { font-style: normal; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-size: 9.5pt; font-weight: 700; flex: none; }
+  .toc small { margin-left: auto; color: #7a879a; font-weight: 500; font-size: 9pt; }
+  .cover .foot { color: #bcd6f7; left: 18mm; right: 18mm; }
+
+  /* ---------- section header ---------- */
+  .hd { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 6mm; }
+  .num { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 18pt; box-shadow: 0 10px 22px -10px var(--c); background: linear-gradient(150deg, var(--c2), var(--c)); }
+  .kicker { font-size: 9pt; font-weight: 700; color: var(--c); }
+  .hd h2 { font-size: 21pt; line-height: 1.3; font-weight: 700; }
+  .hd h2 span { background: linear-gradient(90deg, var(--c2), var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hd p { color: #5e6b7e; margin-top: 2px; font-size: 10.5pt; }
+  .route { display: inline-block; font-family: Consolas, monospace; font-size: 8pt; background: #fff; border: 1px solid #dbe6f5; color: #0b5fc0; border-radius: 6px; padding: 0 6px; margin-left: 4px; vertical-align: 1px; font-weight: 500; }
+
+  .blue   { --c: #0b72e0; --c2: #2f9bff; --t: #e3f0ff; }
+  .coral  { --c: #e4573f; --c2: #ff8a6b; --t: #ffe9e3; }
+  .green  { --c: #0f9d6b; --c2: #34c28c; --t: #dcf6ea; }
+  .amber  { --c: #d98a00; --c2: #ffb52e; --t: #fff2d6; }
+  .indigo { --c: #3a4fd8; --c2: #6f83ff; --t: #e6eaff; }
+  .pink   { --c: #d0357a; --c2: #ff6aa8; --t: #ffe4f0; }
+  .cyan   { --c: #0891b2; --c2: #38c7e6; --t: #dcf5fb; }
+  .navy   { --c: #0b3a8f; --c2: #0b72e0; --t: #e3f0ff; }
+
+  /* ---------- cards ---------- */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .card { background: #fff; border: 1px solid #e3ebf6; border-radius: 16px; padding: 12px 15px; box-shadow: 0 8px 24px -18px rgba(11,58,143,.35); break-inside: avoid; }
+  .card h3 { font-size: 12pt; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .card h3 i { width: 9px; height: 9px; border-radius: 3px; background: linear-gradient(140deg, var(--c2), var(--c)); flex: none; }
+  .card ul { list-style: none; }
+  .card li { position: relative; padding-left: 15px; margin-top: 2px; color: #334155; font-size: 10pt; }
+  .card li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--c); opacity: .75; }
+  .card.tint { background: var(--t); border-color: transparent; }
+  .card.solid { background: linear-gradient(150deg, var(--c2), var(--c)); color: #fff; border: 0; }
+  .card.solid li { color: #fff; } .card.solid li::before { background: #fff; }
+  .mt { margin-top: 10px; }
+  .sub { font-size: 9.5pt; font-weight: 700; color: #7a879a; margin: 6mm 0 3mm; }
+
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .step { border-radius: 16px; padding: 12px 11px; color: #fff; min-height: 150px; }
+  .step b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: rgba(255,255,255,.25); font-size: 11pt; margin-bottom: 7px; }
+  .step h4 { font-size: 11pt; line-height: 1.3; margin-bottom: 3px; }
+  .step p { font-size: 9pt; color: rgba(255,255,255,.92); line-height: 1.45; }
+
+  .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .lvl { border-radius: 14px; padding: 10px 12px; border: 1px solid; }
+  .lvl strong { display: block; font-size: 11pt; }
+  .lvl span { font-size: 9pt; color: #334155; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: 9pt; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: var(--t); color: var(--c); }
+  .note { margin-top: 7mm; border-radius: 14px; padding: 10px 14px; background: #fff4f1; border: 1px solid #ffd3c8; color: #7a2c1d; font-size: 9.5pt; }
+
+  /* ---------- page 2: the list ---------- */
+  .list-hd h2 { font-size: 24pt; line-height: 1.3; font-weight: 700; }
+  .list-hd h2 span { background: linear-gradient(90deg, #2f9bff, #0b72e0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .list-hd p { color: #5e6b7e; font-size: 10.5pt; margin-top: 2px; }
+  .flist { margin-top: 6mm; column-count: 2; column-gap: 10px; }
+  .grp { break-inside: avoid; background: #fff; border: 1px solid #e3ebf6; border-radius: 14px; padding: 9px 12px 9px; margin-bottom: 9px; box-shadow: 0 8px 24px -20px rgba(11,58,143,.35); }
+  .grp h3 { display: flex; align-items: center; gap: 8px; font-size: 11.5pt; line-height: 1.3; }
+  .grp h3 em { font-style: normal; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; color: #fff; font-size: 9pt; font-weight: 700; background: linear-gradient(150deg, var(--c2), var(--c)); flex: none; }
+  .grp h3 small { margin-left: auto; font-size: 8.5pt; font-weight: 500; color: #7a879a; }
+  .grp ol { list-style: none; counter-reset: f; margin-top: 4px; }
+  .grp li { counter-increment: f; position: relative; padding-left: 20px; font-size: 9.6pt; color: #334155; line-height: 1.45; margin-top: 1.5px; }
+  .grp li::before { content: counter(f, bengali); position: absolute; left: 0; top: 1px; width: 15px; height: 15px; border-radius: 5px; background: var(--t); color: var(--c); font-size: 7.5pt; font-weight: 700; display: grid; place-items: center; line-height: 1; }
+</style>
+</head>
+<body>
+
+<!-- ============ কভার ============ -->
+<section id="p0" class="page cover">
+  <div class="brand"><span class="mark"><i></i></span>DermaScan AI</div>
+  <div class="pill"><b>ভার্সন ২</b> নীল থিম · সব ডিভাইসে মানানসই · বাংলা ও English</div>
+  <h1>ফিচার তালিকা<br><span>প্রতিটি পেজের জন্য</span></h1>
+  <p class="lede">DermaScan AI ওয়েবসাইটের প্রতিটি পেজ কী করে — ধাপে ধাপে ইউজার গাইড হিসেবে হোম পেজ, ত্বক পরীক্ষা, দাগ ট্র্যাক করা, শেখা, ডাক্তার, প্রাইভেসি এবং তিনটি ড্যাশবোর্ড।</p>
+  <div class="stats">
+    <div class="stat"><strong>১৭</strong><span>পেজ ও রুট</span></div>
+    <div class="stat"><strong>৫</strong><span>হোম পেজে গাইডের ধাপ</span></div>
+    <div class="stat"><strong>৩</strong><span>আলাদা ড্যাশবোর্ড</span></div>
+    <div class="stat"><strong>২</strong><span>ভাষা · লাইট/ডার্ক</span></div>
+  </div>
+  <div class="toc">
+    <div><em style="background:#0b72e0">★</em>এক নজরে সব ফিচার<small>পৃ. ২</small></div>
+    <div><em style="background:#0b72e0">১</em>হোম — ইউজার গাইড<small>পৃ. ৩</small></div>
+    <div><em style="background:#e4573f">২</em>ত্বক পরীক্ষা ও ফলাফল<small>পৃ. ৪</small></div>
+    <div><em style="background:#0f9d6b">৩</em>সময়ের সাথে ট্র্যাকিং<small>পৃ. ৫</small></div>
+    <div><em style="background:#d0357a">৪</em>চর্মরোগ বিশেষজ্ঞ<small>পৃ. ৫</small></div>
+    <div><em style="background:#d98a00">৫</em>শেখা ও শিক্ষা<small>পৃ. ৬</small></div>
+    <div><em style="background:#0891b2">৬</em>বিশ্বাস, প্রাইভেসি ও সহায়তা<small>পৃ. ৬</small></div>
+    <div><em style="background:#3a4fd8">৭</em>রোগী · ডাক্তার · অ্যাডমিন ড্যাশবোর্ড<small>পৃ. ৭</small></div>
+    <div><em style="background:#0b3a8f">৮</em>প্ল্যাটফর্ম, ডিজাইন ও পরের ধাপ<small>পৃ. ৮</small></div>
+  </div>
+  <div class="foot"><span>DermaScan AI · ফিচার তালিকা</span><span>রোগ নির্ণয়ের যন্ত্র নয় — শুধু নির্দেশনা</span></div>
+</section>
+
+<!-- ============ পৃষ্ঠা ২: এক নজরে সব ফিচার ============ -->
+<section id="p1" class="page">
+  <div class="list-hd">
+    <h2><span>এক নজরে</span> সব ফিচার</h2>
+    <p>ওয়েবসাইটের প্রতিটি ফিচার, পেজ অনুযায়ী সাজানো। বিস্তারিত পরের পৃষ্ঠাগুলোতে।</p>
+  </div>
+  <div class="flist">
+    <div class="grp blue"><h3><em>১</em>হোম — ইউজার গাইড<small>পৃ. ৩</small></h3><ol>
+      <li>মাঝখানে হিরো: "নতুন" ব্যাজ, নীল গ্রেডিয়েন্ট শিরোনাম</li>
+      <li>হাতে ধরা ফোনে লাইভ DermaScan স্ক্রিন</li>
+      <li>ভাসমান কার্ড: ট্র্যাক করা দাগ, ৯০ দিনের পরিবর্তন, বিশেষজ্ঞ</li>
+      <li>৫ ধাপের ব্যবহার নির্দেশিকা, প্রতিটি ধাপে লাফ দেওয়ার লিংক</li>
+      <li>আসল ছবিতে সঠিক / ভুল ছবি তোলার উদাহরণ</li>
+      <li>ABCDE প্রশ্নের সুইচ — সাথে সাথে পরের পদক্ষেপ</li>
+      <li>FAQ এবং শেষে কল-টু-অ্যাকশন</li>
+    </ol></div>
+    <div class="grp coral"><h3><em>২</em>ত্বক পরীক্ষা ও ফলাফল<small>পৃ. ৪</small></h3><ol>
+      <li>৩ ধাপের স্ক্যান: ছবি → ABCDE ও সতর্ক লক্ষণ → পরের পদক্ষেপ</li>
+      <li>৪টি ফলাফলের স্তর</li>
+      <li>অ্যাটেনশন হিটম্যাপ ও আত্মবিশ্বাসের বার</li>
+      <li>"Why?" প্যানেল — কোন নিয়মে ফলাফল এসেছে</li>
+      <li>৬০%-এর কম আত্মবিশ্বাস হলে স্বয়ংক্রিয় সতর্কতা</li>
+      <li>অ্যাকাউন্ট ছাড়া একটি ফ্রি গেস্ট স্ক্যান</li>
+      <li>কীভাবে কাজ করে পেজ</li>
+    </ol></div>
+    <div class="grp green"><h3><em>৩</em>সময়ের সাথে ট্র্যাকিং<small>পৃ. ৫</small></h3><ol>
+      <li>অংশে ভাগ করা বডি ম্যাপ (নারী/পুরুষ, সামনে/পেছনে)</li>
+      <li>আগের ও এখনের ছবির তুলনা স্লাইডার</li>
+      <li>৩ মাস পর আবার পরীক্ষার রিমাইন্ডার</li>
+      <li>স্ট্যাটাস অনুযায়ী স্ক্যান হিস্ট্রি</li>
+    </ol></div>
+    <div class="grp pink"><h3><em>৪</em>চর্মরোগ বিশেষজ্ঞ<small>পৃ. ৫</small></h3><ol>
+      <li>জেলা, ভাষা ও পরামর্শের ধরন দিয়ে ফিল্টার</li>
+      <li>যাচাইকৃত ব্যাজ ও প্রোফাইল পেজ</li>
+      <li>পরামর্শের অনুরোধ</li>
+      <li>সম্মতি ছাড়া কোনো ছবি শেয়ার হয় না</li>
+      <li>ডাক্তারদের জন্য যোগদানের পেজ</li>
+    </ol></div>
+    <div class="grp amber"><h3><em>৫</em>শেখা ও শিক্ষা<small>পৃ. ৬</small></h3><ol>
+      <li>সার্চসহ আর্টিকেল হাব</li>
+      <li>ইন্টারঅ্যাক্টিভ ABCDE গাইড</li>
+      <li>৭ ধরনের দাগের পরিচিতি</li>
+    </ol></div>
+    <div class="grp cyan"><h3><em>৬</em>বিশ্বাস, প্রাইভেসি ও সহায়তা<small>পৃ. ৬</small></h3><ol>
+      <li>এআই সম্পর্কে: মডেল কার্ড ও সীমাবদ্ধতা</li>
+      <li>ছবি থেকে লোকেশন (EXIF) মুছে ফেলা</li>
+      <li>কে কখন দেখেছে — অ্যাক্সেস লগ</li>
+      <li>প্রশ্নোত্তর (FAQ) ও যোগাযোগ ফর্ম</li>
+    </ol></div>
+    <div class="grp indigo"><h3><em>৭</em>তিনটি ড্যাশবোর্ড<small>পৃ. ৭</small></h3><ol>
+      <li>রোগী: স্ক্যানার, হিস্ট্রি, চার্ট, বডি ম্যাপ</li>
+      <li>ডাক্তার: জরুরি ক্রমে সাজানো ট্রায়াজ কিউ</li>
+      <li>অ্যাডমিন: এআই মডেল রেজিস্ট্রি, ডাক্তার যাচাই, লগ</li>
+    </ol></div>
+    <div class="grp navy"><h3><em>৮</em>প্ল্যাটফর্ম ও ডিজাইন<small>পৃ. ৮</small></h3><ol>
+      <li>নীল হেলথ-অ্যাপ থিম, গ্লাস কার্ড</li>
+      <li>বাংলা ডিফল্ট, এক ট্যাপে English</li>
+      <li>লাইট ও ডার্ক মোড</li>
+      <li>ফোন, ট্যাবলেট, ডেস্কটপ — সবখানে মানানসই</li>
+      <li>আসল ত্বকের ছবি (ISIC, CC0)</li>
+      <li>অ্যাক্সেসিবিলিটি ও মসৃণ অ্যানিমেশন</li>
+    </ol></div>
+  </div>
+  <div class="foot"><span>DermaScan AI · ফিচার তালিকা</span><span>২</span></div>
+</section>
+
+<!-- ============ ১. হোম ============ -->
+<section id="p2" class="page blue">
+  <div class="hd"><div class="num">১</div><div>
+    <div class="kicker">হোম পেজ <span class="route">/</span></div>
+    <h2><span>ইউজার গাইড হিসেবে হোম</span> — ৫ ধাপে অ্যাপ শিখুন</h2>
+    <p>প্রথমবার আসা ব্যবহারকারী প্রতিটি সেকশনে একটি করে ধাপ দেখে অ্যাপ ব্যবহার শিখে নেন।</p>
+  </div></div>
+
+  <div class="steps">
+    <div class="step" style="background:linear-gradient(160deg,#2f9bff,#0b72e0)"><b>১</b><h4>ভালো ছবি তুলুন</h4><p>দিনের আলো, ১০–১৫ সেমি দূরে, ট্যাপ করে ফোকাস। আসল ছবিতে সঠিক / ভুল।</p></div>
+    <div class="step" style="background:linear-gradient(160deg,#ff8a6b,#e4573f)"><b>২</b><h4>কয়েকটি প্রশ্নের উত্তর</h4><p>ABCDE ও সতর্ক লক্ষণের সুইচ, সাথে সাথে পরামর্শ।</p></div>
+    <div class="step" style="background:linear-gradient(160deg,#ffb52e,#d98a00)"><b>৩</b><h4>ফলাফল বুঝুন</h4><p>৪টি শান্ত স্তর, আত্মবিশ্বাস, হিটম্যাপ ও "Why?"।</p></div>
+    <div class="step" style="background:linear-gradient(160deg,#34c28c,#0f9d6b)"><b>৪</b><h4>সময়ের সাথে ট্র্যাক</h4><p>তুলনা স্লাইডার ও পিনসহ বডি ম্যাপ।</p></div>
+    <div class="step" style="background:linear-gradient(160deg,#ff6aa8,#d0357a)"><b>৫</b><h4>ডাক্তারের সাথে শেয়ার</h4><p>যাচাইকৃত বিশেষজ্ঞ, শেয়ারের আগে সম্মতি।</p></div>
+  </div>
+
+  <div class="sub">হিরো — আধুনিক হেলথ-অ্যাপের মতো ডিজাইন</div>
+  <div class="grid2">
+    <div class="card"><h3><i></i>মাঝখানে হিরো</h3><ul>
+      <li>"নতুন · এআই-চালিত ত্বকের স্বাস্থ্য সঙ্গী" ব্যাজ</li>
+      <li>দুই লাইনের শিরোনাম: নীল গ্রেডিয়েন্ট + হালকা ধূসর শব্দ</li>
+      <li>উজ্জ্বল নীল <b>স্কিন চেক শুরু করুন</b> ও সাদা <b>গাইড পড়ুন</b> বাটন</li>
+      <li>হালকা আকাশি আভা ও ডটেড ব্যাকগ্রাউন্ড</li>
+    </ul></div>
+    <div class="card"><h3><i></i>হাতে ধরা ফোন — ত্বক পরীক্ষা</h3><ul>
+      <li>ফোন হাতে ধরা ছবি, কালো ব্যাকগ্রাউন্ড সরানো</li>
+      <li>তার ওপর লাইভ DermaScan স্ক্রিন: আসল তিলের ছবি ও স্ক্যান লাইন</li>
+      <li>৮৭% মিলের রিং, "সাধারণ তিল · বাসায় পর্যবেক্ষণ"</li>
+      <li>বিস্তারিত, পরের পদক্ষেপ ও "আবার স্ক্যান" — বাংলা বা English</li>
+    </ul></div>
+    <div class="card"><h3><i></i>ভাসমান গ্লাস কার্ড</h3><ul>
+      <li>বাঁয়ে: <b>ট্র্যাক করা দাগ</b> (১২) ও <b>৯০ দিনের পরিবর্তন</b> (+৩%)</li>
+      <li>ডানে: ভিডিও বাটনসহ <b>বিশেষজ্ঞের পরামর্শ</b></li>
+      <li>ফোনে কার্ডগুলো ফোনের নিচে সুন্দরভাবে বসে</li>
+    </ul></div>
+    <div class="card"><h3><i></i>গাইডের পরে</h3><ul>
+      <li>ভরসার তথ্য: ৭ শ্রেণি · ৬০% সুরক্ষা · সম্মতি · বাংলা/EN</li>
+      <li>গাঢ় নীল ব্যান্ড: "প্রতিটি ফলাফলের ব্যাখ্যা" ও সীমাবদ্ধতা</li>
+      <li>FAQ অ্যাকর্ডিয়ন ও ফুটারে শেষ কল-টু-অ্যাকশন</li>
+    </ul></div>
+  </div>
+  <div class="tags"><span class="tag">জাম্প লিংকসহ গাইড</span><span class="tag">ইন্টারঅ্যাক্টিভ সুইচ</span><span class="tag">হিটম্যাপ টগল</span><span class="tag">তুলনা স্লাইডার</span><span class="tag">বডি ম্যাপ পিন</span><span class="tag">দুই ভাষা</span></div>
+  <div class="foot"><span>DermaScan AI · ফিচার তালিকা</span><span>৩</span></div>
+</section>
+
+<!-- ============ ২. স্ক্যান ও ফলাফল ============ -->
+<section id="p3" class="page coral">
+  <div class="hd"><div class="num">২</div><div>
+    <div class="kicker">ত্বক পরীক্ষা <span class="route">/scan</span> <span class="route">/how-it-works</span></div>
+    <h2><span>ত্বক পরীক্ষা ও ফলাফল</span> — নিজেই ব্যাখ্যা করে</h2>
+    <p>৩ ধাপের গাইডেড পরীক্ষা, শেষে শান্ত ও ব্যাখ্যাসহ পরের পদক্ষেপ — কখনো চুপচাপ অনুমান নয়।</p>
+  </div></div>
+
+  <div class="grid3">
+    <div class="card tint"><h3><i></i>ধাপ ১ · ছবি</h3><ul><li>ছবি আপলোড বা নমুনা বাছাই</li><li>তোলার আগে ছবির টিপস</li><li>শরীরের অংশ বাছাই</li></ul></div>
+    <div class="card tint"><h3><i></i>ধাপ ২ · ABCDE ও সতর্কতা</h3><ul><li>অসমতা, কিনারা, রং, ব্যাস, পরিবর্তন</li><li>রক্তপাত / চুলকানি / দ্রুত বৃদ্ধি</li></ul></div>
+    <div class="card tint"><h3><i></i>ধাপ ৩ · পরের পদক্ষেপ</h3><ul><li>স্তর ও সহজ ভাষায় পরামর্শ</li><li>ডাক্তার বুক বা রিমাইন্ডার</li></ul></div>
+  </div>
+
+  <div class="sub">ফলাফলের চারটি স্তর</div>
+  <div class="levels">
+    <div class="lvl" style="background:#e6f7ef;border-color:#bfe8d3"><strong style="color:#0f8a5f">বাসায় পর্যবেক্ষণ</strong><span>স্বাভাবিক দেখাচ্ছে। ৩ মাস পর আবার দেখুন।</span></div>
+    <div class="lvl" style="background:#fff5dc;border-color:#f6dc9c"><strong style="color:#b37200">শিগগির দেখান</strong><span>কিছু লক্ষণ — সুবিধামতো ডাক্তার দেখান।</span></div>
+    <div class="lvl" style="background:#ffe9e3;border-color:#ffc6b8"><strong style="color:#d2452d">ডাক্তার দেখান</strong><span>সতর্ক লক্ষণ বা একাধিক ABCDE চিহ্ন।</span></div>
+    <div class="lvl" style="background:#eef2f8;border-color:#d5deeb"><strong style="color:#475569">আবার ছবি তুলুন</strong><span>আত্মবিশ্বাস ৬০%-এর কম — অনুমান নয়।</span></div>
+  </div>
+
+  <div class="sub">ফলাফল কার্ডের ফিচার</div>
+  <div class="grid2">
+    <div class="card"><h3><i></i>ব্যাখ্যা</h3><ul>
+      <li>ছবির ওপর অ্যাটেনশন হিটম্যাপ টগল</li>
+      <li>সম্ভাব্য মিলসহ আত্মবিশ্বাসের বার</li>
+      <li>"Why?" প্যানেলে কোন নিয়ম কাজ করেছে</li>
+      <li>দাগের মাপ: আকার, ৯০ দিনের পরিবর্তন, ছবির মান</li>
+    </ul></div>
+    <div class="card"><h3><i></i>নিরাপত্তা</h3><ul>
+      <li>৬০%-এর কম আত্মবিশ্বাস হলে স্বয়ংক্রিয় সতর্কতা</li>
+      <li>প্রতিটি ফলাফলে "রোগ নির্ণয় নয়" নোট</li>
+      <li>সতর্ক লক্ষণে জরুরি চিকিৎসার বার্তা</li>
+      <li>গেস্ট কুইক স্ক্যান — অ্যাকাউন্ট ছাড়া একটি ফ্রি</li>
+    </ul></div>
+    <div class="card solid" style="grid-column:1/-1"><h3 style="color:#fff">কীভাবে কাজ করে পেজ</h3><ul>
+      <li>পুরো চক্র: স্ক্যান → ট্র্যাক → শিখুন → পরামর্শ, প্রতিটি ধাপের ব্যাখ্যা</li>
+      <li>ছবি তোলার গাইড ও ট্রায়াজের নিয়ম, হোমের মতোই নীল ডিজাইনে</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span>DermaScan AI · ফিচার তালিকা</span><span>৪</span></div>
+</section>
+
+<!-- ============ ৩ + ৪. ট্র্যাকিং + ডাক্তার ============ -->
+<section id="p4" class="page green">
+  <div class="hd"><div class="num">৩</div><div>
+    <div class="kicker">ট্র্যাকিং <span class="route">/dashboard/user</span></div>
+    <h2><span>প্রতিটি দাগ ট্র্যাক করুন</span> সময়ের সাথে</h2>
+    <p>মনে রাখার ওপর ভরসা না করে পাশাপাশি দেখে সূক্ষ্ম পরিবর্তন ধরুন।</p>
+  </div></div>
+  <div class="grid3">
+    <div class="card"><h3><i></i>বডি ম্যাপ</h3><ul><li>অংশে ভাগ: মাথা, বাহু, ধড়, পা</li><li>নারী / পুরুষ, সামনে / পেছনে</li><li>পিনের রং = স্তর; বাছাই করা অংশ জ্বলে ওঠে</li></ul></div>
+    <div class="card"><h3><i></i>তুলনা স্লাইডার</h3><ul><li>আগের ও নতুন ছবির মাঝে টানুন</li><li>আকারের পরিবর্তন, যেমন "+৬%"</li><li>কোন তারিখের সাথে তুলনা দেখায়</li></ul></div>
+    <div class="card"><h3><i></i>রিমাইন্ডার</h3><ul><li>৩ মাস পর আবার পরীক্ষার রিমাইন্ডার</li><li>স্ট্যাটাস ফিল্টারসহ স্ক্যান হিস্ট্রি</li></ul></div>
+  </div>
+
+  <div class="hd pink" style="margin-top:11mm"><div class="num">৪</div><div>
+    <div class="kicker">ডাক্তার <span class="route">/dermatologists</span> <span class="route">/dermatologists/[id]</span></div>
+    <h2><span>যাচাইকৃত বিশেষজ্ঞ</span>, এক ট্যাপ দূরে</h2>
+    <p>বিশেষজ্ঞ খুঁজুন, প্রোফাইল দেখুন, আর শুধু আপনি চাইলে স্ক্যান শেয়ার করুন।</p>
+  </div></div>
+  <div class="grid2 pink">
+    <div class="card"><h3><i></i>ডিরেক্টরি</h3><ul>
+      <li>জেলা / অঞ্চল, ভাষা ও পরামর্শের ধরন দিয়ে ফিল্টার</li>
+      <li>প্রতিটি ডাক্তারের যাচাইকৃত ব্যাজ</li>
+      <li>অনলাইন স্ট্যাটাস ও "প্রোফাইল দেখুন" লিংক</li>
+    </ul></div>
+    <div class="card"><h3><i></i>প্রোফাইল পেজ</h3><ul>
+      <li>ক্লিনিক, শহর ও কোন ভাষায় কথা বলেন</li>
+      <li>পরামর্শের ধরন ও পরের খালি সময়</li>
+      <li><b>পরামর্শের অনুরোধ</b> বাটন</li>
+    </ul></div>
+    <div class="card tint"><h3><i></i>সম্মতিভিত্তিক শেয়ারিং</h3><ul>
+      <li>কোন স্ক্যান ডাক্তার দেখবেন তা আপনিই ঠিক করেন</li>
+      <li>যেকোনো সময় অ্যাক্সেস বাতিল</li>
+      <li>প্রতিটি দেখা অ্যাক্সেস লগে লেখা থাকে</li>
+    </ul></div>
+    <div class="card tint"><h3><i></i>ডাক্তারদের জন্য <span class="route">/for-dermatologists</span></h3><ul>
+      <li>কেন যোগ দেবেন: আগে থেকে সাজানো কিউ, এআই নোট</li>
+      <li>যাচাইয়ের ধাপ ও যোগদানের ফর্ম</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span>DermaScan AI · ফিচার তালিকা</span><span>৫</span></div>
+</section>
+
+<!-- ============ ৫ + ৬. শেখা + বিশ্বাস ============ -->
+<section id="p5" class="page amber">
+  <div class="hd"><div class="num">৫</div><div>
+    <div class="kicker">শিক্ষা <span class="route">/learn</span> <span class="route">/learn/abcde</span> <span class="route">/learn/conditions</span></div>
+    <h2><span>লক্ষণ চিনুন</span> সহজ ভাষায়</h2>
+    <p>শান্ত, চিকিৎসক-পর্যালোচিত লেখা — স্ক্যানার যা খোঁজে, তার সাথেই মিলিয়ে।</p>
+  </div></div>
+  <div class="grid3">
+    <div class="card"><h3><i></i>শেখার হাব</h3><ul><li>সার্চসহ আর্টিকেল কার্ড</li><li>ক্যাটাগরি ও পড়ার সময়</li><li>পূর্ণ আর্টিকেল পেজ</li></ul></div>
+    <div class="card"><h3><i></i>ABCDE গাইড</h3><ul><li>প্রতিটি অক্ষরে "স্বাভাবিক" বনাম "দেখানো উচিত" ছবি</li><li>সেখান থেকে সরাসরি স্কিন চেক</li></ul></div>
+    <div class="card"><h3><i></i>দাগের ধরন</h3><ul><li>৭ ধরন: তিল, মেলানোমা, BCC, AK, BKL, DF, রক্তনালির দাগ</li><li>কী, সতর্ক লক্ষণ, পরের পদক্ষেপ</li></ul></div>
+  </div>
+
+  <div class="hd cyan" style="margin-top:11mm"><div class="num">৬</div><div>
+    <div class="kicker">বিশ্বাস ও সহায়তা</div>
+    <h2><span>সৎ এআই, প্রাইভেসি আগে</span></h2>
+    <p>এআই কী পারে আর কী পারে না, আর কে আপনার ছবি দেখে — সব খোলাখুলি।</p>
+  </div></div>
+  <div class="grid2 cyan">
+    <div class="card"><h3><i></i>এআই সম্পর্কে <span class="route">/about-ai</span></h3><ul>
+      <li>মডেল কার্ড: ভার্সন, ট্রেনিং ডেটা, শ্রেণি</li>
+      <li>নির্ভুলতা ও সংবেদনশীলতার হিসাব</li>
+      <li>সীমাবদ্ধতা: ত্বকের রং, ছবির মান, বিরল দাগ</li>
+    </ul></div>
+    <div class="card"><h3><i></i>প্রাইভেসি ও নিরাপত্তা <span class="route">/privacy</span></h3><ul>
+      <li>ছবি থেকে লোকেশন (EXIF) তথ্য মুছে ফেলা</li>
+      <li>অ্যাক্সেস লগ: কে, কী, কখন দেখেছে</li>
+      <li>ডেটা মুছে ফেলা ও ডাক্তারের অ্যাক্সেস বাতিল</li>
+    </ul></div>
+    <div class="card"><h3><i></i>প্রশ্নোত্তর <span class="route">/faq</span></h3><ul>
+      <li>নিরাপত্তা, ফলাফল, প্রাইভেসি, ডাক্তার — ভাগ করা প্রশ্ন</li>
+      <li>অ্যাকর্ডিয়ন উত্তর, হোম থেকে লিংক</li>
+    </ul></div>
+    <div class="card"><h3><i></i>যোগাযোগ <span class="route">/contact</span></h3><ul>
+      <li>নাম, ইমেইল ও বার্তার ফর্ম; পাঠানোর পর নিশ্চিতকরণ</li>
+      <li>প্রশ্ন, ডাক্তার পার্টনারশিপ ও মতামতের জন্য</li>
+      <li>মনে করিয়ে দেয়: এটি জরুরি চিকিৎসা নয়</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span>DermaScan AI · ফিচার তালিকা</span><span>৬</span></div>
+</section>
+
+<!-- ============ ৭. ড্যাশবোর্ড ============ -->
+<section id="p6" class="page indigo">
+  <div class="hd"><div class="num">৭</div><div>
+    <div class="kicker">ড্যাশবোর্ড <span class="route">/dashboard/user</span> <span class="route">/dashboard/doctor</span> <span class="route">/dashboard/admin</span></div>
+    <h2><span>তিনটি ড্যাশবোর্ড</span>, একই ডিজাইন</h2>
+    <p>প্রতিটি ভূমিকার নিজস্ব কাজের জায়গা — একই নীল লুক, কার্ড ও চার্ট।</p>
+  </div></div>
+
+  <div class="card solid" style="--c:#0b72e0;--c2:#2f9bff"><h3 style="color:#fff;font-size:13.5pt">রোগী — স্ক্রিনিং পোর্টাল</h3><ul>
+    <li>এআই স্ক্যানারের শর্টকাট ও ABCDE সেলফ-চেক</li>
+    <li>স্ট্যাটাস ফিল্টারসহ আমার স্ক্যান হিস্ট্রি (পর্যবেক্ষণ / শিগগির / ডাক্তার)</li>
+    <li>ঝুঁকির ব্যাজ, আত্মবিশ্বাসের রিং ও ট্রেন্ড চার্ট</li>
+    <li>বডি ম্যাপ, আসন্ন রিমাইন্ডার ও কোন ডাক্তারের সাথে শেয়ার করা</li>
+  </ul></div>
+  <div class="card solid mt" style="--c:#d0357a;--c2:#ff6aa8"><h3 style="color:#fff;font-size:13.5pt">চর্মরোগ বিশেষজ্ঞ — ট্রায়াজ পোর্টাল</h3><ul>
+    <li>ট্রায়াজ ওয়ার্কস্পেস: এআই-সাজানো কিউ, সবচেয়ে জরুরি আগে</li>
+    <li>প্রতিটি কেসের পাশে এআই-এর আত্মবিশ্বাস</li>
+    <li>সিদ্ধান্তের বাটন: সাধারণ — ১২ মাস পর · ক্লিনিকে ফলো-আপ · জরুরি বায়োপসি</li>
+    <li>সম্পন্ন রিভিউ ও রোগীর নোট</li>
+  </ul></div>
+  <div class="card solid mt" style="--c:#3a4fd8;--c2:#6f83ff"><h3 style="color:#fff;font-size:13.5pt">অ্যাডমিন — ক্লিনিক্যাল অপারেশন ও এআই</h3><ul>
+    <li>প্ল্যাটফর্মের সারসংক্ষেপ ও ব্যবহারের হিসাব</li>
+    <li>সংবেদনশীলতা / নির্দিষ্টতাসহ এআই মডেল রেজিস্ট্রি</li>
+    <li>ডাক্তার যাচাইয়ের কিউ ও ব্যবহারকারীর তালিকা</li>
+    <li>সিস্টেম কার্যকলাপের লগ</li>
+  </ul></div>
+  <div class="tags"><span class="tag">সাইডবার + মোবাইল মেনু</span><span class="tag">ড্যাশবোর্ড বদল</span><span class="tag">বেন্টো চার্ট</span><span class="tag">ডার্ক মোড</span><span class="tag">রেসপনসিভ টেবিল</span></div>
+  <div class="foot"><span>DermaScan AI · ফিচার তালিকা</span><span>৭</span></div>
+</section>
+
+<!-- ============ ৮. প্ল্যাটফর্ম + পরের ধাপ ============ -->
+<section id="p7" class="page navy">
+  <div class="hd"><div class="num">৮</div><div>
+    <div class="kicker">পুরো সাইট জুড়ে</div>
+    <h2><span>প্ল্যাটফর্ম ও ডিজাইন</span> ফিচার</h2>
+    <p>যা প্রতিটি পেজে একই রকম।</p>
+  </div></div>
+  <div class="grid2">
+    <div class="card"><h3><i></i>নীল হেলথ-অ্যাপ থিম</h3><ul>
+      <li>হালকা আকাশি ব্যাকগ্রাউন্ড, গ্লাস কার্ড, উজ্জ্বল নীল বাটন</li>
+      <li>গ্রেডিয়েন্ট শিরোনাম ও মাঝখানে পেজ হিরো</li>
+      <li>আঁকা ছবির বদলে আসল ত্বকের ছবি (ISIC Archive, CC0)</li>
+      <li>গাঢ় নীল ফুটার, শেষে কল-টু-অ্যাকশন</li>
+    </ul></div>
+    <div class="card"><h3><i></i>সব ডিভাইসে</h3><ul>
+      <li>ফোন (৩৬০–৪১৪px), ট্যাবলেট ও ডেস্কটপে পরীক্ষা করা</li>
+      <li>১৭টি রুটের কোনোটিতে পাশে স্ক্রল হয় না</li>
+      <li>বড় ট্যাপ এলাকাসহ পুরো-স্ক্রিন মোবাইল মেনু</li>
+    </ul></div>
+    <div class="card"><h3><i></i>বাংলা + English</h3><ul>
+      <li><b>বাংলা ডিফল্ট</b>; এক ট্যাপে English</li>
+      <li>বাংলা ফন্ট (Hind Siliguri), বেশি লাইন-উচ্চতা</li>
+    </ul></div>
+    <div class="card"><h3><i></i>লাইট ও ডার্ক মোড</h3><ul>
+      <li>নেভি ডার্ক থিম, ডিভাইসে মনে থাকে</li>
+      <li>সব রং এক সেট ডিজাইন টোকেন থেকে</li>
+    </ul></div>
+    <div class="card"><h3><i></i>অ্যাক্সেসিবিলিটি</h3><ul>
+      <li>"মূল কনটেন্টে যান" লিংক ও স্পষ্ট ফোকাস রিং</li>
+      <li>সুইচ ও অ্যাকর্ডিয়নে সঠিক রোল</li>
+      <li>Escape চাপলে মেনু বন্ধ; কম-মোশন সেটিং মানা হয়</li>
+    </ul></div>
+    <div class="card"><h3><i></i>অ্যানিমেশন</h3><ul>
+      <li>প্রতিটি হিরোতে নরম এন্ট্রি</li>
+      <li>হোভারে কার্ড ওঠে, ক্লিকে বাটন চাপে</li>
+      <li>ফোনের স্ক্রিনে স্ক্যান লাইন, বডি ম্যাপে পিনের পালস</li>
+    </ul></div>
+  </div>
+
+  <div class="sub">প্রস্তাবিত পরের ধাপ — এখনো তৈরি হয়নি</div>
+  <div class="grid3">
+    <div class="card tint"><h3><i></i>আসল এআই মডেল API</h3><ul><li>নমুনা ফলাফলের বদলে ট্রেইন করা মডেল যুক্ত করা</li></ul></div>
+    <div class="card tint"><h3><i></i>অ্যাকাউন্ট ও স্টোরেজ</h3><ul><li>সাইন-আপ, নিরাপদ ছবি সংরক্ষণ, ক্লাউড সিঙ্ক</li></ul></div>
+    <div class="card tint"><h3><i></i>লাইভ পরামর্শ</h3><ul><li>বুকিং, ভিডিও কল ও রিমাইন্ডার নোটিফিকেশন</li></ul></div>
+  </div>
+  <div class="note"><b>চিকিৎসা সংক্রান্ত নোট:</b> DermaScan AI নির্দেশনা দেয়, রোগ নির্ণয় করে না। কোনো দাগ থেকে রক্তপাত হলে, দ্রুত বড় হলে বা বদলালে চর্মরোগ বিশেষজ্ঞ দেখান।</div>
+  <div class="foot"><span>DermaScan AI · ফিচার তালিকা</span><span>৮</span></div>
+</section>
+
+</body>
+</html>

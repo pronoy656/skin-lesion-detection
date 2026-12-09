@@ -1,0 +1,559 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Airy clinical light-blue: white glass surfaces, sky-blue primary,
+   soft blue glows. Dark mode is a deep navy version of the same.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #f4f8fe;
+  --surface: #ffffff;
+  --surface-subtle: #eef4fc;
+  --surface-raised: #f8fbff;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --ink: #0f1b2d;
+  --ink-2: #334155;
+  --muted: #5e6b7e;
+
+  --primary: #0b72e0;
+  --primary-hover: #075fc0;
+  --primary-tint: #e3f0ff;
+  --primary-ink: #ffffff;
+  --primary-solid: #0b6fd8;
+  --primary-bright: #2f9bff;
+  --sky: #7cc4ff;
+  --glow: rgba(64, 156, 255, 0.45);
+  --accent-coral: #ef6b5b;
+  --accent-sand: #f3dccb;
+
+  --risk-monitor: #16a34a;
+  --risk-check-soon: #d97706;
+  --risk-see-doctor: #dc2626;
+  --risk-uncertain: #64748b;
+
+  --line: rgba(15, 40, 80, 0.09);
+  --line-strong: rgba(15, 40, 80, 0.16);
+  --border-subtle: rgba(15, 40, 80, 0.07);
+  --shadow-soft: 0 1px 2px rgba(15, 40, 80, 0.04), 0 12px 32px -14px rgba(30, 90, 180, 0.2);
+  --shadow-lift: 0 2px 6px rgba(15, 40, 80, 0.05), 0 30px 60px -24px rgba(30, 90, 180, 0.32);
+
+  --band: #0b3a8f;
+  --band-ink: #f1f6ff;
+  --band-muted: #b3c9ee;
+
+  --radius-card: 1.5rem;
+}
+
+.dark {
+  --bg: #060d1a;
+  --surface: #0c1626;
+  --surface-subtle: #111e33;
+  --surface-raised: #0e192b;
+  --glass: rgba(14, 26, 46, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --ink: #eaf1fb;
+  --ink-2: #c3cfe0;
+  --muted: #8fa1ba;
+
+  --primary: #4aa8ff;
+  --primary-hover: #2f93f5;
+  --primary-tint: rgba(74, 168, 255, 0.14);
+  --primary-ink: #04152b;
+  --primary-solid: #1b74d6;
+  --primary-bright: #5cb3ff;
+  --sky: #5cb3ff;
+  --glow: rgba(64, 156, 255, 0.3);
+  --accent-coral: #f58a7d;
+  --accent-sand: #3a2f25;
+
+  --risk-monitor: #22c55e;
+  --risk-check-soon: #f59e0b;
+  --risk-see-doctor: #ef4444;
+  --risk-uncertain: #94a3b8;
+
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 28px 56px -20px rgba(0, 0, 0, 0.6);
+
+  --band: #0d2756;
+  --band-ink: #eef4ff;
+  --band-muted: #9cb4d8;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-subtle: var(--surface-subtle);
+  --color-foreground: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-tint: var(--primary-tint);
+  --color-coral: var(--accent-coral);
+  --font-sans: "Inter", "Noto Sans Bengali", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Inter", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-bn: "Inter", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Bengali", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+  font-feature-settings: "cv11", "ss01";
+}
+
+html[lang="bn"] body,
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3,
+html[lang="bn"] h4,
+html[lang="bn"] .font-heading {
+  font-family: var(--font-bn);
+  letter-spacing: 0;
+}
+
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3 {
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* Bangla script: letter-spacing breaks conjuncts and cramps the glyphs,
+   so every tracking utility is neutralised; Bangla also reads smaller than
+   Latin at the same size, so the tiniest labels get a floor and more air. */
+html[lang="bn"] body *,
+html[lang="bn"] body *::before,
+html[lang="bn"] body *::after {
+  letter-spacing: 0 !important;
+}
+html[lang="bn"] body {
+  line-height: 1.7;
+}
+html[lang="bn"] .text-xs {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+html[lang="bn"] [class*="text-[10px]"],
+html[lang="bn"] [class*="text-[11px]"] {
+  font-size: 0.75rem !important;
+}
+html[lang="bn"] .uppercase {
+  text-transform: none;
+}
+
+/* Every font fallback below Inter falls through to Noto Sans Bengali, so Bangla
+   digits (১ ২ ৩ …) render in one clear face everywhere, including numbers. */
+.tabular-nums,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+/* Visible keyboard focus ring (WCAG AA) */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--primary-bright);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary-bright) 22%, transparent);
+}
+
+/* ------------------------------------------------------------------
+   Layout primitives
+   ------------------------------------------------------------------ */
+@utility page-wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 4.5rem;
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+  @media (width >= 80rem) {
+    padding-block: 7.5rem;
+  }
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+@utility display-1 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(2.35rem, 1.4rem + 4.2vw, 4.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+@utility display-2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+@utility display-3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+@utility lede {
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.175rem);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@utility panel {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility hairline {
+  border-color: var(--line);
+}
+
+/* Soft dotted ground used behind product mockups */
+@utility dot-ground {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Form controls share one look */
+@utility field {
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 0.7rem 0.95rem;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  &::placeholder {
+    color: var(--muted);
+    opacity: 0.75;
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-tint);
+  }
+}
+
+
+/* Blue gradient text for the accent words in headings */
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--primary-bright) 0%, var(--primary) 55%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Frosted glass card */
+@utility glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Small pill label above headings */
+@utility pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+}
+
+/* The big soft blue glow behind heroes */
+@utility hero-glow {
+  background:
+    radial-gradient(60% 55% at 50% 0%, color-mix(in srgb, var(--sky) 38%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 15% 85%, color-mix(in srgb, var(--sky) 30%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 85% 85%, color-mix(in srgb, var(--sky) 30%, transparent), transparent 70%);
+}
+
+/* ------------------------------------------------------------------
+   Motion
+   ------------------------------------------------------------------ */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility enter {
+  animation: enter-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@utility scan-line {
+  animation: scan-sweep 3.2s ease-in-out infinite;
+}
+
+@utility pulse-dot {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: inherit;
+    animation: pulse-ring 2.4s ease-out infinite;
+  }
+}
+
+/* Endless review rows: the track holds two copies and slides by one copy's width */
+@keyframes marquee {
+  to { transform: translateX(calc(-50% - 0.625rem)); }
+}
+@utility marquee {
+  overflow: hidden;
+  &:hover .marquee-track,
+  &:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+}
+@utility marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+@utility marquee-reverse {
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .marquee .marquee-track {
+    animation: none !important;
+  }
+}
+
+@utility menu-in {
+  animation: menu-in 0.22s ease-out both;
+}
+
+/* Linked cards lift, photos zoom inside their frame */
+@utility lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--line-strong);
+  }
+}
+
+/* Underline that draws on hover */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.25s ease;
+  &:hover {
+    background-size: 100% 1.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Scroll reveal (tagged by ScrollReveal.tsx; hidden only once JS is ready) ── */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal="item"] {
+  transform: translate3d(0, 22px, 0) scale(0.985);
+}
+.reveal-ready [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Navbar scroll progress (scroll-driven; ignored where unsupported) ── */
+.scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ── Auth screens ── */
+.auth-enter {
+  animation: enter-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Language switch: crossfade old and new text (LocaleToggle + root layout <ViewTransition>) ── */
+::view-transition-old(.locale-fade) {
+  animation: 180ms cubic-bezier(0.4, 0, 1, 1) both locale-fade-out;
+}
+::view-transition-new(.locale-fade) {
+  animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both locale-fade-in;
+}
+::view-transition-group(.locale-fade) {
+  animation-duration: 260ms;
+}
+@keyframes locale-fade-out {
+  to { opacity: 0; filter: blur(2px); }
+}
+@keyframes locale-fade-in {
+  from { opacity: 0; filter: blur(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.locale-fade),
+  ::view-transition-new(.locale-fade) {
+    animation-duration: 120ms;
+    animation-delay: 0s;
+    filter: none;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog {
+    animation: none !important;
+  }
+}

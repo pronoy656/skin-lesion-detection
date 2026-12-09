@@ -1,0 +1,88 @@
+- generic [active] [ref=f61e1]:
+  - generic [ref=f61e2]:
+    - generic [ref=f61e3]:
+      - banner [ref=f61e4]:
+        - link "DermaScan AI home" [ref=f61e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f61e11]: DermaScan AI
+        - generic [ref=f61e12]:
+          - group "Language switcher" [ref=f61e13]:
+            - button "EN" [ref=f61e14] [cursor=pointer]
+            - button "বাং" [pressed] [ref=f61e15] [cursor=pointer]
+          - button "ডার্ক মোড পরিবর্তন" [ref=f61e16] [cursor=pointer]
+      - main [ref=f61e19]:
+        - generic [ref=f61e20]:
+          - list "সাইন আপের ধাপ" [ref=f61e21]:
+            - listitem [ref=f61e22]:
+              - generic [ref=f61e23]: অ্যাকাউন্ট
+            - listitem [ref=f61e28]:
+              - generic [ref=f61e29]:
+                - generic [ref=f61e30]: ২
+                - text: যাচাই
+            - listitem [ref=f61e32]:
+              - generic [ref=f61e33]:
+                - generic [ref=f61e34]: ৩
+                - text: শুরু
+          - generic [ref=f61e35]:
+            - heading "কোডটি দিন" [level=1] [ref=f61e41]
+            - paragraph [ref=f61e42]:
+              - text: ৬ সংখ্যার একটি কোড পাঠানো হয়েছে আপনার ইমেইল বা ফোনে।
+              - link "বদলান" [ref=f61e43] [cursor=pointer]:
+                - /url: /signup
+          - generic [ref=f61e44]:
+            - group "যাচাই কোড" [ref=f61e45]:
+              - textbox "ঘর 1" [ref=f61e46]
+              - textbox "ঘর 2" [ref=f61e47]
+              - textbox "ঘর 3" [ref=f61e48]
+              - textbox "ঘর 4" [ref=f61e49]
+              - textbox "ঘর 5" [ref=f61e50]
+              - textbox "ঘর 6" [ref=f61e51]
+            - button "যাচাই করুন" [ref=f61e52] [cursor=pointer]
+          - generic [ref=f61e56]:
+            - generic [ref=f61e57]: কোড পাননি?
+            - generic [ref=f61e58]: ৩০ সেকেন্ড পর আবার পাঠান
+          - paragraph [ref=f61e59]: "ডেমো: যেকোনো ৬টি সংখ্যা দিলেই চলবে।"
+      - contentinfo [ref=f61e60]:
+        - link "হোমে ফিরে যান" [ref=f61e61] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f61e64]:
+          - link "গোপনীয়তা" [ref=f61e65] [cursor=pointer]:
+            - /url: /privacy
+          - link "সাহায্য" [ref=f61e66] [cursor=pointer]:
+            - /url: /contact
+    - complementary [ref=f61e67]:
+      - generic [ref=f61e68]:
+        - generic [ref=f61e69]:
+          - paragraph [ref=f61e70]: অ্যাকাউন্ট খুলুন
+          - heading "প্রথম স্কিন চেক মাত্র ৩০ সেকেন্ডে।" [level=2] [ref=f61e71]
+          - paragraph [ref=f61e72]: দাগের ছবি তুলুন, ছয়টি প্রশ্নের উত্তর দিন, পান একটি স্পষ্ট পরবর্তী পদক্ষেপ।
+        - generic [ref=f61e74]:
+          - generic [ref=f61e75]:
+            - generic [ref=f61e76]:
+              - generic [ref=f61e78]:
+                - paragraph [ref=f61e79]: বাম বাহুর তিল
+                - paragraph [ref=f61e80]: আজ পরীক্ষা · ৯:৪১
+              - generic [ref=f61e81]: পর্যবেক্ষণ
+            - generic [ref=f61e83]:
+              - generic [ref=f61e84]:
+                - paragraph [ref=f61e85]: ৯০ দিনে আকারের পরিবর্তন
+                - paragraph [ref=f61e86]: +৩%
+              - generic [ref=f61e87]: স্থিতিশীল
+          - generic [ref=f61e99]:
+            - generic [ref=f61e100]: ডিফল্টভাবে গোপনীয়
+            - generic [ref=f61e101]: লোকেশন তথ্য মুছে ফেলা
+          - generic [ref=f61e102]:
+            - generic [ref=f61e103]:
+              - img "Dr. Aris Thorne, MD" [ref=f61e104]
+              - img "Dr. Nadia Rahman, FCPS" [ref=f61e105]
+              - img "Dr. Maya Lin, MD" [ref=f61e106]
+            - generic [ref=f61e107]:
+              - generic [ref=f61e108]: যাচাইকৃত ডাক্তার
+              - generic [ref=f61e112]: শুধু সম্মতিতে শেয়ার
+        - list [ref=f61e113]:
+          - listitem [ref=f61e114]: EXIF মুছে ফেলা
+          - listitem [ref=f61e120]: সম্মতি আগে
+          - listitem [ref=f61e125]: রোগ নির্ণয় নয়
+  - generic [ref=f61e131]:
+    - generic [ref=f61e132]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f61e135]

@@ -1,0 +1,189 @@
+- generic [active] [ref=f51e1]:
+  - generic [ref=f51e2]:
+    - link "Skip to content" [ref=f51e3] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f51e4]:
+      - generic [ref=f51e5]:
+        - link "DermaScan AI home" [ref=f51e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f51e12]: DermaScan AI
+        - navigation "Primary navigation" [ref=f51e13]:
+          - generic [ref=f51e14]:
+            - link "কীভাবে কাজ করে" [ref=f51e15] [cursor=pointer]:
+              - /url: /how-it-works
+            - link "জানুন" [ref=f51e16] [cursor=pointer]:
+              - /url: /learn
+            - link "চর্মরোগ বিশেষজ্ঞ" [ref=f51e20] [cursor=pointer]:
+              - /url: /dermatologists
+            - link "এআই সম্পর্কে" [ref=f51e21] [cursor=pointer]:
+              - /url: /about-ai
+        - generic [ref=f51e22]:
+          - group "Language switcher" [ref=f51e23]:
+            - button "EN" [ref=f51e24] [cursor=pointer]
+            - button "বাং" [pressed] [ref=f51e25] [cursor=pointer]
+          - button "ডার্ক মোড পরিবর্তন" [ref=f51e26] [cursor=pointer]
+          - link "লগ ইন" [ref=f51e29] [cursor=pointer]:
+            - /url: /dashboard/user
+          - link "স্কিন চেক শুরু করুন" [ref=f51e30] [cursor=pointer]:
+            - /url: /scan
+    - main [ref=f51e33]:
+      - generic [ref=f51e35]:
+        - generic [ref=f51e36]: জানুন
+        - heading "বিশেষজ্ঞ-পর্যালোচিত সহজ ত্বক-স্বাস্থ্য শিক্ষা।" [level=1] [ref=f51e42]
+        - paragraph [ref=f51e43]: তিল-দাগের পরিবর্তন চেনার উপায়, ABCDE লক্ষণ এবং সব ধরনের ত্বকের জন্য স্পষ্ট ছবি তোলার নিয়ম জানুন।
+        - generic [ref=f51e45]:
+          - link [ref=f51e46] [cursor=pointer]:
+            - /url: /learn/abcde
+            - img "Simulated dermoscopy view for mel" [ref=f51e49]
+            - generic [ref=f51e66]:
+              - generic [ref=f51e67]: ইন্টারঅ্যাক্টিভ গাইড
+              - paragraph [ref=f51e71]: ABCDE গাইড
+              - paragraph [ref=f51e72]: স্বাভাবিক বনাম ঝুঁকিপূর্ণ পরীক্ষা
+          - link [ref=f51e76] [cursor=pointer]:
+            - /url: /learn/conditions
+            - img "Simulated dermoscopy view for bkl" [ref=f51e79]
+            - generic [ref=f51e94]:
+              - generic [ref=f51e95]: ৭টি শ্রেণি
+              - paragraph [ref=f51e100]: দাগের ধরন
+              - paragraph [ref=f51e101]: সমর্থিত দাগের ধরন দেখুন
+      - generic [ref=f51e106]:
+        - generic [ref=f51e107]:
+          - group "Filter by topic" [ref=f51e108]:
+            - button "All" [pressed] [ref=f51e109] [cursor=pointer]
+            - button "Moles" [ref=f51e110] [cursor=pointer]
+            - button "Skin Cancer" [ref=f51e111] [cursor=pointer]
+            - button "Sun Safety" [ref=f51e112] [cursor=pointer]
+            - button "Self-Exam" [ref=f51e113] [cursor=pointer]
+            - button "Skin Types" [ref=f51e114] [cursor=pointer]
+          - searchbox "Search articles" [ref=f51e116]
+        - generic [ref=f51e117]:
+          - link "Moles 4 min read সাধারণ তিল বনাম অস্বাভাবিক দাগ চেনার উপায় অধিকাংশ তিল বহু বছর একই রকম থাকে। নিয়মিত পরীক্ষায় চিকিৎসকরা কোন লক্ষণগুলো দেখেন তা জানুন। Dr. Aris Thorne, MD প্রবন্ধ পড়ুন" [ref=f51e118] [cursor=pointer]:
+            - /url: /learn/understanding-common-moles-vs-atypical-spots
+            - generic [ref=f51e119]:
+              - generic [ref=f51e120]: Moles
+              - generic [ref=f51e121]: 4 min read
+            - generic [ref=f51e125]:
+              - heading "সাধারণ তিল বনাম অস্বাভাবিক দাগ চেনার উপায়" [level=2] [ref=f51e126]
+              - paragraph [ref=f51e127]: অধিকাংশ তিল বহু বছর একই রকম থাকে। নিয়মিত পরীক্ষায় চিকিৎসকরা কোন লক্ষণগুলো দেখেন তা জানুন।
+            - generic [ref=f51e128]:
+              - generic [ref=f51e129]: Dr. Aris Thorne, MD
+              - generic [ref=f51e130]: প্রবন্ধ পড়ুন
+          - link "Self-Exam 3 min read ঘরে বসে স্পষ্ট ও সঠিক ত্বকের ছবি তোলার নিয়ম আলো, দূরত্ব ও ফোকাস ঠিক থাকলে এআই এবং চর্মরোগ বিশেষজ্ঞ উভয়েই সঠিকভাবে দাগ পর্যবেক্ষণ করতে পারেন। Dr. Maya Lin, MD প্রবন্ধ পড়ুন" [ref=f51e133] [cursor=pointer]:
+            - /url: /learn/how-to-take-clear-skin-photos-at-home
+            - generic [ref=f51e134]:
+              - generic [ref=f51e135]: Self-Exam
+              - generic [ref=f51e136]: 3 min read
+            - generic [ref=f51e140]:
+              - heading "ঘরে বসে স্পষ্ট ও সঠিক ত্বকের ছবি তোলার নিয়ম" [level=2] [ref=f51e141]
+              - paragraph [ref=f51e142]: আলো, দূরত্ব ও ফোকাস ঠিক থাকলে এআই এবং চর্মরোগ বিশেষজ্ঞ উভয়েই সঠিকভাবে দাগ পর্যবেক্ষণ করতে পারেন।
+            - generic [ref=f51e143]:
+              - generic [ref=f51e144]: Dr. Maya Lin, MD
+              - generic [ref=f51e145]: প্রবন্ধ পড়ুন
+          - link "Sun Safety 5 min read সব ধরনের ত্বকের রঙের জন্য রোদ থেকে সুরক্ষা ত্বকে মেলানিন থাকলে ইউভি রশ্মির ক্ষতি কিছুটা কমে, তবে সম্পূর্ণ সুরক্ষা দেয় না। সঠিক সূর্য-সুরক্ষা জানুন। Dr. Nadia Rahman, FCPS প্রবন্ধ পড়ুন" [ref=f51e148] [cursor=pointer]:
+            - /url: /learn/sun-protection-across-fitzpatrick-skin-types
+            - generic [ref=f51e149]:
+              - generic [ref=f51e150]: Sun Safety
+              - generic [ref=f51e151]: 5 min read
+            - generic [ref=f51e155]:
+              - heading "সব ধরনের ত্বকের রঙের জন্য রোদ থেকে সুরক্ষা" [level=2] [ref=f51e156]
+              - paragraph [ref=f51e157]: ত্বকে মেলানিন থাকলে ইউভি রশ্মির ক্ষতি কিছুটা কমে, তবে সম্পূর্ণ সুরক্ষা দেয় না। সঠিক সূর্য-সুরক্ষা জানুন।
+            - generic [ref=f51e158]:
+              - generic [ref=f51e159]: Dr. Nadia Rahman, FCPS
+              - generic [ref=f51e160]: প্রবন্ধ পড়ুন
+          - link "Skin Cancer 5 min read রোদে ক্ষতিগ্রস্ত ত্বক ও প্রাথমিক বেসাল সেল লক্ষণ চেনা সব ঝুঁকিপূর্ণ দাগই কালো বা গাঢ় হয় না। মুক্তার মতো গুটি, খসখসে দাগ বা না শুকানো ঘা সম্পর্কে জানুন। Dr. Aris Thorne, MD প্রবন্ধ পড়ুন" [ref=f51e163] [cursor=pointer]:
+            - /url: /learn/recognizing-early-basal-cell-and-actinic-signs
+            - generic [ref=f51e164]:
+              - generic [ref=f51e165]: Skin Cancer
+              - generic [ref=f51e166]: 5 min read
+            - generic [ref=f51e170]:
+              - heading "রোদে ক্ষতিগ্রস্ত ত্বক ও প্রাথমিক বেসাল সেল লক্ষণ চেনা" [level=2] [ref=f51e171]
+              - paragraph [ref=f51e172]: সব ঝুঁকিপূর্ণ দাগই কালো বা গাঢ় হয় না। মুক্তার মতো গুটি, খসখসে দাগ বা না শুকানো ঘা সম্পর্কে জানুন।
+            - generic [ref=f51e173]:
+              - generic [ref=f51e174]: Dr. Aris Thorne, MD
+              - generic [ref=f51e175]: প্রবন্ধ পড়ুন
+          - link "Skin Types 4 min read ত্বকের ধরন ও গাঢ় ত্বকে তিল-দাগ পর্যবেক্ষণ তালু, পায়ের তলা ও নখের নিচের অংশ কেন নিয়মিত পরীক্ষা করা জরুরি এবং এআই টুলের সীমাবদ্ধতা জানুন। Dr. Maya Lin, MD প্রবন্ধ পড়ুন" [ref=f51e178] [cursor=pointer]:
+            - /url: /learn/skin-types-and-melanoma-on-darker-skin
+            - generic [ref=f51e179]:
+              - generic [ref=f51e180]: Skin Types
+              - generic [ref=f51e181]: 4 min read
+            - generic [ref=f51e185]:
+              - heading "ত্বকের ধরন ও গাঢ় ত্বকে তিল-দাগ পর্যবেক্ষণ" [level=2] [ref=f51e186]
+              - paragraph [ref=f51e187]: তালু, পায়ের তলা ও নখের নিচের অংশ কেন নিয়মিত পরীক্ষা করা জরুরি এবং এআই টুলের সীমাবদ্ধতা জানুন।
+            - generic [ref=f51e188]:
+              - generic [ref=f51e189]: Dr. Maya Lin, MD
+              - generic [ref=f51e190]: প্রবন্ধ পড়ুন
+    - contentinfo [ref=f51e193]:
+      - generic [ref=f51e195]:
+        - heading "নিশ্চিন্তে আপনার প্রথম স্কিন চেক শুরু করুন।" [level=2] [ref=f51e196]
+        - link "স্কিন চেক শুরু করুন" [ref=f51e198] [cursor=pointer]:
+          - /url: /scan
+      - generic [ref=f51e201]:
+        - generic [ref=f51e202]:
+          - generic [ref=f51e203]:
+            - link "DermaScan AI" [ref=f51e204] [cursor=pointer]:
+              - /url: /
+            - paragraph [ref=f51e211]: স্ক্যান · ট্র্যাক · জানুন · পরামর্শ নিন — গোপনীয়তা ও নিরাপত্তা সবার আগে।
+            - group "Language switcher" [ref=f51e212]:
+              - button "EN" [ref=f51e213] [cursor=pointer]
+              - button "বাং" [pressed] [ref=f51e214] [cursor=pointer]
+          - generic [ref=f51e215]:
+            - generic [ref=f51e216]:
+              - heading "প্ল্যাটফর্ম" [level=3] [ref=f51e217]
+              - list [ref=f51e218]:
+                - listitem [ref=f51e219]:
+                  - link "কীভাবে কাজ করে" [ref=f51e220] [cursor=pointer]:
+                    - /url: /how-it-works
+                - listitem [ref=f51e221]:
+                  - link "স্কিন চেক শুরু করুন" [ref=f51e222] [cursor=pointer]:
+                    - /url: /scan
+                - listitem [ref=f51e223]:
+                  - link "রোগী অ্যাপ" [ref=f51e224] [cursor=pointer]:
+                    - /url: /dashboard/user
+                - listitem [ref=f51e225]:
+                  - link "চর্মরোগ বিশেষজ্ঞ" [ref=f51e226] [cursor=pointer]:
+                    - /url: /dashboard/doctor
+                - listitem [ref=f51e227]:
+                  - link "অ্যাডমিন" [ref=f51e228] [cursor=pointer]:
+                    - /url: /dashboard/admin
+            - generic [ref=f51e229]:
+              - heading "শিক্ষা ও নিরাপত্তা" [level=3] [ref=f51e230]
+              - list [ref=f51e231]:
+                - listitem [ref=f51e232]:
+                  - link "জানুন" [ref=f51e233] [cursor=pointer]:
+                    - /url: /learn
+                - listitem [ref=f51e234]:
+                  - link "ABCDE গাইড" [ref=f51e235] [cursor=pointer]:
+                    - /url: /learn/abcde
+                - listitem [ref=f51e236]:
+                  - link "দাগের ধরন" [ref=f51e237] [cursor=pointer]:
+                    - /url: /learn/conditions
+                - listitem [ref=f51e238]:
+                  - link "এআই সম্পর্কে" [ref=f51e239] [cursor=pointer]:
+                    - /url: /about-ai
+                - listitem [ref=f51e240]:
+                  - link "গোপনীয়তা ও নিরাপত্তা" [ref=f51e241] [cursor=pointer]:
+                    - /url: /privacy
+            - generic [ref=f51e242]:
+              - heading "চিকিৎসকদের জন্য" [level=3] [ref=f51e243]
+              - list [ref=f51e244]:
+                - listitem [ref=f51e245]:
+                  - link "চর্মরোগ বিশেষজ্ঞ" [ref=f51e246] [cursor=pointer]:
+                    - /url: /dermatologists
+                - listitem [ref=f51e247]:
+                  - link "চর্মরোগ বিশেষজ্ঞ হিসেবে যোগ দিন" [ref=f51e248] [cursor=pointer]:
+                    - /url: /for-dermatologists
+                - listitem [ref=f51e249]:
+                  - link "প্রশ্নোত্তর" [ref=f51e250] [cursor=pointer]:
+                    - /url: /faq
+                - listitem [ref=f51e251]:
+                  - link "যোগাযোগ" [ref=f51e252] [cursor=pointer]:
+                    - /url: /contact
+        - generic [ref=f51e253]:
+          - paragraph [ref=f51e258]: এটি একটি এআই-ভিত্তিক বিশ্লেষণ, কোনো চিকিৎসাগত রোগ নির্ণয় নয়। সর্বদা একজন যোগ্য চর্মরোগ বিশেষজ্ঞের পরামর্শ নিন।
+          - paragraph [ref=f51e262]: কোনো তিল বা দাগ থেকে রক্তপাত হলে, দ্রুত বড় হলে, বা অসুস্থ বোধ করলে অবিলম্বে চিকিৎসকের শরণাপন্ন হোন।
+        - generic [ref=f51e263]:
+          - paragraph [ref=f51e264]: © 2026 DermaScan AI. Educational & triage companion.
+          - paragraph [ref=f51e265]: EN / বাংলা · Privacy-first architecture
+  - generic [ref=f51e268]:
+    - generic [ref=f51e269]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f51e272]
