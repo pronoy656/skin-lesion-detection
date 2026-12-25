@@ -8,6 +8,9 @@ export type CaseStatus =
   | "reviewed"
   | "follow_up_required";
 
+/** The doctor's own verdict on the AI's top match. */
+export type AiFeedback = "agree" | "disagree" | "uncertain";
+
 export type LesionClassCode =
   | "nv"
   | "mel"
@@ -52,6 +55,7 @@ export interface LesionCase {
   assignedDoctorName: string;
   doctorDiagnosis?: string;
   doctorNotes?: string;
+  aiFeedback?: AiFeedback;
   reviewedAt?: string;
   modelVersion: string;
 }

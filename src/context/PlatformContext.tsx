@@ -8,6 +8,7 @@ import {
   INITIAL_USERS,
 } from "@/data/mock-data";
 import type {
+  AiFeedback,
   AuditLogEntry,
   CaseStatus,
   LesionCase,
@@ -29,6 +30,7 @@ interface PlatformContextValue {
       doctorNotes: string;
       status: CaseStatus;
       reviewerName: string;
+      aiFeedback: AiFeedback;
     }
   ) => void;
   updateUserStatus: (userId: string, status: PlatformUser["status"]) => void;
@@ -88,6 +90,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       doctorNotes: string;
       status: CaseStatus;
       reviewerName: string;
+      aiFeedback: AiFeedback;
     }
   ) => {
     setCases((prev) =>
@@ -98,6 +101,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
               doctorDiagnosis: payload.doctorDiagnosis,
               doctorNotes: payload.doctorNotes,
               status: payload.status,
+              aiFeedback: payload.aiFeedback,
               reviewedAt: formatNow(),
             }
           : item

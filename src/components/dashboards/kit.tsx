@@ -220,6 +220,8 @@ const AGREEMENT_KEYS: Record<LesionClassCode, string[]> = {
 };
 
 export function aiAgreed(c: LesionCase): boolean | null {
+  // the doctor's explicit verdict wins; the text match only covers older reviews without one
+  if (c.aiFeedback) return c.aiFeedback === "uncertain" ? null : c.aiFeedback === "agree";
   if (!c.doctorDiagnosis) return null;
   const dx = c.doctorDiagnosis.toLowerCase();
   return AGREEMENT_KEYS[c.primaryClass].some((k) => dx.includes(k));

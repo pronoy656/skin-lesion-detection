@@ -41,13 +41,16 @@ import { cn } from "@/lib/utils";
 const noopSubscribe = () => () => {};
 const pause = (ms = 900) => new Promise((r) => setTimeout(r, ms));
 type Method = "email" | "phone";
+export type AuthRole = "patient" | "doctor";
+const deskFor = (role: AuthRole) => (role === "doctor" ? "/dashboard/doctor" : "/dashboard/user");
 
 const linkCls = "font-semibold text-[var(--primary)] underline-offset-4 hover:underline";
 
 /* ───────────────────────── Login ───────────────────────── */
-export function LoginForm() {
+export function LoginForm({ initialRole = "patient" }: { initialRole?: AuthRole }) {
   const { tx } = useTx();
   const router = useRouter();
+  const [role, setRole] = React.useState<AuthRole>(initialRole);
   const [method, setMethod] = React.useState<Method>("email");
   const [contact, setContact] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -67,16 +70,26 @@ export function LoginForm() {
     await pause();
     if (method === "phone") {
       rememberContact(`+880 ${contact.replace(/^0/, "")}`);
-      router.push("/verify?flow=login");
+      router.push(`/verify?flow=login&role=${role}`);
     } else {
-      router.push("/dashboard/user");
+      router.push(deskFor(role));
     }
   };
 
   return (
     <>
-      <AuthHeading title={tx("Welcome back", "আবার স্বাগতম")} sub={tx("Log in to see your skin history, body map and reports.", "আপনার ত্বকের ইতিহাস, বডি ম্যাপ ও রিপোর্ট দেখতে লগ ইন করুন।")} />
+      <AuthHeading title={tx("Welcome back", "আবার স্বাগতম")} sub={role === "doctor" ? tx("Log in to review the cases waiting for you.", "আপনার অপেক্ষায় থাকা কেস দেখতে লগ ইন করুন।") : tx("Log in to see your skin history, body map and reports.", "আপনার ত্বকের ইতিহাস, বডি ম্যাপ ও রিপোর্ট দেখতে লগ ইন করুন।")} />
 
+      <div className="mb-5">
+        <Segmented
+          value={role}
+          onChange={setRole}
+          options={[
+            { value: "patient", label: tx("Patient", "রোগী"), icon: UserRound },
+            { value: "doctor", label: tx("Doctor", "ডাক্তার"), icon: Stethoscope },
+          ]}
+        />
+      </div>
       <GoogleButton label={tx("Continue with Google", "Google দিয়ে চালিয়ে যান")} />
       <div className="my-6">
         <OrDivider label={tx("or", "অথবা")} />
@@ -161,10 +174,10 @@ export function LoginForm() {
 }
 
 /* ───────────────────────── Sign up ───────────────────────── */
-export function SignupForm() {
+export function SignupForm({ initialRole = "patient" }: { initialRole?: AuthRole }) {
   const { tx } = useTx();
   const router = useRouter();
-  const [role, setRole] = React.useState<"patient" | "doctor">("patient");
+  const [role, setRole] = React.useState<AuthRole>(initialRole);
   const [method, setMethod] = React.useState<Method>("email");
   const [name, setName] = React.useState("");
   const [contact, setContact] = React.useState("");
@@ -186,7 +199,7 @@ export function SignupForm() {
     setLoading(true);
     await pause();
     rememberContact(method === "phone" ? `+880 ${contact.replace(/^0/, "")}` : contact.trim());
-    router.push("/verify?flow=signup");
+    router.push(`/verify?flow=signup&role=${role}`);
   };
 
   const roles = [
@@ -402,7 +415,7 @@ export function ForgotForm() {
 }
 
 /* ───────────────────────── Verify code ───────────────────────── */
-export function VerifyForm({ flow }: { flow: "login" | "signup" | "reset" }) {
+export function VerifyForm({ flow, role = "patient" }: { flow: "login" | "signup" | "reset"; role?: AuthRole }) {
   const { bn, tx } = useTx();
   const router = useRouter();
   const [code, setCode] = React.useState("");
@@ -429,14 +442,14 @@ export function VerifyForm({ flow }: { flow: "login" | "signup" | "reset" }) {
     setLoading(true);
     await pause(1000);
     if (flow === "reset") router.push("/reset-password");
-    else if (flow === "login") router.push("/dashboard/user");
+    else if (flow === "login") router.push(deskFor(role));
     else {
       setLoading(false);
       setDone(true);
     }
   };
 
-  if (done) return <SignupDone />;
+  if (done) return role === "doctor" ? <DoctorSignupDone /> : <SignupDone />;
 
   const toBn = (n: number) => String(n).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);
   const back = flow === "signup" ? "/signup" : flow === "reset" ? "/forgot-password" : "/login";
@@ -490,6 +503,31 @@ export function VerifyForm({ flow }: { flow: "login" | "signup" | "reset" }) {
         {bn ? "ডেমো: যেকোনো ৬টি সংখ্যা দিলেই চলবে।" : "Demo: any 6 digits will work."}
       </p>
     </>
+  );
+}
+
+/** Doctors can't review real cases until an admin has checked their licence. */
+function DoctorSignupDone() {
+  const { tx } = useTx();
+  return (
+    <div className="text-center">
+      <StepDots current={2} />
+      <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[var(--primary-tint)] text-[var(--primary)]">
+        <Stethoscope className="h-9 w-9" aria-hidden="true" />
+      </span>
+      <h1 className="mt-7 font-heading text-[2rem] font-semibold !leading-[1.2] tracking-[-0.03em]">
+        {tx("Account created, licence check next", "অ্যাকাউন্ট হয়েছে, এবার লাইসেন্স যাচাই")}
+      </h1>
+      <p className="mx-auto mt-2.5 max-w-xs text-[15px] leading-relaxed text-[var(--muted)]">
+        {tx("Cases open to you once an admin has verified your medical licence.", "অ্যাডমিন আপনার মেডিকেল লাইসেন্স যাচাই করলে কেস দেখতে পারবেন।")}
+      </p>
+      <Link
+        href="/dashboard/doctor"
+        className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(180deg,var(--primary-bright),var(--primary))] text-[15px] font-semibold text-white"
+      >
+        {tx("Preview the doctor desk with sample cases", "নমুনা কেস দিয়ে ডাক্তার ডেস্ক দেখুন")}
+      </Link>
+    </div>
   );
 }
 

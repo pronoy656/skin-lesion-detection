@@ -19,6 +19,9 @@ export const APP_CONFIG = {
   },
 } as const;
 
+/** Pages written for doctors: their navbar and footer lead to the doctor desk, not the skin check. */
+export const isDoctorPage = (pathname: string) => pathname === "/" || pathname.startsWith("/for-dermatologists");
+
 export type AppLocale = (typeof APP_CONFIG.supportedLocales)[number];
 
 /** Transition type a language switch carries; the root layout crossfades on it. */
