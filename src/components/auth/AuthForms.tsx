@@ -35,6 +35,8 @@ import {
   rememberContact,
   useTx,
 } from "@/components/auth/fields";
+import { usePlatform } from "@/context/PlatformContext";
+import { readPhoto } from "@/lib/photo";
 import { cn } from "@/lib/utils";
 
 /* This is a front-end flow: submits are simulated until a real auth backend is connected. */
@@ -509,6 +511,35 @@ export function VerifyForm({ flow, role = "patient" }: { flow: "login" | "signup
 /** Doctors can't review real cases until an admin has checked their licence. */
 function DoctorSignupDone() {
   const { tx } = useTx();
+  const { registerDoctor } = usePlatform();
+  const [name, setName] = React.useState("");
+  const [number, setNumber] = React.useState("");
+  const [image, setImage] = React.useState<string>();
+  const [error, setError] = React.useState<string>();
+  const [sent, setSent] = React.useState(false);
+
+  const pick = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setImage(await readPhoto(file));
+      setError(undefined);
+    } catch {
+      setError(tx("That file couldn't be read as a photo.", "ফাইলটি ছবি হিসেবে পড়া যায়নি।"));
+    }
+  };
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (name.trim().length < 2 || !number.trim() || !image) {
+      setError(tx("Add your name, licence number and a photo of the licence.", "নাম, লাইসেন্স নম্বর ও লাইসেন্সের ছবি দিন।"));
+      return;
+    }
+    registerDoctor({ name: name.trim(), email: readContact() || "—", licenseNumber: number.trim(), licenseImage: image });
+    setError(undefined);
+    setSent(true);
+  };
+
   return (
     <div className="text-center">
       <StepDots current={2} />
@@ -521,6 +552,28 @@ function DoctorSignupDone() {
       <p className="mx-auto mt-2.5 max-w-xs text-[15px] leading-relaxed text-[var(--muted)]">
         {tx("Cases open to you once an admin has verified your medical licence.", "অ্যাডমিন আপনার মেডিকেল লাইসেন্স যাচাই করলে কেস দেখতে পারবেন।")}
       </p>
+      {sent ? (
+        <p role="status" className="mt-6 rounded-2xl bg-[var(--primary-tint)] p-4 text-sm font-medium">
+          {tx("Licence sent. You can approve it yourself from the demo admin page.", "লাইসেন্স পাঠানো হয়েছে। ডেমো অ্যাডমিন পাতা থেকে নিজেই অনুমোদন করে দেখতে পারেন।")}{" "}
+          <Link href="/dashboard/admin" className={linkCls}>
+            {tx("Open admin", "অ্যাডমিন খুলুন")}
+          </Link>
+        </p>
+      ) : (
+        <form onSubmit={submit} noValidate className="mt-7 space-y-4 text-left">
+          <TextField label={tx("Name on the licence", "লাইসেন্সে থাকা নাম")} icon={User} value={name} onChange={(e) => setName(e.target.value)} />
+          <TextField label={tx("Licence number", "লাইসেন্স নম্বর")} icon={ShieldCheck} value={number} onChange={(e) => setNumber(e.target.value)} />
+          <label className="block text-sm font-semibold">
+            {tx("Photo of the licence", "লাইসেন্সের ছবি")}
+            <input type="file" accept="image/*" onChange={pick} className="mt-2 block w-full text-sm font-normal" />
+          </label>
+          <p className="text-xs text-[var(--muted)]">
+            {tx("Demo: use a sample picture, not your real licence. It is saved only in this browser.", "ডেমো: আসল লাইসেন্স নয়, নমুনা ছবি দিন। এটি শুধু এই ব্রাউজারে থাকে।")}
+          </p>
+          {error && <p role="alert" className="text-[13px] font-medium text-[#dc2626]">{error}</p>}
+          <SubmitButton loading={false}>{tx("Send for verification", "যাচাইয়ের জন্য পাঠান")}</SubmitButton>
+        </form>
+      )}
       <Link
         href="/dashboard/doctor"
         className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(180deg,var(--primary-bright),var(--primary))] text-[15px] font-semibold text-white"

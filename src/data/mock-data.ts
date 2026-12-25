@@ -223,6 +223,41 @@ export const INITIAL_LESION_CASES: LesionCase[] = [
     reviewedAt: "2026-11-29 09:05",
     modelVersion: "DermaNet-v2.3",
   },
+  {
+    id: "CASE-1987",
+    patientId: "USR-101",
+    patientName: "Elena Rostova",
+    patientAge: 42,
+    bodyLocation: "Upper Left Back",
+    uploadedAt: "2026-09-20 18:30",
+    // an edited, lighter copy of the December photo, so the comparison view has something to show
+    imageUrl: "/images/lesions/ISIC_0000172-edited.webp",
+    lesionVisualSeed: 6,
+    primaryClass: "nv",
+    primaryLabel: "Melanocytic Nevi",
+    confidenceScore: 68.2,
+    differentials: [
+      { code: "nv", label: "Melanocytic Nevi", probability: 68.2 },
+      { code: "mel", label: "Melanoma", probability: 22.4 },
+      { code: "bkl", label: "Benign Keratosis", probability: 9.4 },
+    ],
+    riskLevel: "moderate",
+    status: "reviewed",
+    symptoms: ["No symptoms"],
+    abcde: {
+      asymmetry: "Slightly Asymmetric",
+      border: "Slightly Irregular",
+      color: "Two-Tone",
+      diameterMm: 6.8,
+      evolving: false,
+    },
+    assignedDoctorId: "DOC-202",
+    assignedDoctorName: "Dr. Maya Lin, MD",
+    doctorDiagnosis: "Atypical nevus",
+    doctorNotes: "Mildly atypical mole. Take a new photo in 3 months, or sooner if it changes.",
+    reviewedAt: "2026-09-21 11:10",
+    modelVersion: "DermaNet-v2.3",
+  },
 ];
 
 export const INITIAL_USERS: PlatformUser[] = [

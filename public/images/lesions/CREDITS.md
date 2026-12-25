@@ -15,3 +15,5 @@ Cropped square and resized. Used only as demo data; the patients shown in the ap
 | ISIC_0000167 | Melanoma, NOS |
 
 `ISIC_0011647-blurred` is the same photo, blurred and darkened by us as an example of a poor-quality upload.
+
+`ISIC_0000172-edited` is a lightened copy made by us so the demo can show a comparison. It is not an earlier photo of the lesion.
