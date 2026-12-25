@@ -73,6 +73,7 @@ interface SamplePreset {
   predictedClass: LesionClassCode;
   confidence: number;
   seed: number;
+  imageUrl: string;
   diameterMm: number;
   evolving: boolean;
 }
@@ -85,6 +86,7 @@ const SAMPLE_PRESETS: SamplePreset[] = [
     predictedClass: "nv",
     confidence: 91.8,
     seed: 11,
+    imageUrl: "/images/lesions/ISIC_0000211.webp",
     diameterMm: 3.5,
     evolving: false,
   },
@@ -95,6 +97,7 @@ const SAMPLE_PRESETS: SamplePreset[] = [
     predictedClass: "akiec",
     confidence: 76.4,
     seed: 14,
+    imageUrl: "/images/lesions/ISIC_0011650.webp",
     diameterMm: 5.8,
     evolving: false,
   },
@@ -105,6 +108,7 @@ const SAMPLE_PRESETS: SamplePreset[] = [
     predictedClass: "mel",
     confidence: 83.2,
     seed: 19,
+    imageUrl: "/images/lesions/ISIC_0000167.webp",
     diameterMm: 8.1,
     evolving: true,
   },
@@ -234,7 +238,7 @@ export function UserDashboard() {
       patientAge: PATIENT.age,
       bodyLocation,
       uploadedAt,
-      imageUrl: uploadedPreviewUrl,
+      imageUrl: uploadedPreviewUrl ?? preset.imageUrl,
       lesionVisualSeed: preset.seed + cases.length,
       primaryClass: primaryCode,
       primaryLabel: info.name,
@@ -519,7 +523,7 @@ export function UserDashboard() {
           </label>
           <figure className="flex flex-col items-center gap-2">
             <LesionPreview
-              imageUrl={uploadedPreviewUrl}
+              imageUrl={uploadedPreviewUrl ?? preset.imageUrl}
               seed={preset.seed}
               lesionClass={preset.predictedClass}
               showReticle
@@ -553,7 +557,7 @@ export function UserDashboard() {
                     active ? "border-[var(--primary)] bg-[var(--primary-tint)]" : "border-[var(--line)] hover:bg-[var(--surface-subtle)]",
                   )}
                 >
-                  <LesionPreview seed={p.seed} lesionClass={p.predictedClass} className="h-14 w-14 rounded-lg border-0" />
+                  <LesionPreview imageUrl={p.imageUrl} seed={p.seed} lesionClass={p.predictedClass} className="h-14 w-14 rounded-lg border-0" />
                   <span className="text-xs font-medium leading-snug text-[var(--ink)]">{bn ? p.bn : p.en}</span>
                 </button>
               );

@@ -116,7 +116,7 @@ export default function GuestScanPage() {
 
                   <div className="relative">
                     <LesionPreview
-                      imageUrl={uploadedUrl}
+                      imageUrl={uploadedUrl ?? selectedPreset.imageUrl}
                       seed={selectedPreset.seed}
                       lesionClass={selectedPreset.lesionClass}
                       showReticle
@@ -150,6 +150,7 @@ export default function GuestScanPage() {
                           )}
                         >
                           <LesionPreview
+                            imageUrl={preset.imageUrl}
                             seed={preset.seed}
                             lesionClass={preset.lesionClass}
                             className="h-10 w-10 rounded-xl border-0"
@@ -247,7 +248,7 @@ export default function GuestScanPage() {
                   <div className="grid grid-cols-1 gap-8 p-5 sm:p-8 md:grid-cols-12">
                     <div className="md:col-span-5">
                       <LesionPreview
-                        imageUrl={uploadedUrl}
+                        imageUrl={uploadedUrl ?? selectedPreset.imageUrl}
                         seed={selectedPreset.seed}
                         lesionClass={selectedPreset.lesionClass}
                         showReticle

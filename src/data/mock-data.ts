@@ -54,6 +54,8 @@ export const LESION_CLASS_INFO: Record<
   },
 };
 
+/* Case photos are real CC-0 images from the ISIC Archive, matched by diagnosis.
+   The patients and all other case details are fictional. See public/images/lesions/CREDITS.md. */
 export const INITIAL_LESION_CASES: LesionCase[] = [
   {
     id: "CASE-2041",
@@ -62,6 +64,7 @@ export const INITIAL_LESION_CASES: LesionCase[] = [
     patientAge: 42,
     bodyLocation: "Upper Left Back",
     uploadedAt: "2026-12-08 09:15",
+    imageUrl: "/images/lesions/ISIC_0000172.webp",
     lesionVisualSeed: 1,
     primaryClass: "mel",
     primaryLabel: "Melanoma",
@@ -92,6 +95,7 @@ export const INITIAL_LESION_CASES: LesionCase[] = [
     patientAge: 58,
     bodyLocation: "Right Cheek",
     uploadedAt: "2026-12-08 08:02",
+    imageUrl: "/images/lesions/ISIC_0001159.webp",
     lesionVisualSeed: 2,
     primaryClass: "bcc",
     primaryLabel: "Basal Cell Carcinoma",
@@ -122,6 +126,7 @@ export const INITIAL_LESION_CASES: LesionCase[] = [
     patientAge: 42,
     bodyLocation: "Left Forearm",
     uploadedAt: "2026-12-06 16:40",
+    imageUrl: "/images/lesions/ISIC_0000186.webp",
     lesionVisualSeed: 3,
     primaryClass: "nv",
     primaryLabel: "Melanocytic Nevi",
@@ -156,6 +161,7 @@ export const INITIAL_LESION_CASES: LesionCase[] = [
     patientAge: 64,
     bodyLocation: "Forehead",
     uploadedAt: "2026-12-05 11:20",
+    imageUrl: "/images/lesions/ISIC_0011477.webp",
     lesionVisualSeed: 4,
     primaryClass: "akiec",
     primaryLabel: "Actinic Keratosis",
@@ -190,6 +196,7 @@ export const INITIAL_LESION_CASES: LesionCase[] = [
     patientAge: 42,
     bodyLocation: "Right Shoulder",
     uploadedAt: "2026-11-28 14:10",
+    imageUrl: "/images/lesions/ISIC_0011647.webp",
     lesionVisualSeed: 5,
     primaryClass: "bkl",
     primaryLabel: "Benign Keratosis",

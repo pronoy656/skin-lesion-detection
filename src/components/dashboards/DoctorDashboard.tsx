@@ -420,6 +420,11 @@ export function DoctorDashboard() {
                 {bn ? (SYMPTOM_TEXT[s] ?? s) : s}
               </span>
             ))}
+            {selected.imageUrl?.startsWith("/images/lesions/") && (
+              <span className="w-full text-xs text-[var(--muted)]">
+                {tx("Sample photo: ISIC Archive (CC-0). Not this patient.", "নমুনা ছবি: ISIC Archive (CC-0)। এই রোগীর নয়।")}
+              </span>
+            )}
           </figcaption>
         </figure>
 

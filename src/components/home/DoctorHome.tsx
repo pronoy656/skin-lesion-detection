@@ -111,7 +111,7 @@ function DeskPreview() {
                 x.id === c.id ? "bg-[var(--primary-tint)]" : "hover:bg-[var(--surface-subtle)]",
               )}
             >
-              <LesionPreview seed={x.lesionVisualSeed} lesionClass={x.primaryClass} className="h-10 w-10 shrink-0 rounded-lg border-0" />
+              <LesionPreview imageUrl={x.imageUrl} seed={x.lesionVisualSeed} lesionClass={x.primaryClass} className="h-10 w-10 shrink-0 rounded-lg border-0" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold">{v.loc(x.bodyLocation)}</span>
                 <span className="block truncate text-xs text-[var(--muted)]">
@@ -124,7 +124,7 @@ function DeskPreview() {
         ))}
       </ul>
       <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-t border-[var(--line)] p-5 sm:grid-cols-[9rem_minmax(0,1fr)]" aria-live="polite">
-        <LesionPreview seed={c.lesionVisualSeed} lesionClass={c.primaryClass} className="aspect-square h-auto w-full rounded-xl border-0" />
+        <LesionPreview imageUrl={c.imageUrl} seed={c.lesionVisualSeed} lesionClass={c.primaryClass} className="aspect-square h-auto w-full rounded-xl border-0" />
         <div className="min-w-0 space-y-2.5">
           <p className="flex items-center gap-1.5 text-xs font-medium text-[var(--muted)]">
             <Sparkles className="h-3.5 w-3.5 text-[var(--primary)]" aria-hidden="true" />
