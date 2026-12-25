@@ -4,8 +4,6 @@ import React, { useMemo, useState } from "react";
 import {
   AlertTriangle,
   Check,
-  CheckCircle2,
-  ChevronRight,
   Clock,
   Crosshair,
   FileCheck2,
@@ -18,9 +16,9 @@ import {
 import { DashboardShell, type NavItem } from "@/components/DashboardShell";
 import { LesionPreview } from "@/components/LesionPreview";
 import { usePlatform } from "@/context/PlatformContext";
-import { LESION_CLASS_INFO } from "@/data/mock-data";
+import { INITIAL_USERS, LESION_CLASS_INFO } from "@/data/mock-data";
 import { cn } from "@/lib/utils";
-import type { CaseStatus, LesionCase, LesionClassCode, RiskLevel } from "@/types/lesion";
+import type { LesionCase, LesionClassCode, RiskLevel } from "@/types/lesion";
 import {
   FINDING_TEXT,
   Meter,
@@ -38,38 +36,12 @@ import {
   fieldClass,
   focusRing,
   useVocab,
+  diagnosisMatches,
 } from "./kit";
-
-const DOCTOR = { name: "Dr. Aris Thorne", full: "Dr. Aris Thorne, MD", license: "MD-88412-CA" };
+import { AlertsPanel, AskPatient, AskSecondOpinion, ComparePhotos, GiveSecondOpinion, LabResult, ReportButton, alertsFor } from "./CaseTools";
+import { ReviewForm } from "./ReviewForm";
 
 const RISK_ORDER: Record<RiskLevel, number> = { critical: 0, high: 1, moderate: 2, low: 3 };
-
-const TEMPLATES: { id: string; en: string; bn: string; noteEn: string; noteBn: string; status: CaseStatus }[] = [
-  {
-    id: "biopsy",
-    en: "Urgent biopsy",
-    bn: "জরুরি বায়োপসি",
-    noteEn: "Atypical pigment network and asymmetric border on dermoscopy. Recommend urgent excisional biopsy and a full-body skin exam.",
-    noteBn: "ডার্মোস্কোপিতে অস্বাভাবিক পিগমেন্ট নেটওয়ার্ক ও অসম কিনারা দেখা গেছে। জরুরি এক্সিশনাল বায়োপসি ও পুরো শরীরের ত্বক পরীক্ষার পরামর্শ দিচ্ছি।",
-    status: "follow_up_required",
-  },
-  {
-    id: "clinic",
-    en: "Clinic in 3 weeks",
-    bn: "৩ সপ্তাহে ক্লিনিক",
-    noteEn: "Sun-damage changes noted. Please book an in-clinic visit within 3 weeks for cryotherapy or a spot biopsy.",
-    noteBn: "রোদে ক্ষতির লক্ষণ দেখা গেছে। ৩ সপ্তাহের মধ্যে ক্লিনিকে এসে ক্রায়োথেরাপি বা বায়োপসির জন্য দেখা করুন।",
-    status: "follow_up_required",
-  },
-  {
-    id: "benign",
-    en: "Benign · yearly check",
-    bn: "নিরীহ · বার্ষিক চেক",
-    noteEn: "Symmetric structure with even pigment. Nothing suspicious; continue routine 12-month skin checks.",
-    noteBn: "গঠন প্রতিসম ও রং সমান। সন্দেহজনক কিছু নেই; প্রতি ১২ মাসে নিয়মিত ত্বক পরীক্ষা চালিয়ে যান।",
-    status: "reviewed",
-  },
-];
 
 const ABCDE_ROWS = [
   { key: "A", en: "Asymmetry", bn: "অসমতা" },
@@ -81,17 +53,17 @@ const ABCDE_ROWS = [
 
 type Tab = "queue" | "completed";
 
-/** Suggested outcome: urgent cases default to a clinic visit, never to routine care. */
-function defaultOutcome(c?: LesionCase): CaseStatus {
-  if (!c) return "reviewed";
-  if (c.status === "follow_up_required") return "follow_up_required";
-  if (c.status === "reviewed") return "reviewed";
-  return c.riskLevel === "critical" || c.riskLevel === "high" ? "follow_up_required" : "reviewed";
-}
 type RiskFilter = "all" | RiskLevel;
 
 export function DoctorDashboard() {
-  const { cases, submitDoctorReview, modelMetrics } = usePlatform();
+  const { cases: allCases, users, seenAlerts, submitDoctorReview, markAlertsSeen, modelMetrics } = usePlatform();
+  // No real accounts yet, so the demo lets you switch between the verified doctors.
+  const [doctorId, setDoctorId] = useState("DOC-201");
+  const doctors = users.filter((u) => u.role === "doctor" && u.status === "active");
+  const me = doctors.find((u) => u.id === doctorId) ?? doctors[0] ?? INITIAL_USERS.filter((u) => u.role === "doctor")[0];
+  const cases = useMemo(() => allCases.filter((c) => c.assignedDoctorId === me.id), [allCases, me.id]);
+  const consults = allCases.filter((c) => c.secondOpinion?.doctorId === me.id && c.assignedDoctorId !== me.id);
+  const alerts = alertsFor(me.id, allCases).filter((a) => !seenAlerts.includes(a.key));
   const v = useVocab();
   const { tx, bn } = v;
 
@@ -125,41 +97,54 @@ export function DoctorDashboard() {
   const pending = sorted.filter((c) => c.status === "awaiting_review");
   const urgent = pending.filter((c) => c.riskLevel === "critical" || c.riskLevel === "high");
   const completed = sorted.filter((c) => c.status === "reviewed" || c.status === "follow_up_required");
+  const rated = completed.filter((c) => aiAgreed(c) !== null).length;
   const agreed = completed.filter((c) => aiAgreed(c) === true).length;
+  const lab = completed.filter((c) => c.labResult);
+  const labDoctor = lab.filter((c) => c.labResult && diagnosisMatches(c.doctorDiagnosis ?? "", c.labResult.code)).length;
+  const labRead = lab.filter((c) => !c.notAnalysed);
+  const labAi = labRead.filter((c) => c.primaryClass === c.labResult?.code).length;
   const oldest = [...pending].sort((a, b) => a.uploadedAt.localeCompare(b.uploadedAt))[0];
 
-  const [selectedId, setSelectedId] = useState<string>(sorted[0]?.id ?? "");
-  const selected = cases.find((c) => c.id === selectedId) ?? visible[0] ?? cases[0];
+  const [selectedId, setSelectedId] = useState("");
+  const selected = [...cases, ...consults].find((c) => c.id === selectedId) ?? visible[0] ?? cases[0] ?? consults[0];
+  const isMine = selected?.assignedDoctorId === me.id;
 
-  const [diagnosis, setDiagnosis] = useState("");
-  const [notes, setNotes] = useState("");
-  const [outcome, setOutcome] = useState<CaseStatus>(() => defaultOutcome(sorted[0]));
   const [signedId, setSignedId] = useState<string | null>(null);
 
   const selectCase = (id: string) => {
-    const target = cases.find((c) => c.id === id);
     setSelectedId(id);
-    setDiagnosis(target?.doctorDiagnosis ?? target?.primaryLabel ?? "");
-    setNotes(target?.doctorNotes ?? "");
-    setOutcome(defaultOutcome(target));
     setSignedId(null);
     setZoom(1);
     setActiveTab("queue");
+    markAlertsSeen(alerts.filter((a) => a.caseId === id).map((a) => a.key));
   };
+
+  const switchDoctor = (id: string) => {
+    setDoctorId(id);
+    setSelectedId("");
+    setSignedId(null);
+    setZoom(1);
+  };
+
+  const earlier = selected
+    ? allCases
+        .filter(
+          (c) =>
+            c.patientId === selected.patientId &&
+            c.bodyLocation === selected.bodyLocation &&
+            c.id !== selected.id &&
+            c.uploadedAt < selected.uploadedAt,
+        )
+        .sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt))
+    : [];
+
+  const history = selected
+    ? allCases
+        .filter((c) => c.patientId === selected.patientId && c.id !== selected.id)
+        .sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt))
+    : [];
 
   const nextPending = pending.find((c) => c.id !== selected?.id);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selected) return;
-    submitDoctorReview(selected.id, {
-      doctorDiagnosis: diagnosis.trim() || selected.primaryLabel,
-      doctorNotes: notes.trim() || `Clinical dermoscopy review completed for ${selected.bodyLocation}.`,
-      status: outcome,
-      reviewerName: DOCTOR.full,
-    });
-    setSignedId(selected.id);
-  };
 
   const navItems: NavItem[] = [
     {
@@ -201,7 +186,8 @@ export function DoctorDashboard() {
               <RiskPill risk={c.riskLevel} />
             </span>
             <span className="block truncate text-[13px] text-[var(--ink-2)]">
-              {v.cls(c.primaryClass)} · {v.n(c.confidenceScore, 0)}%
+              {v.read(c)}
+              {!c.notAnalysed && ` · ${v.n(c.confidenceScore, 0)}%`}
             </span>
             <span className="flex items-center gap-1.5 truncate text-xs text-[var(--muted)]">
               {waiting ? <Clock aria-hidden="true" className="h-3.5 w-3.5" /> : <Check aria-hidden="true" className="h-3.5 w-3.5" />}
@@ -259,7 +245,7 @@ export function DoctorDashboard() {
       </div>
 
       <div className="mt-4 max-h-[38rem] space-y-4 overflow-y-auto">
-        {visible.length === 0 && (
+        {visible.length === 0 && consults.length === 0 && (
           <p className="px-3 py-10 text-center text-sm text-[var(--muted)]">
             {tx("No cases match this filter.", "এই ফিল্টারে কোনো কেস নেই।")}
           </p>
@@ -270,6 +256,14 @@ export function DoctorDashboard() {
               {tx(`Waiting for you · ${visiblePending.length}`, `আপনার অপেক্ষায় · ${v.d(visiblePending.length)}`)}
             </h3>
             <ul className="space-y-1">{visiblePending.map(renderQueueItem)}</ul>
+          </div>
+        )}
+        {consults.length > 0 && (
+          <div>
+            <h3 className="px-3 pb-1.5 text-xs font-medium text-[var(--muted)]">
+              {tx(`Second opinions asked of you · ${consults.length}`, `আপনার মতামত চাওয়া হয়েছে · ${v.d(consults.length)}`)}
+            </h3>
+            <ul className="space-y-1">{consults.map(renderQueueItem)}</ul>
           </div>
         )}
         {visibleDone.length > 0 && (
@@ -298,7 +292,12 @@ export function DoctorDashboard() {
   };
 
   const casePanel = selected ? (
-    <section aria-labelledby="case-title" className="min-w-0 rounded-2xl border border-[var(--line)] bg-[var(--surface)] xl:col-span-8">
+    <section
+      aria-labelledby="case-title"
+      // keep the open case fixed once the doctor starts working on it, even if a more urgent one arrives
+      onFocusCapture={() => setSelectedId(selected.id)}
+      className="min-w-0 rounded-2xl border border-[var(--line)] bg-[var(--surface)] xl:col-span-8"
+    >
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--line)] px-5 py-5 sm:px-6">
         <div className="min-w-0 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
@@ -391,6 +390,11 @@ export function DoctorDashboard() {
                 {bn ? (SYMPTOM_TEXT[s] ?? s) : s}
               </span>
             ))}
+            {selected.imageUrl?.startsWith("/images/lesions/") && (
+              <span className="w-full text-xs text-[var(--muted)]">
+                {tx("Sample photo: ISIC Archive (CC-0). Not this patient.", "নমুনা ছবি: ISIC Archive (CC-0)। এই রোগীর নয়।")}
+              </span>
+            )}
           </figcaption>
         </figure>
 
@@ -399,9 +403,17 @@ export function DoctorDashboard() {
           <div>
             <h3 className="mb-3 flex items-center gap-2 text-[13px] font-semibold text-[var(--ink)]">
               <Sparkles aria-hidden="true" className="h-4 w-4 text-[var(--primary)]" />
-              {tx(`AI differential · ${selected.modelVersion}`, `AI-এর সম্ভাব্য তালিকা · ${selected.modelVersion}`)}
+              {selected.notAnalysed ? tx("No AI analysis", "AI বিশ্লেষণ নেই") : tx(`AI differential · ${selected.modelVersion}`, `AI-এর সম্ভাব্য তালিকা · ${selected.modelVersion}`)}
             </h3>
             <div className="space-y-3">
+              {selected.notAnalysed && (
+                <p className="text-sm leading-relaxed text-[var(--ink-2)]">
+                  {tx(
+                    "This is an uploaded photo. No AI looked at it, and the risk level comes only from the patient's answers.",
+                    "এটি আপলোড করা ছবি। কোনো AI এটি দেখেনি, ঝুঁকির মাত্রা শুধু রোগীর উত্তর থেকে এসেছে।",
+                  )}
+                </p>
+              )}
               {selected.differentials.map((d, i) => (
                 <Meter
                   key={d.code}
@@ -426,7 +438,7 @@ export function DoctorDashboard() {
                     <span className={cn("min-w-0 flex-1 truncate font-medium", warn ? "text-[var(--ink)]" : "text-[var(--ink-2)]")}>
                       {findingValue(selected, row.key)}
                     </span>
-                    {warn ? (
+                    {warn == null ? null : warn ? (
                       <AlertTriangle aria-label={tx("warning sign", "সতর্ক লক্ষণ")} className="h-4 w-4 shrink-0 text-[#d97706]" />
                     ) : (
                       <Check aria-label={tx("normal", "স্বাভাবিক")} className="h-4 w-4 shrink-0 text-[#16a34a]" />
@@ -439,133 +451,77 @@ export function DoctorDashboard() {
         </div>
       </div>
 
-      {/* Sign-off */}
-      <form onSubmit={handleSubmit} className="space-y-5 border-t border-[var(--line)] px-5 py-6 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-[15px] font-semibold text-[var(--ink)]">{tx("Your review", "আপনার রিভিউ")}</h3>
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label={tx("Note templates", "নোট টেমপ্লেট")}>
-            {TEMPLATES.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => {
-                  setNotes(bn ? t.noteBn : t.noteEn);
-                  setOutcome(t.status);
-                }}
-                className={cn(
-                  "rounded-lg border border-[var(--line-strong)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-2)] transition-colors duration-150 hover:border-[var(--primary)] hover:text-[var(--primary)]",
-                  focusRing,
-                )}
-              >
-                {bn ? t.bn : t.en}
-              </button>
+      {earlier.length > 0 && (
+        <div className="border-t border-[var(--line)] px-5 py-6 sm:px-6">
+          <ComparePhotos key={selected.id} c={selected} earlier={earlier} />
+        </div>
+      )}
+
+      {/* Patient history */}
+      <div className="border-t border-[var(--line)] px-5 py-6 sm:px-6">
+        <h3 className="mb-3 text-[15px] font-semibold text-[var(--ink)]">
+          {tx(`Patient history · ${history.length}`, `রোগীর আগের স্ক্যান · ${v.d(history.length)}`)}
+        </h3>
+        {history.length === 0 ? (
+          <p className="text-sm text-[var(--muted)]">{tx("No other scans from this patient.", "এই রোগীর আর কোনো স্ক্যান নেই।")}</p>
+        ) : (
+          <ul className="divide-y divide-[var(--line)] rounded-xl border border-[var(--line)]">
+            {history.map((h) => (
+              <li key={h.id} className="flex flex-wrap items-start gap-x-3 gap-y-2 px-3.5 py-3">
+                <LesionPreview
+                  imageUrl={h.imageUrl}
+                  seed={h.lesionVisualSeed}
+                  lesionClass={h.primaryClass}
+                  className="h-12 w-12 shrink-0 rounded-lg border-0"
+                />
+                <div className="min-w-0 flex-1 basis-48 space-y-0.5">
+                  <p className="text-sm font-semibold text-[var(--ink)]">
+                    {v.loc(h.bodyLocation)}
+                    <span className="ml-2 text-xs font-normal text-[var(--muted)]">{v.date(h.uploadedAt, true)}</span>
+                  </p>
+                  <p className="text-[13px] text-[var(--ink-2)]">
+                    {h.doctorDiagnosis ?? (h.notAnalysed ? v.read(h) : tx(`AI only: ${v.read(h)}`, `শুধু AI: ${v.read(h)}`))}
+                    {h.doctorDiagnosis && <span className="text-[var(--muted)]"> · {h.assignedDoctorName.replace(", MD", "")}</span>}
+                  </p>
+                  {h.doctorNotes && <p className="text-xs leading-relaxed text-[var(--muted)]">{h.doctorNotes}</p>}
+                </div>
+                <StatusPill status={h.status} />
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        )}
+      </div>
 
-        <div className="grid gap-4 lg:grid-cols-2">
-          <div className="space-y-1.5">
-            <label htmlFor="doctor-diagnosis" className="text-[13px] font-medium text-[var(--ink-2)]">
-              {tx("Diagnosis", "রোগ নির্ণয়")}
-            </label>
-            <select
-              id="doctor-diagnosis"
-              value={diagnosis || selected.primaryLabel}
-              onChange={(e) => setDiagnosis(e.target.value)}
-              className={cn(fieldClass, "h-10")}
-            >
-              {(Object.keys(LESION_CLASS_INFO) as LesionClassCode[]).map((code) => (
-                <option key={code} value={LESION_CLASS_INFO[code].name}>
-                  {v.cls(code)}
-                </option>
-              ))}
-              <option value="Confirmed Suspected Melanoma — Urgent Biopsy">
-                {tx("Suspected melanoma, urgent biopsy", "সন্দেহজনক মেলানোমা, জরুরি বায়োপসি")}
-              </option>
-              <option value="Benign compound nevus confirmed">{tx("Benign compound nevus confirmed", "নিরীহ কম্পাউন্ড নেভাস নিশ্চিত")}</option>
-            </select>
-          </div>
-
-          <fieldset className="space-y-1.5">
-            <legend className="text-[13px] font-medium text-[var(--ink-2)]">{tx("Outcome for the patient", "রোগীর জন্য সিদ্ধান্ত")}</legend>
-            <div className="grid grid-cols-2 gap-2">
-              {(
-                [
-                  { value: "reviewed", en: "Routine care", bn: "নিয়মিত যত্ন" },
-                  { value: "follow_up_required", en: "Clinic / biopsy", bn: "ক্লিনিক / বায়োপসি" },
-                ] as const
-              ).map((o) => (
-                <label
-                  key={o.value}
-                  className={cn(
-                    "flex h-10 cursor-pointer items-center gap-2 rounded-xl border px-3 text-sm font-medium transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--primary)]",
-                    outcome === o.value
-                      ? o.value === "reviewed"
-                        ? "border-[#16a34a] bg-[#16a34a]/10 text-[#15803d] dark:text-[#86efac]"
-                        : "border-[#d97706] bg-[#d97706]/10 text-[#a16207] dark:text-[#fcd34d]"
-                      : "border-[var(--line-strong)] text-[var(--ink-2)] hover:bg-[var(--surface-subtle)]",
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name="outcome"
-                    value={o.value}
-                    checked={outcome === o.value}
-                    onChange={() => setOutcome(o.value)}
-                    className="sr-only"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "h-3.5 w-3.5 shrink-0 rounded-full border-2",
-                      outcome === o.value ? "border-current bg-current" : "border-[var(--line-strong)]",
-                    )}
-                  />
-                  <span className="truncate">{bn ? o.bn : o.en}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        </div>
-
-        <div className="space-y-1.5">
-          <label htmlFor="doctor-notes" className="text-[13px] font-medium text-[var(--ink-2)]">
-            {tx("Note to the patient", "রোগীর জন্য নোট")}
-          </label>
-          <textarea
-            id="doctor-notes"
-            rows={3}
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder={tx("What you saw, and what they should do next", "আপনি কী দেখেছেন, আর রোগীর এখন কী করা উচিত")}
-            className={cn(fieldClass, "min-h-24 resize-y py-2.5 leading-relaxed")}
+      {isMine ? (
+        <>
+          <ReviewForm
+            key={`${selected.id}-${selected.reviewedAt ?? ""}`}
+            c={selected}
+            signed={signedId === selected.id}
+            onNext={nextPending ? () => selectCase(nextPending.id) : undefined}
+            onSubmit={(review) => {
+              submitDoctorReview(selected.id, { ...review, reviewerName: me.name });
+              setSelectedId(selected.id);
+              setSignedId(selected.id);
+            }}
           />
-          <p className="text-xs text-[var(--muted)]">{tx("The patient sees this note in their app.", "রোগী এই নোট তাঁর অ্যাপে দেখবেন।")}</p>
-        </div>
-
-        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-          {signedId === selected.id ? (
-            <p role="status" className="flex items-center gap-2 text-sm font-medium text-[#15803d] dark:text-[#86efac]">
-              <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
-              {tx("Signed off. The patient has been notified.", "সাইন-অফ হয়েছে। রোগীকে জানানো হয়েছে।")}
-            </p>
-          ) : (
-            <span />
-          )}
-          <div className="flex gap-2">
-            {signedId === selected.id && nextPending && (
-              <button type="button" onClick={() => selectCase(nextPending.id)} className={btn.secondary}>
-                {tx("Next case", "পরের কেস")}
-                <ChevronRight aria-hidden="true" className="h-4 w-4" />
-              </button>
+          <div className="grid items-start gap-4 border-t border-[var(--line)] px-5 py-6 sm:px-6 lg:grid-cols-2">
+            <AskPatient key={`ask-${selected.id}`} c={selected} doctorName={me.name} />
+            <AskSecondOpinion key={`opinion-${selected.id}`} c={selected} me={me} doctors={doctors} />
+            {selected.reviewedAt && (
+              <>
+                <LabResult key={`lab-${selected.id}`} c={selected} doctorName={me.name} />
+                <div className="rounded-xl border border-[var(--line)] p-4">
+                  <h3 className="mb-3 text-sm font-semibold text-[var(--ink)]">{tx("Report or referral letter", "রিপোর্ট বা রেফারেল চিঠি")}</h3>
+                  <ReportButton c={selected} doctor={me} />
+                </div>
+              </>
             )}
-            <button type="submit" className={btn.primary}>
-              <CheckCircle2 aria-hidden="true" className="h-4 w-4" />
-              {selected.status === "awaiting_review" ? tx("Sign off", "সাইন-অফ করুন") : tx("Update review", "রিভিউ হালনাগাদ করুন")}
-            </button>
           </div>
-        </div>
-      </form>
+        </>
+      ) : (
+        <GiveSecondOpinion key={selected.id} c={selected} me={me} />
+      )}
     </section>
   ) : (
     <div className="flex items-center justify-center rounded-2xl border border-dashed border-[var(--line-strong)] p-10 text-sm text-[var(--muted)] xl:col-span-8">
@@ -578,11 +534,18 @@ export function DoctorDashboard() {
   const completedView = (
     <Panel
       title={tx("Signed-off cases", "সাইন-অফ করা কেস")}
-      description={tx("Your diagnosis next to what the AI suggested", "AI যা বলেছিল তার পাশে আপনার রোগ নির্ণয়")}
+      description={
+        lab.length === 0
+          ? tx("Add biopsy results to see how often you and the AI were right", "আপনি ও AI কতবার ঠিক ছিলেন দেখতে বায়োপসির ফল যোগ করুন")
+          : tx(
+              `Confirmed by biopsy: you were right in ${labDoctor} of ${lab.length}, the AI in ${labAi} of ${labRead.length}`,
+              `বায়োপসিতে নিশ্চিত: আপনি ${v.d(lab.length)}টির ${v.d(labDoctor)}টিতে, AI ${v.d(labRead.length)}টির ${v.d(labAi)}টিতে ঠিক ছিল`,
+            )
+      }
       bodyClassName="px-0 pb-2 sm:px-0"
     >
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[760px] text-left text-sm">
+        <table className="w-full min-w-[880px] text-left text-sm">
           <thead>
             <tr className="border-y border-[var(--line)] bg-[var(--surface-subtle)] text-xs font-medium text-[var(--muted)]">
               <th scope="col" className="px-6 py-2.5 font-medium">
@@ -596,6 +559,9 @@ export function DoctorDashboard() {
               </th>
               <th scope="col" className="px-3 py-2.5 font-medium">
                 {tx("Match", "মিল")}
+              </th>
+              <th scope="col" className="px-3 py-2.5 font-medium">
+                {tx("Biopsy result", "বায়োপসির ফল")}
               </th>
               <th scope="col" className="px-3 py-2.5 font-medium">
                 {tx("Outcome", "সিদ্ধান্ত")}
@@ -629,11 +595,13 @@ export function DoctorDashboard() {
                     </button>
                   </td>
                   <td className="px-3 py-3 text-[var(--ink-2)]">
-                    {v.cls(c.primaryClass)} <span className="tabular-nums text-[var(--muted)]">{v.n(c.confidenceScore, 0)}%</span>
+                    {v.read(c)} {!c.notAnalysed && <span className="tabular-nums text-[var(--muted)]">{v.n(c.confidenceScore, 0)}%</span>}
                   </td>
                   <td className="max-w-[16rem] px-3 py-3 text-[var(--ink)]">{c.doctorDiagnosis ?? "—"}</td>
                   <td className="px-3 py-3">
-                    {match === null ? (
+                    {c.aiFeedback === "uncertain" ? (
+                      <Pill tone="slate">{tx("Uncertain", "নিশ্চিত নই")}</Pill>
+                    ) : match === null ? (
                       <span className="text-[var(--muted)]">—</span>
                     ) : match ? (
                       <Pill tone="green">{tx("Agreed", "মিলেছে")}</Pill>
@@ -641,6 +609,7 @@ export function DoctorDashboard() {
                       <Pill tone="amber">{tx("Revised", "সংশোধিত")}</Pill>
                     )}
                   </td>
+                  <td className="px-3 py-3 text-[var(--ink-2)]">{c.labResult ? v.cls(c.labResult.code) : "—"}</td>
                   <td className="px-3 py-3">
                     <StatusPill status={c.status} />
                   </td>
@@ -666,8 +635,8 @@ export function DoctorDashboard() {
   return (
     <DashboardShell
       role="doctor"
-      userName={DOCTOR.name}
-      userSubtitle={tx("Dermatologic oncology", "ডার্মাটোলজিক অনকোলজি")}
+      userName={me.name.replace(", MD", "")}
+      userSubtitle={me.specialty ?? tx("Dermatologist", "চর্মরোগ বিশেষজ্ঞ")}
       navItems={navItems}
       activeTab={activeTab}
       onSelectTab={(id) => setActiveTab(id as Tab)}
@@ -680,13 +649,27 @@ export function DoctorDashboard() {
             </h1>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">{headline}</p>
           </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="flex items-center gap-2 text-xs text-[var(--muted)]">
+              {tx("Demo: view as", "ডেমো: যাঁর হয়ে দেখছেন")}
+              <select value={me.id} onChange={(e) => switchDoctor(e.target.value)} className={cn(fieldClass, "h-10 w-auto")}>
+                {doctors.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.name.replace(", MD", "")}
+                  </option>
+                ))}
+              </select>
+            </label>
           {urgent[0] && (
             <button type="button" onClick={() => selectCase(urgent[0].id)} className={btn.primary}>
               <ShieldAlert aria-hidden="true" className="h-4 w-4" />
               {tx("Open most urgent", "সবচেয়ে জরুরিটি খুলুন")}
             </button>
           )}
+          </div>
         </header>
+
+        <AlertsPanel alerts={alerts} onOpen={selectCase} onDismiss={() => markAlertsSeen(alerts.map((a) => a.key))} />
 
         <StatStrip
           stats={[
@@ -716,9 +699,9 @@ export function DoctorDashboard() {
             },
             {
               label: tx("AI agreed with you", "AI আপনার সঙ্গে মিলেছে"),
-              value: completed.length ? `${v.n((agreed / completed.length) * 100)}%` : "—",
+              value: rated ? `${v.n((agreed / rated) * 100)}%` : "—",
               icon: <Sparkles />,
-              hint: tx(`${agreed} of ${completed.length} signed cases`, `${v.d(completed.length)}টির মধ্যে ${v.d(agreed)}টি কেস`),
+              hint: tx(`${agreed} of ${rated} rated cases`, `${v.d(rated)}টির মধ্যে ${v.d(agreed)}টি কেস`),
             },
           ]}
         />

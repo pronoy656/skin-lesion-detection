@@ -96,7 +96,7 @@ export function LesionPreview({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={imageUrl}
-            alt={`Skin lesion preview (${lesionClass})`}
+            alt="Photo of the skin spot"
             className="h-full w-full object-cover"
           />
         ) : (
@@ -196,9 +196,12 @@ export function LesionPreview({
           <div className="h-3/5 w-3/5 rounded-full border border-dashed border-teal-200/90 shadow-[0_0_0_9999px_rgba(11,27,43,0.14)]" />
           <div className="absolute inset-x-0 top-1/2 h-px bg-teal-200/40" />
           <div className="absolute inset-y-0 left-1/2 w-px bg-teal-200/40" />
-          <span className="absolute bottom-2 right-2 rounded-full bg-black/55 px-2 py-0.5 font-mono text-[9px] text-teal-100 backdrop-blur-xs">
-            10mm
-          </span>
+          {/* the scale only holds for the drawing; a photo's real scale is unknown */}
+          {!imageUrl && (
+            <span className="absolute bottom-2 right-2 rounded-full bg-black/55 px-2 py-0.5 font-mono text-[9px] text-teal-100 backdrop-blur-xs">
+              10mm
+            </span>
+          )}
         </div>
       )}
     </div>

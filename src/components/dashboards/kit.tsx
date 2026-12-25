@@ -80,7 +80,13 @@ export function addDays(ts: string, days: number) {
 
 /** "3 h", "2 days" style wait time from a timestamp to DEMO_TODAY. */
 export function waited(ts: string, bn: boolean) {
-  const mins = Math.max(0, toMinutes(DEMO_TODAY) - toMinutes(ts));
+  // sample cases are measured from the frozen demo day, cases sent since then from the real clock
+  const now = new Date();
+  const ref =
+    toMinutes(ts) <= toMinutes(DEMO_TODAY)
+      ? toMinutes(DEMO_TODAY)
+      : Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), now.getMinutes()) / 60000;
+  const mins = Math.max(0, ref - toMinutes(ts));
   if (mins < 60) return bn ? `${digits(Math.round(mins), true)} মিনিট` : `${Math.round(mins)} min`;
   const hrs = mins / 60;
   if (hrs < 24) return bn ? `${digits(Math.round(hrs), true)} ঘণ্টা` : `${Math.round(hrs)} h`;
@@ -117,6 +123,8 @@ export function useVocab() {
     bn,
     tx,
     cls: (code: LesionClassCode) => CLASS_TEXT[code][bn ? "bn" : "en"],
+    /** The AI's top match, or a plain statement that no AI looked at the photo. */
+    read: (c: LesionCase) => (c.notAnalysed ? tx("Not analysed by AI", "AI বিশ্লেষণ করেনি") : CLASS_TEXT[c.primaryClass][bn ? "bn" : "en"]),
     loc: (place: string) => (bn ? (LOCATION_TEXT[place] ?? place) : place),
     n: (value: number, fd = 0) => num(value, bn, fd),
     d: (value: string | number) => digits(value, bn),
@@ -194,6 +202,8 @@ export const STATUS_TEXT: Record<CaseStatus, { en: string; bn: string; tone: Ton
 /** Plain-language advice for the patient, from the case as it stands now. */
 export function patientAdvice(c: LesionCase): { tone: Tone; en: string; bn: string; level: "monitor" | "check_soon" | "see_doctor" } {
   if (c.status === "follow_up_required") return { tone: "amber", en: "Book a clinic visit", bn: "ক্লিনিকে দেখা করুন", level: "check_soon" };
+  // once a doctor has chosen routine care, that outranks the earlier risk level
+  if (c.status === "reviewed") return { tone: "green", en: "Keep watching at home", bn: "বাড়িতে নজর রাখুন", level: "monitor" };
   if (c.riskLevel === "critical" || c.riskLevel === "high")
     return { tone: RISK_TONE[c.riskLevel], en: "See a dermatologist soon", bn: "শিগগির চর্মরোগ বিশেষজ্ঞ দেখান", level: "see_doctor" };
   if (c.riskLevel === "moderate")
@@ -219,19 +229,27 @@ const AGREEMENT_KEYS: Record<LesionClassCode, string[]> = {
   vasc: ["vascular", "angioma"],
 };
 
-export function aiAgreed(c: LesionCase): boolean | null {
-  if (!c.doctorDiagnosis) return null;
-  const dx = c.doctorDiagnosis.toLowerCase();
-  return AGREEMENT_KEYS[c.primaryClass].some((k) => dx.includes(k));
+/** Whether a written diagnosis names the given lesion class. */
+export function diagnosisMatches(diagnosis: string, code: LesionClassCode) {
+  const dx = diagnosis.toLowerCase();
+  return AGREEMENT_KEYS[code].some((k) => dx.includes(k));
 }
 
-/** Which ABCDE findings are a warning sign. */
+export function aiAgreed(c: LesionCase): boolean | null {
+  if (c.notAnalysed) return null;
+  // the doctor's explicit verdict wins; the text match only covers older reviews without one
+  if (c.aiFeedback) return c.aiFeedback === "uncertain" ? null : c.aiFeedback === "agree";
+  if (!c.doctorDiagnosis) return null;
+  return diagnosisMatches(c.doctorDiagnosis, c.primaryClass);
+}
+
+/** Which ABCDE findings are a warning sign; null means nobody assessed that sign. */
 export function abcdeFlags(c: LesionCase) {
   const a = c.abcde;
   return {
-    A: a.asymmetry !== "Symmetric",
-    B: a.border !== "Regular",
-    C: a.color !== "Uniform Tan/Brown",
+    A: a.asymmetry === "Not assessed" ? null : a.asymmetry !== "Symmetric",
+    B: a.border === "Not assessed" ? null : a.border !== "Regular",
+    C: a.color === "Not assessed" ? null : a.color !== "Uniform Tan/Brown",
     D: a.diameterMm > 6,
     E: a.evolving,
   };
@@ -537,6 +555,7 @@ export function ColumnChart({
 /* ---------- clinical findings ---------- */
 
 export const FINDING_TEXT: Record<string, string> = {
+  "Not assessed": "যাচাই হয়নি",
   Symmetric: "প্রতিসম",
   "Slightly Asymmetric": "সামান্য অসম",
   Asymmetric: "অসম",

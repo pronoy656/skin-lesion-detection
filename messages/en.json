@@ -1,5 +1,7 @@
 {
   "common": {
+    "forPatients": "For patients",
+    "openDoctorDesk": "Doctor desk",
     "tagline": "Scan · Track · Learn · Consult",
     "howItWorks": "How It Works",
     "learn": "Learn",
@@ -126,6 +128,7 @@
     "adminBanner": "Development Preview Mode: Live synchronized clinical state active across Patient, Doctor, and Admin portals."
   },
   "footer": {
+    "doctorCtaTitle": "Ready to review your first case?",
     "tagline": "Scan · Track · Learn · Consult — built with privacy and clinical caution first.",
     "product": "Companion",
     "resources": "Learn & Safety",
