@@ -91,7 +91,7 @@ export function AdminDashboard() {
 
   const classCounts = useMemo(() => {
     const counts = new Map<LesionClassCode, number>();
-    cases.forEach((c) => counts.set(c.primaryClass, (counts.get(c.primaryClass) ?? 0) + 1));
+    cases.filter((c) => !c.notAnalysed).forEach((c) => counts.set(c.primaryClass, (counts.get(c.primaryClass) ?? 0) + 1));
     return [...counts.entries()].map(([code, count]) => ({ code, count })).sort((a, b) => b.count - a.count);
   }, [cases]);
   const maxClass = Math.max(1, ...classCounts.map((c) => c.count));
@@ -404,6 +404,15 @@ export function AdminDashboard() {
                     <dd className="text-[var(--muted)]">
                       <span className="font-mono">{u.licenseNumber}</span> · {u.email}
                     </dd>
+                    {u.licenseImage && (
+                      <dd className="mt-2">
+                        <details>
+                          <summary className="cursor-pointer font-semibold text-[var(--primary)]">{tx("View licence", "লাইসেন্স দেখুন")}</summary>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={u.licenseImage} alt={tx(`Licence sent by ${u.name}`, `${u.name}-এর পাঠানো লাইসেন্স`)} className="mt-2 max-h-80 rounded-lg" />
+                        </details>
+                      </dd>
+                    )}
                   </dl>
                 </div>
                 {verifyActions(u)}

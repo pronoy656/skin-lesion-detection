@@ -557,3 +557,48 @@ p {
     animation: none !important;
   }
 }
+
+/* Doctor's report: hidden on screen, the only thing on the printed page */
+.print-report {
+  display: none;
+}
+@media print {
+  body:has(> .print-report) > *:not(.print-report) {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .print-report {
+    display: block;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+  .print-report h1 {
+    font-size: 18pt;
+  }
+  .print-report-body {
+    display: grid;
+    grid-template-columns: 5cm 1fr;
+    gap: 1cm;
+    margin: 0.8cm 0;
+  }
+  .print-report img {
+    width: 5cm;
+  }
+  .print-report th,
+  .print-report td {
+    padding: 0.15cm 0.3cm 0.15cm 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .print-report th {
+    width: 4.2cm;
+    font-weight: 600;
+  }
+  .print-report-sign {
+    margin: 1cm 0;
+  }
+}
