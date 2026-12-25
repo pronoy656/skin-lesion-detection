@@ -16,7 +16,7 @@ import {
 import { APP_CONFIG, type AppLocale } from "@/config/app";
 import { LESION_CLASSES, MODEL_CONFIG } from "@/config/model";
 import { SAMPLE_GUEST_SCAN_PRESETS } from "@/data/public-content";
-import { evaluateTriage } from "@/lib/triage";
+import { evaluateTriage, triageFromAnswers } from "@/lib/triage";
 import { LesionPreview } from "@/components/LesionPreview";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -45,7 +45,8 @@ export default function GuestScanPage() {
     setShowResult(false);
   };
 
-  const triage = evaluateTriage({
+  // An uploaded photo must never get the selected sample's result.
+  const triage = uploadedUrl ? triageFromAnswers(abcdeCount, hasRedFlags, locale === "bn") : evaluateTriage({
     imageValid: selectedPreset.quality !== "poor",
     predictedClass: selectedPreset.lesionClass,
     confidence: selectedPreset.confidence,
@@ -112,11 +113,14 @@ export default function GuestScanPage() {
                     <span className="font-semibold">Upload JPG or PNG</span>
                     <span className="text-xs text-[var(--muted)]">Bright indirect light, 10–15 cm away</span>
                     <input type="file" accept="image/*" onChange={handleUpload} className="sr-only" />
+                    <span className="text-xs font-semibold text-[#a16207] dark:text-[#fcd34d]">
+                      {locale === "bn" ? "ডেমো: আপলোড করা ছবি এখনো AI বিশ্লেষণ করে না" : "Demo: the AI doesn't analyse uploaded photos yet"}
+                    </span>
                   </label>
 
                   <div className="relative">
                     <LesionPreview
-                      imageUrl={uploadedUrl}
+                      imageUrl={uploadedUrl ?? selectedPreset.imageUrl}
                       seed={selectedPreset.seed}
                       lesionClass={selectedPreset.lesionClass}
                       showReticle
@@ -150,6 +154,7 @@ export default function GuestScanPage() {
                           )}
                         >
                           <LesionPreview
+                            imageUrl={preset.imageUrl}
                             seed={preset.seed}
                             lesionClass={preset.lesionClass}
                             className="h-10 w-10 rounded-xl border-0"
@@ -239,15 +244,17 @@ export default function GuestScanPage() {
                 <div className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-lift)] lg:col-span-8">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--surface-raised)] px-5 py-4 sm:px-8">
                     <span className="text-xs text-[var(--muted)]">
-                      Guest preview · {MODEL_CONFIG.modelName} {MODEL_CONFIG.version}
+                      {uploadedUrl
+                        ? locale === "bn" ? "ডেমো · AI বিশ্লেষণ হয়নি" : "Demo · no AI analysis"
+                        : `Sample result · ${MODEL_CONFIG.modelName} ${MODEL_CONFIG.version}`}
                     </span>
-                    <TriageStatusBadge level={triage.level} labelOverride={tTriage(triage.level)} />
+                    <TriageStatusBadge level={triage.level} labelOverride={uploadedUrl ? triage.label : tTriage(triage.level)} />
                   </div>
 
                   <div className="grid grid-cols-1 gap-8 p-5 sm:p-8 md:grid-cols-12">
                     <div className="md:col-span-5">
                       <LesionPreview
-                        imageUrl={uploadedUrl}
+                        imageUrl={uploadedUrl ?? selectedPreset.imageUrl}
                         seed={selectedPreset.seed}
                         lesionClass={selectedPreset.lesionClass}
                         showReticle
@@ -256,7 +263,11 @@ export default function GuestScanPage() {
                     </div>
                     <div className="space-y-5 md:col-span-7">
                       <h2 className="display-3">
-                        {isLowConfidence
+                        {uploadedUrl
+                          ? locale === "bn"
+                            ? "আপনার ছবি বিশ্লেষণ করা হয়নি"
+                            : "Your photo was not analysed"
+                          : isLowConfidence
                           ? locale === "bn"
                             ? "আমরা আত্মবিশ্বাসের সাথে বিশ্লেষণ করতে পারিনি"
                             : "We couldn't analyze this confidently"
@@ -264,13 +275,19 @@ export default function GuestScanPage() {
                               locale === "bn" ? "সম্ভাব্য" : "Possible"
                             })`}
                       </h2>
-                      <ConfidenceBar
-                        label={classInfo.technicalName}
-                        confidence={selectedPreset.confidence}
-                        level={triage.level}
-                      />
+                      {!uploadedUrl && (
+                        <ConfidenceBar
+                          label={classInfo.technicalName}
+                          confidence={selectedPreset.confidence}
+                          level={triage.level}
+                        />
+                      )}
                       <p className="text-[15px] leading-relaxed text-[var(--muted)]">
-                        {isLowConfidence
+                        {uploadedUrl
+                          ? locale === "bn"
+                            ? "এটি একটি ডেমো, এখানে আসল AI নেই। নিচের পরামর্শ শুধু আপনার দেওয়া উত্তরের ভিত্তিতে।"
+                            : "This is a demo with no real AI connected. The advice below comes only from the answers you gave."
+                          : isLowConfidence
                           ? "Photo clarity or confidence fell below 60%. Retake in brighter, even light or consult a qualified dermatologist."
                           : classInfo.shortDescription}
                       </p>

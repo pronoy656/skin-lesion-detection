@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AlertTriangle, ArrowRight, ShieldCheck } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { APP_CONFIG, type AppLocale } from "@/config/app";
+import { APP_CONFIG, isDoctorPage, type AppLocale } from "@/config/app";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { LocaleToggle } from "@/components/layout/LocaleToggle";
 import { buttonVariants } from "@/components/ui/button";
@@ -14,11 +15,13 @@ export function SiteFooter() {
   const tCommon = useTranslations("common");
   const tF = useTranslations("foundation");
   const locale = useLocale() as AppLocale;
+  const forDoctor = isDoctorPage(usePathname());
 
   const columns = [
     {
       title: t("product"),
       links: [
+        { href: "/for-patients", label: tCommon("forPatients") },
         { href: "/how-it-works", label: tCommon("howItWorks") },
         { href: "/scan", label: tCommon("startSkinCheck") },
         { href: "/dashboard/user", label: tCommon("patientPortal") },
@@ -52,13 +55,13 @@ export function SiteFooter() {
       {/* Closing statement */}
       <div className="page-wrap pt-16 sm:pt-24">
         <div className="grid grid-cols-1 gap-8 border-b border-white/10 pb-14 sm:pb-20 lg:grid-cols-12 lg:items-end">
-          <h2 className="display-2 lg:col-span-8 max-w-3xl">{tF("ctaTitle")}</h2>
+          <h2 className="display-2 lg:col-span-8 max-w-3xl">{forDoctor ? t("doctorCtaTitle") : tF("ctaTitle")}</h2>
           <div className="lg:col-span-4 flex flex-col gap-3 sm:flex-row lg:justify-end">
             <Link
-              href="/scan"
+              href={forDoctor ? "/dashboard/doctor" : "/scan"}
               className={buttonVariants({ variant: "inverse", size: "lg", className: "w-full sm:w-auto" })}
             >
-              {tCommon("startSkinCheck")}
+              {forDoctor ? tCommon("openDoctorDesk") : tCommon("startSkinCheck")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

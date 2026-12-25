@@ -4,10 +4,11 @@ import { SignupForm } from "@/components/auth/AuthForms";
 
 export const metadata: Metadata = { title: "Create account — DermaScan AI" };
 
-export default function SignupPage() {
+export default async function SignupPage({ searchParams }: { searchParams: Promise<{ role?: string | string[] }> }) {
+  const { role } = await searchParams;
   return (
     <AuthShell variant="signup">
-      <SignupForm />
+      <SignupForm initialRole={role === "doctor" ? "doctor" : "patient"} />
     </AuthShell>
   );
 }

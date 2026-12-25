@@ -257,6 +257,8 @@ export const DERMATOLOGISTS: DermatologistPublic[] = [
 
 export const SAMPLE_GUEST_SCAN_PRESETS: {
   id: string;
+  /** real CC-0 photo, see public/images/lesions/CREDITS.md */
+  imageUrl: string;
   label: string;
   lesionClass: LesionClassId;
   confidence: number;
@@ -265,6 +267,7 @@ export const SAMPLE_GUEST_SCAN_PRESETS: {
 }[] = [
   {
     id: "guest-nv",
+    imageUrl: "/images/lesions/ISIC_0000186.webp",
     label: "Uniform tan mole",
     lesionClass: "nv",
     confidence: 0.88,
@@ -273,6 +276,7 @@ export const SAMPLE_GUEST_SCAN_PRESETS: {
   },
   {
     id: "guest-akiec",
+    imageUrl: "/images/lesions/ISIC_0011650.webp",
     label: "Scaly sun-damaged patch",
     lesionClass: "akiec",
     confidence: 0.74,
@@ -281,6 +285,7 @@ export const SAMPLE_GUEST_SCAN_PRESETS: {
   },
   {
     id: "guest-low",
+    imageUrl: "/images/lesions/ISIC_0011647-blurred.webp",
     label: "Blurry / low-confidence photo",
     lesionClass: "bkl",
     confidence: 0.46,

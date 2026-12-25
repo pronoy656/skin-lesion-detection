@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { APP_CONFIG } from "@/config/app";
+import { APP_CONFIG, isDoctorPage } from "@/config/app";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { LocaleToggle } from "@/components/layout/LocaleToggle";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -20,13 +20,20 @@ export function SiteNavbar() {
   const [scrolled, setScrolled] = React.useState(false);
 
   const navLinks = [
-    { href: "/how-it-works", label: t("howItWorks") },
+    { href: "/for-patients", label: t("forPatients") },
     { href: "/learn", label: t("learn") },
     { href: "/dermatologists", label: t("dermatologists") },
     { href: "/about-ai", label: t("aboutAi") },
   ];
 
+  const forDoctor = isDoctorPage(pathname);
+  const loginHref = forDoctor ? "/login?role=doctor" : "/login";
+  const cta = forDoctor
+    ? { href: "/dashboard/doctor", label: t("openDoctorDesk") }
+    : { href: "/scan", label: t("startSkinCheck") };
+
   const secondaryLinks = [
+    { href: "/how-it-works", label: t("howItWorks") },
     { href: "/faq", label: tFooter("faq") },
     { href: "/for-dermatologists", label: tFooter("forDoctors") },
     { href: "/privacy", label: tFooter("privacy") },
@@ -125,7 +132,7 @@ export function SiteNavbar() {
             <LocaleToggle className="hidden sm:inline-flex lg:hidden xl:inline-flex" />
             <ThemeToggle />
             <Link
-              href="/login"
+              href={loginHref}
               className={buttonVariants({
                 variant: "ghost",
                 size: "sm",
@@ -135,14 +142,14 @@ export function SiteNavbar() {
               {t("login")}
             </Link>
             <Link
-              href="/scan"
+              href={cta.href}
               className={buttonVariants({
                 variant: "primary",
                 size: "sm",
                 className: "hidden md:inline-flex",
               })}
             >
-              {t("startSkinCheck")}
+              {cta.label}
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
 
@@ -217,15 +224,15 @@ export function SiteNavbar() {
                 <LocaleToggle />
               </div>
               <Link
-                href="/scan"
+                href={cta.href}
                 onClick={() => setMobileOpen(false)}
                 className={buttonVariants({ variant: "primary", size: "lg", className: "w-full" })}
               >
-                {t("startSkinCheck")}
+                {cta.label}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/login"
+                href={loginHref}
                 onClick={() => setMobileOpen(false)}
                 className={buttonVariants({ variant: "outline", size: "lg", className: "w-full" })}
               >
