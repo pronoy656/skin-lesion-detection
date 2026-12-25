@@ -20,6 +20,33 @@ export interface TriageResult {
 }
 
 /**
+ * Next step for a photo no AI has looked at. Uses only the person's own answers,
+ * and never says "monitor at home": without analysis we can't call a spot safe.
+ */
+export function triageFromAnswers(abcdePositiveCount: number, hasRedFlags: boolean, bn: boolean): TriageResult {
+  if (hasRedFlags)
+    return {
+      level: "see_doctor",
+      label: bn ? "দ্রুত চর্মরোগ বিশেষজ্ঞ দেখান" : "See a dermatologist soon",
+      message: bn ? "আপনি একটি জরুরি লক্ষণ জানিয়েছেন। দেরি না করে ডাক্তার দেখান।" : "You reported a red-flag symptom. Please don't wait to have it checked.",
+      reasons: [bn ? "আপনি অন্তত একটি জরুরি লক্ষণ বেছেছেন।" : "You marked at least one red-flag symptom."],
+    };
+  if (abcdePositiveCount >= 2)
+    return {
+      level: "check_soon",
+      label: bn ? "কয়েক সপ্তাহের মধ্যে দেখান" : "Check within a few weeks",
+      message: bn ? "আপনার জানানো লক্ষণগুলো বিশেষজ্ঞকে দেখানো উচিত।" : "The signs you noticed are worth a professional look.",
+      reasons: [bn ? "আপনি দুই বা তার বেশি ABCDE লক্ষণ জানিয়েছেন।" : `You reported ${abcdePositiveCount} ABCDE signs.`],
+    };
+  return {
+    level: "uncertain",
+    label: bn ? "দাগটি নিরাপদ কি না বলা যাচ্ছে না" : "We can't say if this spot is safe",
+    message: bn ? "চিন্তা থাকলে বা দাগ বদলালে চর্মরোগ বিশেষজ্ঞ দেখান।" : "If you're worried, or the spot changes, show it to a dermatologist.",
+    reasons: [bn ? "ছবিটি বিশ্লেষণ হয়নি, আর শুধু উত্তর দিয়ে দাগ নিরাপদ বলা যায় না।" : "The photo was not analysed, and your answers alone can't show that a spot is safe."],
+  };
+}
+
+/**
  * Pure rule-based Next Step recommendation engine.
  * Combines AI confidence, class concern level, ABCDE answers, red flags, and change history.
  */

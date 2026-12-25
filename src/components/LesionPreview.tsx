@@ -96,7 +96,7 @@ export function LesionPreview({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={imageUrl}
-            alt={`Skin lesion preview (${lesionClass})`}
+            alt="Photo of the skin spot"
             className="h-full w-full object-cover"
           />
         ) : (

@@ -20,6 +20,7 @@ import { LesionPreview } from "@/components/LesionPreview";
 import { BodyMap, type BodyMapPin, type BodySide } from "@/components/ui/body-map";
 import { usePlatform } from "@/context/PlatformContext";
 import { LESION_CLASS_INFO } from "@/data/mock-data";
+import { readPhoto } from "@/lib/photo";
 import { cn } from "@/lib/utils";
 import type { CaseStatus, LesionCase, LesionClassCode } from "@/types/lesion";
 import {
@@ -156,6 +157,7 @@ export function UserDashboard() {
   const [symptoms, setSymptoms] = useState<string[]>([]);
   const [uploadedPreviewUrl, setUploadedPreviewUrl] = useState<string | undefined>(undefined);
   const [preset, setPreset] = useState<SamplePreset>(SAMPLE_PRESETS[0]);
+  const [photoError, setPhotoError] = useState(false);
   const [isScanning, setIsScanning] = useState(false);
   const [justSentId, setJustSentId] = useState<string | null>(null);
 
@@ -180,10 +182,11 @@ export function UserDashboard() {
   const yearlyCase = myCases.find((c) => c.doctorNotes?.toLowerCase().includes("12-month"));
 
   const pins: BodyMapPin[] = myCases
-    .filter((c) => PIN_SPOT[c.bodyLocation])
+    // one pin per body site: the newest scan
+    .filter((c, i) => PIN_SPOT[c.bodyLocation] && myCases.findIndex((x) => x.bodyLocation === c.bodyLocation) === i)
     .map((c) => ({
       id: c.id,
-      label: v.cls(c.primaryClass),
+      label: v.read(c),
       region: v.loc(c.bodyLocation),
       ...PIN_SPOT[c.bodyLocation],
       level: patientAdvice(c).level,
@@ -205,9 +208,15 @@ export function UserDashboard() {
 
   const toggleSymptom = (s: string) => setSymptoms((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) setUploadedPreviewUrl(URL.createObjectURL(file));
+    if (!file) return;
+    try {
+      setUploadedPreviewUrl(await readPhoto(file));
+      setPhotoError(false);
+    } catch {
+      setPhotoError(true);
+    }
   };
 
   const handleRunScreening = (e: React.FormEvent) => {
@@ -231,15 +240,39 @@ export function UserDashboard() {
     const uploadedAt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
     const suspicious = primaryCode === "mel" || primaryCode === "bcc";
 
-    const newCase: LesionCase = {
+    const base = {
       id: newId,
       patientId: PATIENT.id,
       patientName: PATIENT.name,
       patientAge: PATIENT.age,
       bodyLocation,
       uploadedAt,
-      imageUrl: uploadedPreviewUrl ?? preset.imageUrl,
       lesionVisualSeed: preset.seed + cases.length,
+      status: "awaiting_review" as const,
+      assignedDoctorId: "DOC-201",
+      assignedDoctorName: DOCTOR,
+    };
+
+    // No AI looks at uploaded photos, so an upload must never inherit a sample's result.
+    // Risk comes from the patient's own answers and is never "low".
+    const worrying = evolving || parsedDiameter > 6 || symptoms.some((s) => s !== "Itching" && s !== "Scaly surface");
+    const uploadedCase: LesionCase = {
+      ...base,
+      notAnalysed: true,
+      imageUrl: uploadedPreviewUrl,
+      primaryClass: "nv",
+      primaryLabel: "Not analysed",
+      confidenceScore: 0,
+      differentials: [],
+      riskLevel: worrying ? "high" : "moderate",
+      symptoms: symptoms.length ? symptoms : ["No symptoms"],
+      abcde: { asymmetry: "Not assessed", border: "Not assessed", color: "Not assessed", diameterMm: parsedDiameter, evolving },
+      modelVersion: "none",
+    };
+
+    const sampleCase: LesionCase = {
+      ...base,
+      imageUrl: preset.imageUrl,
       primaryClass: primaryCode,
       primaryLabel: info.name,
       confidenceScore: Number(confidence.toFixed(1)),
@@ -249,7 +282,6 @@ export function UserDashboard() {
         { code: tertiaryCode, label: LESION_CLASS_INFO[tertiaryCode].name, probability: thirdProb },
       ],
       riskLevel: info.defaultRisk,
-      status: "awaiting_review",
       symptoms: symptoms.length ? symptoms : ["No symptoms"],
       abcde: {
         asymmetry: suspicious ? "Asymmetric" : "Symmetric",
@@ -258,13 +290,12 @@ export function UserDashboard() {
         diameterMm: parsedDiameter,
         evolving,
       },
-      assignedDoctorId: "DOC-201",
-      assignedDoctorName: DOCTOR,
       modelVersion: "DermaNet-v2.4",
     };
 
     setTimeout(() => {
-      addLesionCase(newCase);
+      addLesionCase(uploadedPreviewUrl ? uploadedCase : sampleCase);
+      setUploadedPreviewUrl(undefined);
       setJustSentId(newId);
       setSelectedId(newId);
       setIsScanning(false);
@@ -282,13 +313,18 @@ export function UserDashboard() {
         ? `${v.d(attention.length)}টি দাগে নজর দরকার। পরের মাসিক নিজে-যাচাই ${v.date(nextSelfCheck)}।`
         : `${attention.length} ${attention.length === 1 ? "spot needs" : "spots need"} your attention. Next monthly self-check: ${v.date(nextSelfCheck)}.`;
 
+  const questions = myCases.filter((c) => c.infoRequests?.length && !c.infoRequests[c.infoRequests.length - 1].repliedAt);
+
   const overview = (
     <div className="space-y-6">
+      {questions.map((c) => (
+        <DoctorQuestion key={`${c.id}-${c.infoRequests?.length}`} c={c} />
+      ))}
       {justSentId && (
         <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[var(--primary-tint)] px-5 py-3.5">
           <p className="flex items-center gap-2 text-sm font-medium text-[var(--ink)]">
             <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-[var(--primary)]" />
-            {tx(`Scan sent. Dr. Aris Thorne will review it and you'll be notified.`, `স্ক্যান পাঠানো হয়েছে। ড. অ্যারিস থর্ন দেখে জানাবেন।`)}
+            {tx("Added to the demo doctor desk in this browser. No real doctor receives it.", "এই ব্রাউজারের ডেমো ডাক্তার ডেস্কে যোগ হয়েছে। কোনো আসল ডাক্তারের কাছে যায় না।")}
           </p>
           <button type="button" onClick={() => setJustSentId(null)} className={btn.ghost}>
             {tx("Dismiss", "বন্ধ করুন")}
@@ -301,7 +337,7 @@ export function UserDashboard() {
           {/* What needs attention */}
           <Panel
             title={tx("Needs your attention", "যেগুলোতে নজর দরকার")}
-            description={tx("Spots the AI flagged or your doctor asked about", "AI যেগুলো চিহ্নিত করেছে বা ডাক্তার যা নিয়ে বলেছেন")}
+            description={tx("Spots waiting for a doctor or a clinic visit", "যেগুলো ডাক্তারের দেখা বা ক্লিনিক ভিজিটের অপেক্ষায়")}
           >
             {attention.length === 0 ? (
               <div className="flex items-center gap-3 rounded-xl bg-[var(--surface-subtle)] p-4 text-sm text-[var(--ink-2)]">
@@ -519,6 +555,14 @@ export function UserDashboard() {
             <ImagePlus aria-hidden="true" className="h-6 w-6 text-[var(--primary)]" />
             <span className="text-sm font-semibold text-[var(--ink)]">{tx("Choose a photo", "ছবি বাছুন")}</span>
             <span className="text-[13px] text-[var(--muted)]">{tx("JPG or PNG, spot in the centre", "JPG বা PNG, দাগ মাঝখানে")}</span>
+            <span className="text-xs font-semibold text-[#a16207] dark:text-[#fcd34d]">
+              {tx("Demo: not analysed by AI, and saved only in this browser", "ডেমো: AI বিশ্লেষণ করে না, শুধু এই ব্রাউজারে থাকে")}
+            </span>
+            {photoError && (
+              <span role="alert" className="text-xs font-semibold text-[#b91c1c] dark:text-[#fca5a5]">
+                {tx("That file couldn't be read as a photo. Try a JPG or PNG.", "ফাইলটি ছবি হিসেবে পড়া যায়নি। JPG বা PNG দিন।")}
+              </span>
+            )}
             <input type="file" accept="image/*" onChange={handleFileChange} className="sr-only" />
           </label>
           <figure className="flex flex-col items-center gap-2">
@@ -680,8 +724,8 @@ export function UserDashboard() {
             </button>
             <p className="text-center text-xs leading-relaxed text-[var(--muted)]">
               {tx(
-                `Your result is sent to ${DOCTOR.replace(", MD", "")} for review. This is not a diagnosis.`,
-                "ফলাফল ড. অ্যারিস থর্নের কাছে রিভিউয়ের জন্য যাবে। এটি রোগ নির্ণয় নয়।",
+                "Demo: this goes to the sample doctor desk in this browser, not to a real doctor.",
+                "ডেমো: এটি এই ব্রাউজারের নমুনা ডাক্তার ডেস্কে যাবে, আসল ডাক্তারের কাছে নয়।",
               )}
             </p>
           </div>
@@ -745,7 +789,7 @@ export function UserDashboard() {
                       <StatusPill status={c.status} patient />
                     </div>
                     <p className="text-[13px] text-[var(--ink-2)]">
-                      {tx("Closest AI match", "AI-এর নিকটতম মিল")}: <strong className="font-semibold">{v.cls(c.primaryClass)}</strong> ·{" "}
+                      {tx("Closest AI match", "AI-এর নিকটতম মিল")}: <strong className="font-semibold">{v.read(c)}</strong> ·{" "}
                       {v.d(c.abcde.diameterMm)} {tx("mm", "মিমি")}
                     </p>
                     {c.doctorNotes && (
@@ -847,13 +891,13 @@ export function UserDashboard() {
                 ? summary
                 : activeTab === "scan"
                   ? tx(
-                      "It takes about a minute. A dermatologist checks every result.",
-                      "এক মিনিটের মতো লাগে। প্রতিটি ফলাফল একজন চর্মরোগ বিশেষজ্ঞ দেখেন।",
+                      "It takes about a minute. If a spot worries you, see a doctor in person.",
+                      "এক মিনিটের মতো লাগে। দাগ নিয়ে চিন্তা থাকলে সরাসরি ডাক্তার দেখান।",
                     )
                   : activeTab === "history"
                     ? tx(
-                        `${myCases.length} spots tracked since ${v.date(myCases[myCases.length - 1]?.uploadedAt ?? DEMO_TODAY, true)}`,
-                        `${v.date(myCases[myCases.length - 1]?.uploadedAt ?? DEMO_TODAY, true)} থেকে ${v.d(myCases.length)}টি দাগ ট্র্যাক হচ্ছে`,
+                        `${myCases.length} photos since ${v.date(myCases[myCases.length - 1]?.uploadedAt ?? DEMO_TODAY, true)}`,
+                        `${v.date(myCases[myCases.length - 1]?.uploadedAt ?? DEMO_TODAY, true)} থেকে ${v.d(myCases.length)}টি ছবি`,
                       )
                     : tx("Five warning signs dermatologists look for", "চর্মরোগ বিশেষজ্ঞরা যে পাঁচটি লক্ষণ দেখেন")}
             </p>
@@ -909,6 +953,74 @@ function RoutineItem({ icon, title, when, action }: { icon: React.ReactNode; tit
   );
 }
 
+/** A doctor's question, answered with text and an optional new photo. */
+function DoctorQuestion({ c }: { c: LesionCase }) {
+  const { replyToDoctor } = usePlatform();
+  const v = useVocab();
+  const { tx } = v;
+  const [text, setText] = useState("");
+  const [photo, setPhoto] = useState<string>();
+  const [photoError, setPhotoError] = useState(false);
+  const question = c.infoRequests?.[c.infoRequests.length - 1];
+  if (!question) return null;
+
+  return (
+    <form
+      className="space-y-3 rounded-2xl border border-[var(--primary)] bg-[var(--primary-tint)] p-5"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (text.trim()) replyToDoctor(c.id, text.trim(), PATIENT.name, photo);
+      }}
+    >
+      <h2 className="text-[15px] font-semibold text-[var(--ink)]">
+        {tx(`Your doctor has a question about: ${v.loc(c.bodyLocation)}`, `ডাক্তার জানতে চান: ${v.loc(c.bodyLocation)}`)}
+      </h2>
+      <p className="text-sm text-[var(--ink)]">{question.message}</p>
+      <textarea
+        rows={2}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        aria-label={tx("Your answer", "আপনার উত্তর")}
+        placeholder={tx("Your answer", "আপনার উত্তর")}
+        className={cn(fieldClass, "py-2")}
+      />
+      {photo && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={photo} alt={tx("Photo to send", "যে ছবি পাঠাবেন")} className="h-28 w-28 rounded-xl object-cover" />
+      )}
+      {photoError && (
+        <p role="alert" className="text-sm text-[#b91c1c] dark:text-[#fca5a5]">
+          {tx("That file couldn't be read as a photo.", "ফাইলটি ছবি হিসেবে পড়া যায়নি।")}
+        </p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <label className={cn(btn.secondary, "cursor-pointer focus-within:outline-2 focus-within:outline-[var(--primary)]")}>
+          <ImagePlus aria-hidden="true" className="h-4 w-4" />
+          {tx("Add a new photo", "নতুন ছবি দিন")}
+          <input
+            type="file"
+            accept="image/*"
+            className="sr-only"
+            onChange={async (e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              try {
+                setPhoto(await readPhoto(file));
+                setPhotoError(false);
+              } catch {
+                setPhotoError(true);
+              }
+            }}
+          />
+        </label>
+        <button type="submit" disabled={!text.trim()} className={btn.primary}>
+          {tx("Send answer", "উত্তর পাঠান")}
+        </button>
+      </div>
+    </form>
+  );
+}
+
 function ScanDetail({ c }: { c: LesionCase }) {
   const v = useVocab();
   const { tx, bn } = v;
@@ -930,13 +1042,15 @@ function ScanDetail({ c }: { c: LesionCase }) {
           <div className="min-w-0 space-y-2">
             <Pill tone={advice.tone}>{bn ? advice.bn : advice.en}</Pill>
             <p className="text-[13px] text-[var(--muted)]">{tx("Closest AI match", "AI-এর নিকটতম মিল")}</p>
-            <p className="text-base font-semibold leading-snug text-[var(--ink)]">{v.cls(c.primaryClass)}</p>
+            <p className="text-base font-semibold leading-snug text-[var(--ink)]">{v.read(c)}</p>
           </div>
         </div>
 
         <div>
           <p className="mb-2 text-[13px] font-medium text-[var(--ink-2)]">
-            {flagged.length === 0
+            {c.notAnalysed
+              ? tx("Only size and change were checked, from your answers", "শুধু আকার ও পরিবর্তন দেখা হয়েছে, আপনার উত্তর থেকে")
+              : flagged.length === 0
               ? tx("No ABCDE warning signs", "ABCDE-এর কোনো সতর্ক লক্ষণ নেই")
               : tx(`${flagged.length} of 5 ABCDE warning signs`, `ABCDE-এর ৫টির মধ্যে ${v.d(flagged.length)}টি সতর্ক লক্ষণ`)}
           </p>
@@ -950,7 +1064,7 @@ function ScanDetail({ c }: { c: LesionCase }) {
                   flags[k] ? "bg-[#d97706]/12 text-[#a16207] dark:text-[#fcd34d]" : "bg-[var(--surface-subtle)] text-[var(--muted)]",
                 )}
               >
-                <span className="sr-only">{flags[k] ? tx("warning: ", "সতর্কতা: ") : tx("normal: ", "স্বাভাবিক: ")}</span>
+                <span className="sr-only">{flags[k] === null ? tx("not checked: ", "যাচাই হয়নি: ") : flags[k] ? tx("warning: ", "সতর্কতা: ") : tx("normal: ", "স্বাভাবিক: ")}</span>
                 {k}
               </li>
             ))}
@@ -961,6 +1075,11 @@ function ScanDetail({ c }: { c: LesionCase }) {
         <div>
           <p className="mb-3 text-[13px] font-medium text-[var(--ink-2)]">{tx("How sure the AI is", "AI কতটা নিশ্চিত")}</p>
           <div className="space-y-3">
+            {c.notAnalysed && (
+              <p className="text-sm leading-relaxed text-[var(--ink-2)]">
+                {tx("No AI looked at this photo, so there is no AI result to show.", "কোনো AI এই ছবি দেখেনি, তাই AI-এর কোনো ফল নেই।")}
+              </p>
+            )}
             {c.differentials.map((d, i) => (
               <Meter
                 key={d.code}

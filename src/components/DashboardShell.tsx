@@ -8,7 +8,7 @@ import { APP_CONFIG } from "@/config/app";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { LocaleToggle } from "@/components/layout/LocaleToggle";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
-import { ROLE_META } from "@/context/PlatformContext";
+import { ROLE_META, usePlatform } from "@/context/PlatformContext";
 import { Initials, focusRing, useTx } from "@/components/dashboards/kit";
 import { cn } from "@/lib/utils";
 import type { UserRole } from "@/types/lesion";
@@ -43,6 +43,7 @@ const ROLE_TEXT: Record<UserRole, { en: string; bn: string; portalEn: string; po
 export function DashboardShell({ role, userName, userSubtitle, navItems, activeTab, onSelectTab, children }: DashboardShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const { resetDemo, saveFailed } = usePlatform();
   const { bn, tx } = useTx();
   const roleText = ROLE_TEXT[role];
   const activeItem = navItems.find((i) => i.id === activeTab) ?? navItems[0];
@@ -136,8 +137,13 @@ export function DashboardShell({ role, userName, userSubtitle, navItems, activeT
         <div className="rounded-xl bg-[var(--surface-subtle)] p-3">
           <p className="flex items-start gap-1.5 text-xs leading-relaxed text-[var(--muted)]">
             <Info aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            {tx("Demo with sample data. Try each role:", "নমুনা ডেটা দিয়ে ডেমো। প্রতিটি ভূমিকা দেখুন:")}
+            {tx("Demo. Changes are saved only in this browser. Try each role:", "ডেমো। পরিবর্তন শুধু এই ব্রাউজারে থাকে। প্রতিটি ভূমিকা দেখুন:")}
           </p>
+          {saveFailed && (
+            <p role="alert" className="mt-2 text-xs font-semibold text-[#b91c1c] dark:text-[#fca5a5]">
+              {tx("Browser storage is full or blocked. New changes will be lost on refresh.", "ব্রাউজারের জায়গা শেষ বা বন্ধ। রিফ্রেশ করলে নতুন পরিবর্তন হারিয়ে যাবে।")}
+            </p>
+          )}
           <div className="mt-2 grid grid-cols-3 gap-1">
             {ROLES.map((r) => {
               const current = pathname === ROLE_META[r].href;
@@ -162,6 +168,15 @@ export function DashboardShell({ role, userName, userSubtitle, navItems, activeT
               );
             })}
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              if (window.confirm(tx("Delete all changes and photos saved in this browser?", "এই ব্রাউজারে রাখা সব পরিবর্তন ও ছবি মুছবেন?"))) resetDemo();
+            }}
+            className={cn("mt-2 w-full rounded-lg py-1 text-xs font-medium text-[var(--muted)] hover:text-[#b91c1c]", focusRing)}
+          >
+            {tx("Reset demo data", "ডেমো ডেটা মুছুন")}
+          </button>
         </div>
 
         <Link
