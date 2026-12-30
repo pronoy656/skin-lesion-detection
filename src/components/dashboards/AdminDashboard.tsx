@@ -19,7 +19,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { DashboardShell, type NavItem } from "@/components/DashboardShell";
-import { usePlatform } from "@/context/PlatformContext";
+import { usePlatform } from "@/state/PlatformContext";
 import { cn } from "@/lib/utils";
 import type { AuditLogEntry, LesionClassCode, PlatformUser, UserRole } from "@/types/lesion";
 import { ColumnChart, Initials, Panel, Pill, Segmented, StatStrip, btn, focusRing, monthLabel, useVocab, type Tone } from "./kit";
