@@ -38,7 +38,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import type { AppLocale } from "@/config/app";
 import { LESION_CLASSES, MODEL_CONFIG } from "@/config/model";
-import { DERMATOLOGISTS } from "@/data/public-content";
+import { DERMATOLOGISTS } from "@/mocks/public-content";
 import { SKIN_PHOTOS, SkinPhoto } from "@/components/home/SkinPhoto";
 import { HandPhoneHero } from "@/components/home/HandPhoneHero";
 import { DoctorAvatar } from "@/components/home/DoctorAvatar";
