@@ -8,7 +8,7 @@ import { Meter, RISK_TONE, RiskPill, abcdeFlags, focusRing, useVocab } from "@/c
 import { Highlight, PillBadge, SectionHeading } from "@/components/layout/PageShell";
 import { buttonVariants } from "@/components/ui/button";
 import { MODEL_CONFIG } from "@/config/model";
-import { INITIAL_LESION_CASES, LESION_CLASS_INFO } from "@/data/mock-data";
+import { INITIAL_LESION_CASES, LESION_CLASS_INFO } from "@/mocks/mock-data";
 import { cn } from "@/lib/utils";
 
 type L = { en: string; bn: string };
