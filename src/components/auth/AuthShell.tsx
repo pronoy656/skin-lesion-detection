@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowLeft, BadgeCheck, EyeOff, Lock, ShieldCheck, UserCheck } from "lucide-react";
 import { APP_CONFIG } from "@/config/app";
-import { DERMATOLOGISTS } from "@/data/public-content";
+import { DERMATOLOGISTS } from "@/mocks/public-content";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { LocaleToggle } from "@/components/layout/LocaleToggle";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";

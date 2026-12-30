@@ -35,7 +35,7 @@ import {
   rememberContact,
   useTx,
 } from "@/components/auth/fields";
-import { usePlatform } from "@/context/PlatformContext";
+import { usePlatform } from "@/state/PlatformContext";
 import { readPhoto } from "@/lib/photo";
 import { cn } from "@/lib/utils";
 

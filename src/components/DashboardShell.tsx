@@ -8,7 +8,7 @@ import { APP_CONFIG } from "@/config/app";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { LocaleToggle } from "@/components/layout/LocaleToggle";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
-import { ROLE_META, usePlatform } from "@/context/PlatformContext";
+import { ROLE_META, usePlatform } from "@/state/PlatformContext";
 import { Initials, focusRing, useTx } from "@/components/dashboards/kit";
 import { cn } from "@/lib/utils";
 import type { UserRole } from "@/types/lesion";
