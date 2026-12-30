@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Clock, Layers, ListChecks, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { AppLocale } from "@/config/app";
-import { DERMATOLOGISTS, KNOWLEDGE_ARTICLES, type KnowledgeArticle } from "@/data/public-content";
+import { DERMATOLOGISTS, KNOWLEDGE_ARTICLES, type KnowledgeArticle } from "@/mocks/public-content";
 import { DoctorAvatar } from "@/components/home/DoctorAvatar";
 import { SKIN_PHOTOS, SkinPhoto } from "@/components/home/SkinPhoto";
 import { PageHero, PageShell } from "@/components/layout/PageShell";

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { APP_CONFIG, type AppLocale } from "@/config/app";
 import { LESION_CLASSES, MODEL_CONFIG } from "@/config/model";
-import { SAMPLE_GUEST_SCAN_PRESETS } from "@/data/public-content";
+import { SAMPLE_GUEST_SCAN_PRESETS } from "@/mocks/public-content";
 import { evaluateTriage, triageFromAnswers } from "@/lib/triage";
 import { LesionPreview } from "@/components/LesionPreview";
 import { PageShell } from "@/components/layout/PageShell";

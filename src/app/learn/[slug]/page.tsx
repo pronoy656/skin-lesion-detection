@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Clock, ShieldCheck } from "lucide-react";
 import { APP_CONFIG } from "@/config/app";
-import { KNOWLEDGE_ARTICLES } from "@/data/public-content";
+import { KNOWLEDGE_ARTICLES } from "@/mocks/public-content";
 import { PageHero, PageShell } from "@/components/layout/PageShell";
 
 export function generateStaticParams() {
