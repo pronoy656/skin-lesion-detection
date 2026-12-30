@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, ChevronRight } from "lucide-react";
-import { LESION_CLASS_INFO } from "@/data/mock-data";
+import { LESION_CLASS_INFO } from "@/mocks/mock-data";
 import { cn } from "@/lib/utils";
 import type { AiFeedback, CaseStatus, LesionCase, LesionClassCode } from "@/types/lesion";
 import { btn, fieldClass, focusRing, useVocab } from "./kit";

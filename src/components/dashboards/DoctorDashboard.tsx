@@ -15,8 +15,8 @@ import {
 } from "lucide-react";
 import { DashboardShell, type NavItem } from "@/components/DashboardShell";
 import { LesionPreview } from "@/components/LesionPreview";
-import { usePlatform } from "@/context/PlatformContext";
-import { INITIAL_USERS, LESION_CLASS_INFO } from "@/data/mock-data";
+import { usePlatform } from "@/state/PlatformContext";
+import { INITIAL_USERS, LESION_CLASS_INFO } from "@/mocks/mock-data";
 import { cn } from "@/lib/utils";
 import type { LesionCase, LesionClassCode, RiskLevel } from "@/types/lesion";
 import {
