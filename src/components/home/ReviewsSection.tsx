@@ -4,7 +4,7 @@ import * as React from "react";
 import { BadgeCheck, Quote, Star } from "lucide-react";
 import { useLocale } from "next-intl";
 import type { AppLocale } from "@/config/app";
-import { REVIEWS, type Review } from "@/data/reviews";
+import { REVIEWS, type Review } from "@/mocks/reviews";
 import { DoctorAvatar } from "@/components/home/DoctorAvatar";
 import { Highlight, PillBadge } from "@/components/layout/PageShell";
 import { cn } from "@/lib/utils";

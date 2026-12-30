@@ -3,7 +3,7 @@
 import React from "react";
 import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { PlatformProvider } from "@/context/PlatformContext";
+import { PlatformProvider } from "@/state/PlatformContext";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
