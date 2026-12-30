@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronRight, Mail, MessageSquareText, Phone, Stethoscope } from "lucide-react";
 import { useLocale } from "next-intl";
 import { APP_CONFIG, type AppLocale } from "@/config/app";
-import { DERMATOLOGISTS } from "@/data/public-content";
+import { DERMATOLOGISTS } from "@/mocks/public-content";
 import { DoctorAvatar } from "@/components/home/DoctorAvatar";
 import { buttonVariants } from "@/components/ui/button";
 

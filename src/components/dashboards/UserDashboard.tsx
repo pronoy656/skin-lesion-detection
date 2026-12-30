@@ -18,8 +18,8 @@ import {
 import { DashboardShell, type NavItem } from "@/components/DashboardShell";
 import { LesionPreview } from "@/components/LesionPreview";
 import { BodyMap, type BodyMapPin, type BodySide } from "@/components/ui/body-map";
-import { usePlatform } from "@/context/PlatformContext";
-import { LESION_CLASS_INFO } from "@/data/mock-data";
+import { usePlatform } from "@/state/PlatformContext";
+import { LESION_CLASS_INFO } from "@/mocks/mock-data";
 import { readPhoto } from "@/lib/photo";
 import { cn } from "@/lib/utils";
 import type { CaseStatus, LesionCase, LesionClassCode } from "@/types/lesion";
