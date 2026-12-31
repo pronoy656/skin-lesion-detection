@@ -210,6 +210,9 @@ export function UserDashboard() {
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    // Clear the input so the same file can be chosen again after picking a
+    // sample (which clears the preview) or after a rejected file.
+    e.target.value = "";
     if (!file) return;
     try {
       setUploadedPreviewUrl(await readPhoto(file));
@@ -591,6 +594,7 @@ export function UserDashboard() {
                   aria-pressed={active}
                   onClick={() => {
                     setUploadedPreviewUrl(undefined);
+                    setPhotoError(false);
                     setPreset(p);
                     setDiameterMm(String(p.diameterMm));
                     setEvolving(p.evolving);
@@ -1003,6 +1007,7 @@ function DoctorQuestion({ c }: { c: LesionCase }) {
             className="sr-only"
             onChange={async (e) => {
               const file = e.target.files?.[0];
+              e.target.value = "";
               if (!file) return;
               try {
                 setPhoto(await readPhoto(file));
@@ -1112,3 +1117,4 @@ function ScanDetail({ c }: { c: LesionCase }) {
     </div>
   );
 }
+
