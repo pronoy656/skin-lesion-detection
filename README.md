@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔬 Skin Lesion Detection — AI-Powered Skin Health App
 
-## Getting Started
+A mobile-first web app for **AI-assisted skin lesion analysis** — scan a skin lesion, track your history, learn from educational content, and find dermatologists.
 
-First, run the development server:
+
+---
+
+## ✨ Features Overview
+
+### 🤖 1. AI Lesion Analysis
+
+- Guided analysis flow (`AppFlow`) for scanning skin lesions.
+- Dedicated "About AI" page explaining how the AI works.
+
+### 🕐 2. Scan History
+
+- Full history of past scans with detail views (`/history`, `/history/[id]`).
+- Track changes over time.
+
+### 📄 3. PDF Report Export
+
+- Export analysis reports as PDF with **jsPDF** and **html2canvas**.
+
+### 👩‍⚕️ 4. Dermatologist Directory
+
+- Browse dermatologist profiles (`/dermatologists`, `/dermatologists/[id]`).
+
+### 📚 5. Learn
+
+- Educational blog with article pages (`/blog`, `/blog/[id]`).
+- Categories for browsing conditions and topics (`/categories`, `/categories/[id]`).
+
+### 🔍 6. Search & Notifications
+
+- Search across content, dermatologists, and history.
+- Notifications feed for updates.
+
+### 👤 7. Profile & Settings
+
+- User profile with edit screen, settings, and theme preferences.
+- Sign-in and sign-up flows.
+
+### 📱 8. Mobile-First Experience
+
+- Bottom navigation bar and app-like flows, designed mobile-first.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technology |
+| --- | --- |
+| **Framework** | Next.js 16 (App Router, Turbopack) |
+| **Language** | TypeScript |
+| **Styling** | Tailwind CSS v4 |
+| **Animations** | Framer Motion |
+| **PDF Export** | jsPDF, html2canvas |
+| **Theming** | next-themes (dark/light mode) |
+| **Icons** | Lucide React |
+
+---
+
+## 📂 Project Structure
+
+```
+skin-lesion-detection-webapp/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx            # Home / analysis entry
+│   │   ├── about-ai/           # How the AI works
+│   │   ├── history/            # Scan history & details
+│   │   ├── dermatologists/     # Dermatologist directory
+│   │   ├── blog/               # Educational articles
+│   │   ├── categories/         # Condition categories
+│   │   ├── search/             # Search
+│   │   ├── notifications/      # Notifications feed
+│   │   ├── profile/            # Profile & edit
+│   │   ├── settings/           # Settings
+│   │   ├── sign-in/ & sign-up/ # Authentication
+│   │   └── layout.tsx          # Root layout
+│   ├── components/             # AppFlow, BottomNavigation
+│   ├── context/                # Auth & UI context
+│   ├── providers/              # App providers
+│   └── lib/                    # Data & utilities
+└── public/                     # Static assets
+```
+
+---
+
+## 🚦 Getting Started
+
+### 1. Prerequisites
+
+- **Node.js**: `v18.17+` or `v20+` recommended
+- **Package Manager**: `npm`, `yarn`, `pnpm`, or `bun`
+
+### 2. Clone the Repository
+
+```bash
+git clone https://github.com/pronoy656/skin-lesion-detection-webapp.git
+cd skin-lesion-detection-webapp
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## ⚠️ Medical Disclaimer
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This app is for educational purposes only and does not provide medical advice, diagnosis, or treatment. Always consult a qualified dermatologist for medical concerns.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🔮 Roadmap
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Connect a live AI analysis API for real lesion detection
+- [ ] Replace local data (`src/lib/data.ts`) with a backend API
+- [ ] Appointment booking with dermatologists
