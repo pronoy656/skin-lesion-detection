@@ -17,6 +17,7 @@ import { APP_CONFIG, type AppLocale } from "@/config/app";
 import { LESION_CLASSES, MODEL_CONFIG } from "@/config/model";
 import { SAMPLE_GUEST_SCAN_PRESETS } from "@/mocks/public-content";
 import { evaluateTriage, triageFromAnswers } from "@/lib/triage";
+import { readPhoto } from "@/lib/photo";
 import { LesionPreview } from "@/components/LesionPreview";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -37,12 +38,23 @@ export default function GuestScanPage() {
   const [hasRedFlags, setHasRedFlags] = React.useState(false);
   const [showResult, setShowResult] = React.useState(false);
   const [whyOpen, setWhyOpen] = React.useState(false);
+  const [uploadError, setUploadError] = React.useState(false);
 
-  const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    // Clear the input so choosing the same file again (after picking a sample
+    // or fixing a rejected file) still fires onChange.
+    e.target.value = "";
     if (!file) return;
-    setUploadedUrl(URL.createObjectURL(file));
-    setShowResult(false);
+    try {
+      // readPhoto rejects files that are not readable images, so a corrupt or
+      // mislabelled file shows an error instead of a broken preview.
+      setUploadedUrl(await readPhoto(file));
+      setUploadError(false);
+      setShowResult(false);
+    } catch {
+      setUploadError(true);
+    }
   };
 
   // An uploaded photo must never get the selected sample's result.
@@ -112,10 +124,15 @@ export default function GuestScanPage() {
                     </span>
                     <span className="font-semibold">Upload JPG or PNG</span>
                     <span className="text-xs text-[var(--muted)]">Bright indirect light, 10–15 cm away</span>
-                    <input type="file" accept="image/*" onChange={handleUpload} className="sr-only" />
+                    <input type="file" accept="image/jpeg,image/png" onChange={handleUpload} className="sr-only" />
                     <span className="text-xs font-semibold text-[#a16207] dark:text-[#fcd34d]">
                       {locale === "bn" ? "ডেমো: আপলোড করা ছবি এখনো AI বিশ্লেষণ করে না" : "Demo: the AI doesn't analyse uploaded photos yet"}
                     </span>
+                    {uploadError && (
+                      <span role="alert" className="text-xs font-semibold text-[#b91c1c] dark:text-[#fca5a5]">
+                        {locale === "bn" ? "ফাইলটি ছবি হিসেবে পড়া যায়নি। JPG বা PNG দিন।" : "That file couldn't be read as a photo. Try a JPG or PNG."}
+                      </span>
+                    )}
                   </label>
 
                   <div className="relative">
@@ -144,6 +161,7 @@ export default function GuestScanPage() {
                           aria-pressed={active}
                           onClick={() => {
                             setUploadedUrl(undefined);
+                            setUploadError(false);
                             setSelectedPreset(preset);
                           }}
                           className={cn(
@@ -382,3 +400,4 @@ export default function GuestScanPage() {
     </PageShell>
   );
 }
+
